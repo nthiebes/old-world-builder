@@ -280,25 +280,25 @@ export const nameMap = {
     name_de: "Pledges of Honour",
     name_en: "Pledges of Honour",
     name_cn: "Pledges of Honour",
-    name_fr: "Pledges of Honour",
+    name_fr: "Promesses d’Honneur Nobles",
   },
   "pledge-of-honour": {
     name_de: "Pledge of Honour",
     name_en: "Pledge of Honour",
     name_cn: "Pledge of Honour",
-    name_fr: "Pledge of Honour",
+    name_fr: "Promesse d’Honneur Noble",
   },
   "knightly-pledges-of-honour": {
     name_de: "Knightly Pledges of Honour",
     name_en: "Knightly Pledges of Honour",
     name_cn: "Knightly Pledges of Honour",
-    name_fr: "Knightly Pledges of Honour",
+    name_fr: "Promesses d’Honneur Chevaleresques",
   },
   "knightly-pledge-of-honour": {
     name_de: "Knightly Pledge of Honour",
     name_en: "Knightly Pledge of Honour",
     name_cn: "Knightly Pledge of Honour",
-    name_fr: "Knightly Pledge of Honour",
+    name_fr: "Promesse d’Honneur Chevaleresque",
   },
   "elven-honours": {
     name_de: "Elven Honours",
@@ -396,7 +396,7 @@ export const nameMap = {
     name_de: "Questing Host",
     name_en: "Questing Host",
     name_cn: "Questing Host",
-    name_fr: "Questing Host",
+    name_fr: "Ost en Quête",
   },
   "nehekharan-royal-hosts": {
     name_de: "Nehekharan Royal Hosts",
