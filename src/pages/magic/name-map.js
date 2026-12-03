@@ -414,7 +414,7 @@ export const nameMap = {
     name_de: "Barrow Kingdoms",
     name_en: "Barrow Kingdoms",
     name_cn: "Barrow Kingdoms",
-    name_fr: "Barrow Kingdoms",
+    name_fr: "Royaumes des Tertres",
   },
   "nomadic-waaagh": {
     name_de: "Nomadic Waaagh!",
@@ -768,7 +768,7 @@ export const nameMap = {
     name_de: "Spirits of the Forest",
     name_en: "Spirits of the Forest",
     name_cn: "Spirits of the Forest",
-    name_fr: "Spirits of the Forest",
+    name_fr: "Esprits de la Forêt",
   },
   "lore-of-the-wilds": {
     name_de: "Lore of the Wilds",
