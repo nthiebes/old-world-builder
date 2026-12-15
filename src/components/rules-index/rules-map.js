@@ -119,6 +119,9 @@ const additionalOWBRules = {
   "dreadquake mortar weapon": {
     url: "weapons-of-war/dreadquake-mortar",
   },
+  "the arch hierophant": {
+    url: "battle-march/the-arch-hierophant",
+  },
 };
 
 export const synonyms = {

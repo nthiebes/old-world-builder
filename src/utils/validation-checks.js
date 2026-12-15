@@ -122,7 +122,7 @@ export const hierophantChecks = (list) => {
             command.name_en === "General" &&
             command.options?.find(
               (commandSubOption) => 
-                commandSubOption.active && commandSubOption.name_en === "Arch Hierophant"
+                commandSubOption.active && commandSubOption.name_en === "The Arch Hierophant"
             )
         )
       )

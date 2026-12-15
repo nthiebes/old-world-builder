@@ -991,7 +991,7 @@ describe("validateList", () => {
     expect(characterMinErrors(battleMarchErrors)).toHaveLength(0);
   });
 
-  test("does not add noHierophant in Battle March if general has Arch Hierophant", () => {
+  test("does not add noHierophant in Battle March if general has The Arch Hierophant", () => {
     const list = {
       ...baseList,
       army: "tomb-kings-of-khemri",
@@ -1004,7 +1004,7 @@ describe("validateList", () => {
             {
               name_en: "General",
               active: true,
-              options: [{ name_en: "Arch Hierophant", active: true }],
+              options: [{ name_en: "The Arch Hierophant", active: true }],
             },
           ],
         }),
