@@ -202,7 +202,7 @@ export const nameMap = {
     name_de: "Blessings of the Elder Wood",
     name_en: "Blessings of the Elder Wood",
     name_cn: "Blessings of the Elder Wood",
-    name_fr: "Blessings of the Elder Wood",
+    name_fr: "Bénédictions du Bois des Aînés",
   },
   "beastmen-brayherds": {
     name_de: "Beastmen Brayherds",
@@ -864,12 +864,12 @@ export const nameMap = {
     name_de: "Warriors of Wind & Field",
     name_en: "Warriors of Wind & Field",
     name_cn: "Warriors of Wind & Field",
-    name_fr: "Warriors of Wind & Field",
+    name_fr: "Guerriers des Vents et des Champs",
   },
   "hordes-of-chaos": {
     name_de: "Hordes of Chaos",
     name_en: "Hordes of Chaos",
     name_cn: "Hordes of Chaos",
-    name_fr: "Hordes of Chaos",
+    name_fr: "Hordes du Chaos",
   },
 };
