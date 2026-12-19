@@ -1,8 +1,32 @@
-# Old World Builder
+# Old World Builder (personal fork)
+
+Personal fork of [nthiebes/old-world-builder](https://github.com/nthiebes/old-world-builder), deployed on GitHub Pages at **https://savilvi.github.io/old-world-builder-pexegouva/**.
+
+Fork changes:
+
+- **Solarized Dark** theme shared with the PexegoUva News Digest (Solarized Light for the light setting; dark by default).
+- GitHub Pages project-site hosting: base-path-aware assets/data/routes and a generated `404.html` SPA fallback.
+- Agent-ready workflow: [`AGENTS.md`](AGENTS.md), architecture decisions in [`docs/adr/`](docs/adr/README.md), vendored Humanizer skill and an executable `yarn verify` gate (tests + build) run in CI and before deploy.
+
+The original README follows.
+
+---
 
 The "Old World Builder" is an army builder for the [Games Workshop](https://www.games-workshop.com) tabletop game Warhammer: The Old World.
 
 You can visit the site here: [old-world-builder.com](https://old-world-builder.com/)
+
+## Development
+
+Requires Node.js 22+ and Yarn 4 (enable with `corepack enable`).
+
+```bash
+yarn install
+yarn dev       # local dev server
+yarn verify    # tests + production build
+```
+
+Pushing to `main` deploys the built site to GitHub Pages via `.github/workflows/deploy.yml`.
 
 ## Contribution
 

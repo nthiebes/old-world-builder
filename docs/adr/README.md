@@ -1,0 +1,7 @@
+# Architecture Decision Records
+
+Fork decisions, following the same ADR style as the PexegoUva News Digest:
+
+- [ADR 0001 — Agent-ready ownership boundaries and executable checks](0001-agent-ready-ownership-boundaries-and-checks.md)
+- [ADR 0002 — GitHub Pages project-site deployment](0002-github-pages-project-site-deployment.md)
+- [ADR 0003 — Solarized theme](0003-solarized-theme.md)

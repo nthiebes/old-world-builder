@@ -2,7 +2,8 @@
   "name": "old-world-builder",
   "version": "2.5.5",
   "author": "Nico Thiebes",
-  "homepage": "https://old-world-builder.com",
+  "homepage": "https://savilvi.github.io/old-world-builder-pexegouva/",
+  "packageManager": "yarn@4.9.2",
   "private": true,
   "dependencies": {
     "@reduxjs/toolkit": "^1.7.2",
@@ -51,9 +52,10 @@
   },
   "scripts": {
     "dev": "vite --host",
-    "build": "vite build",
+    "build": "vite build && node scripts/build-404.js",
     "preview": "vite preview",
     "test": "vitest",
+    "verify": "vitest run && vite build && node scripts/build-404.js",
     "predeploy": "yarn test --run && yarn build",
     "deploy": "gh-pages -d build",
     "sentry:sourcemaps": "sentry-cli sourcemaps inject --org booky --project old-world-builder ./build && sentry-cli sourcemaps upload --org booky --project old-world-builder ./build"

@@ -11,16 +11,16 @@
   min-width: 20rem;
   background: linear-gradient(
     90deg,
-    rgb(243, 222, 191) 0%,
-    rgba(254, 245, 230, 1) 50%,
-    rgb(243, 222, 191) 100%
+    var(--color-background) 0%,
+    var(--color-background-lighter) 50%,
+    var(--color-background) 100%
   );
   border: 2px solid var(--color-list);
 }
 
 .dark .dialog {
-  background: #111;
-  border-color: #999;
+  background: var(--color-background-lighter);
+  border-color: var(--color-list);
 }
 
 .dark label {

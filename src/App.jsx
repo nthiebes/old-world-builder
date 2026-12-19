@@ -35,6 +35,8 @@ import {
 
 import "./App.css";
 
+const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
+
 let intervalId = null;
 let isWindowActive = true;
 const autoSyncLists = ({ dispatch }) => {
@@ -93,7 +95,7 @@ export const App = () => {
   }, []);
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={routerBasename}>
       {isMobile ? (
         <Switch>
           <Route path="/editor/:listId/edit">{<EditList isMobile />}</Route>

@@ -391,7 +391,7 @@ export const CustomDatasets = () => {
                       color="dark"
                       download={`${game.id}.json`}
                       label="Download dataset"
-                      href={`/games/the-old-world/${game.id}.json`}
+                      href={`${import.meta.env.BASE_URL}games/the-old-world/${game.id}.json`}
                     ></Button>
                   </div>
                 </li>

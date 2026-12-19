@@ -3,7 +3,7 @@ import { createSlice } from "@reduxjs/toolkit";
 export const settingsSlice = createSlice({
   name: "settings",
   initialState: {
-    colorScheme: "auto",
+    colorScheme: "dark",
     showPoints: true,
     showSpecialRules: true,
     showPageNumbers: false,

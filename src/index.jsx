@@ -88,7 +88,9 @@ const localStorageColorScheme = JSON.parse(
 )?.colorScheme;
 let colorScheme;
 
-if (localStorageColorScheme === "auto" || !localStorageColorScheme) {
+if (!localStorageColorScheme) {
+  colorScheme = "dark";
+} else if (localStorageColorScheme === "auto") {
   colorScheme = darkColorScheme ? "dark" : "light";
 } else {
   colorScheme = localStorageColorScheme;

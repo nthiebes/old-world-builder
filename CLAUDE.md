@@ -1,3 +1,5 @@
+> Personal fork: see `AGENTS.md` for the fork's agent workflow, ownership boundaries, deployment and theme rules, plus `docs/adr/`. The architecture notes below describe the upstream codebase and remain the reference for layout and conventions.
+
 # CLAUDE.md
 
 Old World Builder is an army list builder for Warhammer: The Old World (https://old-world-builder.com). It's a client-only React PWA with no backend. Lists live in `localStorage`, with optional Dropbox sync.
