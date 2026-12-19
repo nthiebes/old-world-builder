@@ -1732,6 +1732,66 @@ export const rules = {
       ],
     },
   },
+  "guardians-of-the-underway": {
+    characters: {
+      maxPercent: 50,
+      units: [
+        {
+          ids: ["thane"],
+          min: 1,
+        },
+        {
+          ids: ["runesmith"],
+          min: 0,
+          max: 1,
+        },
+        {
+          ids: ["dragon-slayer"],
+          min: 0,
+          max: 1,
+        },
+      ],
+    },
+    core: {
+      minPercent: 20,
+      units: [
+        {
+          "ids": ["ironbreakers"],
+          min: 1,
+        }
+      ],
+    },
+    special: {
+      maxPercent: 50,
+      units: [
+        {
+          ids: ["dwarf-cart"],
+          min: 0,
+          max: 1,
+        },
+      ],
+    },
+    rare: {
+      maxPercent: 25,
+      units: [
+        {
+          ids: ["flame-cannon", "organ-gun"],
+          min: 0,
+          max: 1,
+        },
+      ],
+    },
+    mercenaries: {
+      maxPercent: 20,
+      units: [
+        {
+          ids: ["rangers"],
+          min: 0,
+          max: 1,
+        },
+      ],
+    },
+  },
   "empire-of-man": {
     characters: {
       maxPercent: 50,
@@ -2265,6 +2325,58 @@ export const rules = {
       units: [],
     },
   },
+  "witchfinders-crusade": {
+    characters: {
+      maxPercent: 50,
+      units: [
+        {
+          ids: ["witch-hunter"],
+          min: 1,
+        },
+        {
+          ids: ["priest-of-sigmar"],
+          min: 1,
+        },
+      ],
+    },
+    core: {
+      minPercent: 25,
+      units: [
+        {
+          ids: ["free-company-militia"],
+          min: 1,
+        },
+      ],
+    },
+    special: {
+      maxPercent: 50,
+      units: [
+        {
+          ids: ["flagellants"],
+          min: 0,
+          max: 1,
+        },
+      ],
+    },
+    rare: {
+      maxPercent: 25,
+      units: [
+        {
+          ids: ["empire-road-wardens"],
+          min: 0,
+          max: 1,
+        },
+      ],
+    },
+    mercenaries: {
+      maxPercent: 50,
+      units: [
+        {
+          ids: ["imperial-ogres"],
+        },
+      ],
+    },
+  },
   "wood-elf-realms": {
     characters: {
       maxPercent: 50,
@@ -2527,6 +2639,49 @@ export const rules = {
           min: 0,
           max: 1,
           points: 1000,
+        },
+      ],
+    },
+  },
+  "kinbands-of-fyr-darric": {
+    characters: {
+      maxPercent: 50,
+      units: [
+        {
+          ids: ["shadowdancer"],
+          min: 1,
+        },
+        {
+          ids: ["spellsinger"],
+          min: 0,
+          max: 1,
+        },
+        {
+          ids: ["glade-captain"],
+          min: 0,
+          max: 1,
+        },
+      ],
+    },
+    core: {
+      minPercent: 25,
+      units: [
+        {
+          ids: ["wardancers"],
+          min: 1,
+        },
+      ],
+    },
+    special: {
+      maxPercent: 50,
+    },
+    rare: {
+      maxPercent: 25,
+      units: [
+        {
+          ids: ["giant-eagle"],
+          min: 0,
+          max: 2,
         },
       ],
     },

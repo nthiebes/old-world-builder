@@ -872,4 +872,22 @@ export const nameMap = {
     name_cn: "Hordes of Chaos",
     name_fr: "Hordes du Chaos",
   },
+  "guardians-of-the-underway": {
+    name_de: "Wächter des Tunnelwegenetzes",
+    name_en: "Guardians of the Underway",
+    name_cn: "Guardians of the Underway",
+    name_fr: "Gardiens du Dédale",
+  },
+  "witchfinders-crusade": {
+    name_de: "Hexenjäger-Kreuzzug",
+    name_en: "Witchfinders' Crusade",
+    name_cn: "Witchfinders' Crusade",
+    name_fr: "Croisade de Chasseurs de Sorcières",
+  },
+  "kinbands-of-fyr-darric": {
+    name_de: "Sippenscharen von Fyr Darric",
+    name_en: "Kinbands of Fyr Darric",
+    name_cn: "Kinbands of Fyr Darric",
+    name_fr: "Bandes Claniques de Fyr Darric",
+  },
 };
