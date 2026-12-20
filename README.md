@@ -1,6 +1,6 @@
 # Old World Builder (personal fork)
 
-Personal fork of [nthiebes/old-world-builder](https://github.com/nthiebes/old-world-builder), deployed on GitHub Pages at **https://savilvi.github.io/old-world-builder-pexegouva/**.
+Personal fork of [nthiebes/old-world-builder](https://github.com/nthiebes/old-world-builder), deployed on GitHub Pages at **https://pexegouva.github.io/old-world-builder-pexegouva/**.
 
 Fork changes:
 
@@ -26,7 +26,7 @@ yarn dev       # local dev server
 yarn verify    # tests + production build
 ```
 
-Pushing to `main` deploys the built site to GitHub Pages via `.github/workflows/deploy.yml`.
+Pushing to `main` deploys the built site to the `gh-pages` branch via `.github/workflows/deploy.yml`, served at GitHub Pages.
 
 ## Contribution
 
