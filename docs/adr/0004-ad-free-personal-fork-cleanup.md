@@ -31,4 +31,4 @@ The project is licensed CC BY 4.0 and credits Nico Thiebes, game-icons.net (CC B
 - The fork has no advertising, affiliate links, donation prompt, upstream analytics or third-party error reporting.
 - `yarn.lock` drops the Sentry dependency tree; builds no longer upload source maps to upstream.
 - Attribution and license notices remain visible in the About page and README.
-- Dropbox sync still uses the upstream OAuth redirect and remains the one creator-owned external dependency; replacing it requires a separate Dropbox app.
+- Dropbox sync initially used the upstream OAuth redirect; ADR 0009 replaces it with the fork's own Dropbox app and `VITE_DROPBOX_CLIENT_ID`.

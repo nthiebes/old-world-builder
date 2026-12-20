@@ -9,7 +9,7 @@ import { getSyncFile, getDataFile } from "./file";
 import { saveLocalLists } from "./list";
 import { parseQueryString } from "../utils/query-string";
 
-const clientId = "7l38e9ahse786da";
+const clientId = import.meta.env.VITE_DROPBOX_CLIENT_ID;
 const dbxAuth = new DropboxAuth({
   clientId,
 });
@@ -56,6 +56,12 @@ const hasRedirectedFromAuth = () => {
   return !!getCodeFromUrl();
 };
 
+export const getDropboxRedirectUri = (origin, basePath) =>
+  `${origin}${basePath}`;
+
+const getRedirectUri = () =>
+  getDropboxRedirectUri(window.location.origin, import.meta.env.BASE_URL);
+
 export const useDropboxAuthentication = () => {
   const accessToken = localStorage.getItem("owb.accessToken");
   const refreshToken = localStorage.getItem("owb.refreshToken");
@@ -77,12 +83,7 @@ export const useDropboxAuthentication = () => {
 
       dbxAuth.setCodeVerifier(window.sessionStorage.getItem("codeVerifier"));
       dbxAuth
-        .getAccessTokenFromCode(
-          import.meta.env.NODE_ENV === "development"
-            ? "http://localhost:5173/"
-            : "https://old-world-builder.com/",
-          code,
-        )
+        .getAccessTokenFromCode(getRedirectUri(), code)
         .then((response) => {
           dbxAuth.setAccessToken(response.result.access_token);
           dbxAuth.setRefreshToken(response.result.refresh_token);
@@ -119,9 +120,7 @@ export const useDropboxAuthentication = () => {
 export const login = ({ dispatch }) => {
   dbxAuth
     .getAuthenticationUrl(
-      process.env.NODE_ENV === "development"
-        ? "http://localhost:5173/"
-        : "https://old-world-builder.com/",
+      getRedirectUri(),
       null,
       "code",
       "offline",
@@ -351,10 +350,7 @@ export const syncLists = ({ dispatch }) => {
         updateLogin({ isSyncing: false, loggedIn: false, loginLoading: false }),
       );
       isSyncing = false;
-      window.location.href =
-        process.env.NODE_ENV === "development"
-          ? "http://localhost:5173/"
-          : "https://old-world-builder.com/";
+      window.location.href = getRedirectUri();
       localStorage.setItem("owb.accessToken", "");
       localStorage.setItem("owb.refreshToken", "");
     });

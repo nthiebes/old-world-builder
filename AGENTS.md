@@ -57,7 +57,7 @@ Keep changes inside the boundary of the task, the same principle the PexegoUva n
 - Changing dataset files requires bumping `version` in `package.json`: fetches append `?v=<version>` so the browser/service worker picks up new data.
 - Unit stats are looked up by name in `rules-index-export.json` (`getUnitRuleData`), not read from the army dataset. Adding or renaming a unit requires a matching stats entry or the unit renders without a profile.
 - Keep the custom data format backwards compatible: users can load custom systems/datasets (`owb.systems` and `owb.datasets` in `localStorage`, `src/utils/game-systems.js`).
-- Canonical URLs, `og:url`, export/print footers and the sitemap point at the fork's GitHub Pages URL. Dropbox redirects still point at upstream `old-world-builder.com` because the OAuth app belongs to upstream; using Dropbox sync on the fork requires its own Dropbox app redirect URL.
+- Canonical URLs, `og:url`, export/print footers and the sitemap point at the fork's GitHub Pages URL. Dropbox login and sync use the fork's own Dropbox app (ADR 0009): the app key comes from the `VITE_DROPBOX_CLIENT_ID` repository variable, passed to `yarn verify` in both workflows, and the redirect URI is built from `window.location.origin` + `import.meta.env.BASE_URL` and must match a URI registered on that app.
 
 ## Verification is executable
 
@@ -71,6 +71,7 @@ Keep changes inside the boundary of the task, the same principle the PexegoUva n
 - GitHub Pages serves a **project site** under the repo name. In GitHub Actions the base path is `/old-world-builder-pexegouva/`; use `import.meta.env.BASE_URL` for any runtime URL (default in `src/utils/fetcher.js`, router `basename`, data download links). Do not hardcode leading-slash public URLs.
 - `build/404.html` is a copy of the built `index.html` and `build/.nojekyll` is written by `scripts/build-404.js` (run by `yarn build` and `yarn verify`), so BrowserRouter deep links work on GitHub Pages. The deploy workflow publishes `build/` to the `gh-pages` branch, which is the Pages source.
 - `public/CNAME` is intentionally absent; do not re-add it (upstream owns `old-world-builder.com`).
+- `VITE_DROPBOX_CLIENT_ID` is a GitHub Actions repository variable passed into the build; for local development set it in `.env.local`. The Dropbox app must have `https://pexegouva.github.io/old-world-builder-pexegouva/` and `http://localhost:5173/` registered as redirect URIs.
 - External rule pages remain external (`tow.whfb.app`, `renegade-rules.old-world-builder.com`). The rule viewer fetches and sanitizes `tow.whfb.app` content at runtime and falls back to an iframe for other hosts; it needs network access and must never commit rule text.
 
 ## Theme rules

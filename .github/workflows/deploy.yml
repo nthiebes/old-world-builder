@@ -32,6 +32,8 @@ jobs:
 
       - name: Run tests and build
         run: yarn verify
+        env:
+          VITE_DROPBOX_CLIENT_ID: ${{ vars.VITE_DROPBOX_CLIENT_ID }}
 
       - name: Publish build to gh-pages
         env:
