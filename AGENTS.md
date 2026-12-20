@@ -55,7 +55,7 @@ Keep changes inside the boundary of the task, the same principle the PexegoUva n
 - Changing dataset files requires bumping `version` in `package.json`: fetches append `?v=<version>` so the browser/service worker picks up new data.
 - Unit stats are looked up by name in `rules-index-export.json` (`getUnitRuleData`), not read from the army dataset. Adding or renaming a unit requires a matching stats entry or the unit renders without a profile.
 - Keep the custom data format backwards compatible: users can load custom systems/datasets (`owb.systems` and `owb.datasets` in `localStorage`, `src/utils/game-systems.js`).
-- Git history lives in the fork; do not edit upstream `old-world-builder.com` canonical URLs or Dropbox redirects unless the task is specifically about the fork's own URLs/sync.
+- Canonical URLs, `og:url`, export/print footers and the sitemap point at the fork's GitHub Pages URL. Dropbox redirects still point at upstream `old-world-builder.com` because the OAuth app belongs to upstream; using Dropbox sync on the fork requires its own Dropbox app redirect URL.
 
 ## Verification is executable
 

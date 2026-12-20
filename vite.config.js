@@ -1,4 +1,3 @@
-import { sentryVitePlugin } from "@sentry/vite-plugin";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -9,13 +8,7 @@ const base =
 
 export default defineConfig({
   base,
-  plugins: [
-    react(),
-    sentryVitePlugin({
-      org: "booky",
-      project: "old-world-builder",
-    }),
-  ],
+  plugins: [react()],
   build: {
     outDir: "build",
     sourcemap: true,

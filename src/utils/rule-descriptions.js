@@ -1,5 +1,7 @@
 // Cache is keyed by OWB version so it auto-invalidates on each release.
-const CACHE_STORAGE_KEY = `owb-rule-descriptions-v${import.meta.env.VITE_VERSION}`;
+const CACHE_STORAGE_KEY = `owb-rule-descriptions-v${
+  import.meta.env.VITE_VERSION
+}`;
 // Shares the localStorage quota with owb.lists, so keep it bounded.
 const MAX_CACHE_ENTRIES = 150;
 
@@ -27,7 +29,7 @@ const purgeOldCaches = () => {
     Object.keys(localStorage)
       .filter(
         (k) =>
-          k.startsWith("owb-rule-descriptions-") && k !== CACHE_STORAGE_KEY
+          k.startsWith("owb-rule-descriptions-") && k !== CACHE_STORAGE_KEY,
       )
       .forEach((k) => localStorage.removeItem(k));
   } catch {}
@@ -51,8 +53,8 @@ const persistCache = () => {
     localStorage.setItem(
       CACHE_STORAGE_KEY,
       JSON.stringify(
-        Array.from(cache.entries()).filter(([, value]) => value !== null)
-      )
+        Array.from(cache.entries()).filter(([, value]) => value !== null),
+      ),
     );
   } catch {
     // Quota exceeded — drop the persisted cache rather than compete with lists.
@@ -80,9 +82,7 @@ export const fetchRuleDescription = async (rulePath) => {
   }
 
   try {
-    const res = await fetch(
-      `https://tow.whfb.app/${rulePath}?minimal=true&utm_source=owb&utm_medium=referral`
-    );
+    const res = await fetch(`https://tow.whfb.app/${rulePath}?minimal=true`);
     if (!res.ok) {
       setCacheEntry(rulePath, null);
       return null;
@@ -97,7 +97,7 @@ export const fetchRuleDescription = async (rulePath) => {
           !p.closest("nav") &&
           !p.closest("footer") &&
           !p.closest(".metadata") &&
-          p.textContent.trim().length > 20
+          p.textContent.trim().length > 20,
       );
       if (elements.length > 0) {
         paragraphs = elements;
@@ -112,7 +112,10 @@ export const fetchRuleDescription = async (rulePath) => {
     return result;
   } catch (error) {
     // CORS or network failure — visible in browser DevTools console
-    console.error(`[OWB] Failed to fetch rule description for ${rulePath}:`, error);
+    console.error(
+      `[OWB] Failed to fetch rule description for ${rulePath}:`,
+      error,
+    );
     setCacheEntry(rulePath, null);
     return null;
   }

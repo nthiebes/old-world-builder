@@ -173,7 +173,7 @@ export const CustomDatasets = () => {
         </title>
         <link
           rel="canonical"
-          href="https://old-world-builder.com/custom-datasets"
+          href="https://pexegouva.github.io/old-world-builder-pexegouva/custom-datasets"
         />
       </Helmet>
 

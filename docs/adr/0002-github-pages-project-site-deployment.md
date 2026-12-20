@@ -22,5 +22,5 @@ A Vite SPA with `BrowserRouter` breaks under a subpath unless asset URLs, runtim
 ## Consequences
 
 - The site is available at `https://pexegouva.github.io/old-world-builder-pexegouva/` with working deep links and datasets.
-- Upstream canonical URLs and Dropbox redirect URLs still point at `old-world-builder.com`; Dropbox sync on the fork would require its own Dropbox app redirect URL, which is out of scope for this deployment.
+- Canonical URLs, `og:url`, export/print footers and `public/sitemap.xml` point at the fork's GitHub Pages URL. Dropbox redirect URLs still point at `old-world-builder.com`; Dropbox sync on the fork would require its own Dropbox app redirect URL, which is out of scope for this deployment.
 - External rule iframes still load from `tow.whfb.app` / `renegade-rules.old-world-builder.com`.

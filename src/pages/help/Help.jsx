@@ -19,7 +19,7 @@ export const Help = () => {
         <title>
           {`Old World Builder | ${intl.formatMessage({ id: "footer.help" })}`}
         </title>
-        <link rel="canonical" href="https://old-world-builder.com/help" />
+        <link rel="canonical" href="https://pexegouva.github.io/old-world-builder-pexegouva/help" />
       </Helmet>
 
       <Header headline="Old World Builder" hasMainNavigation hasHomeButton />

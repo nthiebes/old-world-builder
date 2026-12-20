@@ -51,7 +51,7 @@ export const Settings = () => {
             id: "footer.settings",
           })}`}
         </title>
-        <link rel="canonical" href="https://old-world-builder.com/settings" />
+        <link rel="canonical" href="https://pexegouva.github.io/old-world-builder-pexegouva/settings" />
       </Helmet>
 
       <Header headline="Old World Builder" hasMainNavigation hasHomeButton />

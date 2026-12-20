@@ -1,41 +1,8 @@
-import * as Sentry from "@sentry/react";
-
 import store from "../store";
 import { addError, removeError } from "../state/errors";
 import { clearRuleDescriptionCache } from "./rule-descriptions";
 
 const STORAGE_FULL_ERROR = "misc.storageFull";
-
-let hasReportedStorageFull = false;
-
-// Characters used per localStorage key, to show what is filling the quota.
-const getStorageUsage = () => {
-  const usage = {};
-
-  for (let index = 0; index < localStorage.length; index++) {
-    const key = localStorage.key(index);
-
-    usage[key] = localStorage.getItem(key)?.length ?? 0;
-  }
-
-  return usage;
-};
-
-// Every edit retries the save, so only report the first failure per session.
-const reportStorageFull = (error, { lists, serializedLists }) => {
-  if (hasReportedStorageFull) {
-    return;
-  }
-
-  hasReportedStorageFull = true;
-  Sentry.captureException(error, {
-    extra: {
-      listCount: lists.length,
-      attemptedListsSize: serializedLists.length,
-      storageUsage: getStorageUsage(),
-    },
-  });
-};
 
 const hasStorageFullError = () =>
   store.getState().errors.some(({ message }) => message === STORAGE_FULL_ERROR);
@@ -65,8 +32,7 @@ export const saveLocalLists = (lists) => {
     localStorage.setItem("owb.lists", serializedLists);
     setStorageFullError(false);
     return true;
-  } catch (error) {
-    reportStorageFull(error, { lists, serializedLists });
+  } catch {
     setStorageFullError(true);
     return false;
   }
@@ -80,7 +46,7 @@ export const updateLocalList = (updatedList) => {
   }
 
   return saveLocalLists(
-    localLists.map((list) => (list.id === updatedList.id ? updatedList : list))
+    localLists.map((list) => (list.id === updatedList.id ? updatedList : list)),
   );
 };
 

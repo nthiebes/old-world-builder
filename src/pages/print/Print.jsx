@@ -274,7 +274,7 @@ export const Print = () => {
                 noMagic: isShowList,
                 pageNumbers: showPageNumbers,
                 armyComposition,
-                compositionRule
+                compositionRule,
               })}
               {showSpecialRules && specialRules ? (
                 <>
@@ -563,8 +563,8 @@ export const Print = () => {
             </p>
             <p>
               [
-              <a href="https://old-world-builder.com">
-                <i>old-world-builder.com</i>
+              <a href="https://pexegouva.github.io/old-world-builder-pexegouva">
+                <i>pexegouva.github.io/old-world-builder-pexegouva</i>
               </a>
               ]
             </p>

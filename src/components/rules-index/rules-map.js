@@ -411,7 +411,7 @@ export const getRuleData = (name = "", armyComposition) => {
   return ruleData?.url
     ? {
         ...ruleData,
-        url: `${WHFB_RULES_URL}/${ruleData.url}?minimal=true&utm_source=owb&utm_medium=referral`,
+        url: `${WHFB_RULES_URL}/${ruleData.url}?minimal=true`,
       }
     : undefined;
 };

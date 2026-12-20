@@ -5,6 +5,7 @@ Personal fork of [nthiebes/old-world-builder](https://github.com/nthiebes/old-wo
 Fork changes:
 
 - **Solarized Dark** theme shared with the PexegoUva News Digest (Solarized Light for the light setting; dark by default).
+- **Ad-free personal fork:** removed partnership banners, affiliate links, the PayPal donation prompt, upstream Sentry/Piwik reporting and referral UTM parameters. Creator credits, community credits and the CC BY 4.0 license are preserved.
 - GitHub Pages project-site hosting: base-path-aware assets/data/routes and a generated `404.html` SPA fallback.
 - Agent-ready workflow: [`AGENTS.md`](AGENTS.md), architecture decisions in [`docs/adr/`](docs/adr/README.md), vendored Humanizer skill and an executable `yarn verify` gate (tests + build) run in CI and before deploy.
 

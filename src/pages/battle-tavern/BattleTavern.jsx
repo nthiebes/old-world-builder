@@ -140,7 +140,7 @@ export const BattleTavern = () => {
         <meta name="robots" content="noindex" />
         <link
           rel="canonical"
-          href="https://old-world-builder.com/battletavern"
+          href="https://pexegouva.github.io/old-world-builder-pexegouva/battletavern"
         />
       </Helmet>
 

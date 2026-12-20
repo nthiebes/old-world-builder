@@ -23,7 +23,10 @@ export const Changelog = () => {
             id: "footer.changelog",
           })}`}
         </title>
-        <link rel="canonical" href="https://old-world-builder.com/changelog" />
+        <link
+          rel="canonical"
+          href="https://pexegouva.github.io/old-world-builder-pexegouva/changelog"
+        />
       </Helmet>
 
       <Header headline="Old World Builder" hasMainNavigation hasHomeButton />
@@ -1374,19 +1377,6 @@ export const Changelog = () => {
             <FormattedMessage
               id="changelog.change9"
               values={{ b: (msg) => <b>{msg}</b> }}
-            />
-          </li>
-          <li>
-            <FormattedMessage
-              id="changelog.change10"
-              values={{
-                b: (msg) => <b>{msg}</b>,
-                about: (
-                  <Link to="/about">
-                    <FormattedMessage id="footer.about" />
-                  </Link>
-                ),
-              }}
             />
           </li>
         </ul>

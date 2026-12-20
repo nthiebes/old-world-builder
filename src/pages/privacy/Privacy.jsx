@@ -4,7 +4,6 @@ import { FormattedMessage, useIntl } from "react-intl";
 import { Helmet } from "react-helmet-async";
 
 import { Header, Main } from "../../components/page";
-// import { loadScript } from "../../utils/script";
 
 export const Privacy = () => {
   const location = useLocation();
@@ -22,7 +21,10 @@ export const Privacy = () => {
             id: "footer.privacy",
           })}`}
         </title>
-        <link rel="canonical" href="https://old-world-builder.com/privacy" />
+        <link
+          rel="canonical"
+          href="https://pexegouva.github.io/old-world-builder-pexegouva/privacy"
+        />
       </Helmet>
 
       <Header headline="Old World Builder" hasMainNavigation hasHomeButton />
@@ -50,24 +52,14 @@ export const Privacy = () => {
         <h3>Information Collection and Use</h3>
         <p>This app does not collect or store personal data.</p>
         <p>
-          The app does use third-party services that may collect information
-          used to identify you.
+          The app can optionally connect to a third-party service that may
+          collect information used to identify you.
         </p>
         <p>
-          Links to the privacy policy of third-party service providers used by
+          Link to the privacy policy of the optional third-party service used by
           the app:
         </p>
         <ul>
-          {/* <li>
-            <a
-              href="https://www.google.com/policies/privacy/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Google Play Services
-            </a>{" "}
-            (Android App)
-          </li> */}
           <li>
             <a
               href="https://www.dropbox.com/privacy"
@@ -76,30 +68,10 @@ export const Privacy = () => {
             >
               Dropbox
             </a>{" "}
-            (file storage and synchronization)
-          </li>
-          <li>
-            <a
-              href="https://sentry.io/privacy/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Sentry
-            </a>{" "}
-            (error tracking)
+            (optional file storage and synchronization)
           </li>
         </ul>
         <br />
-        <h3>Log Data</h3>
-        <p>
-          I want to inform you that whenever you use my Service, in a case of an
-          error in the app I collect data and information (through third-party
-          products) on your phone called Log Data. This Log Data may include
-          information such as your device Internet Protocol (“IP”) address,
-          device name, operating system version, the configuration of the app
-          when utilizing my Service, the time and date of your use of the
-          Service, and other statistics.
-        </p>
         <h3>Cookies</h3>
         <p>
           Cookies are files with a small amount of data that are commonly used
@@ -108,69 +80,6 @@ export const Privacy = () => {
           memory.
         </p>
         <p>This Service does not use these “cookies”.</p>
-
-        {/* <h3>Piwik PRO Analytics</h3>
-        <p>
-          We use Piwik PRO Analytics Suite as our website/app analytics
-          software. The collected information may include an anonymized
-          visitor's IP address, operating system, browser ID, browsing activity
-          and other information. See the{" "}
-          <a
-            href="https://help.piwik.pro/support/getting-started/what-data-does-piwik-pro-collect/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            scope of data collected by Piwik PRO
-          </a>
-          .
-        </p>
-        <p>
-          We calculate metrics like bounce rate, page views, sessions and the
-          like to understand how our website/app is used.
-        </p>
-        <p>
-          We host our solution on Microsoft Azure in Germany/Netherlands/United
-          States/Hong Kong/ElastX in Sweden, and the data is stored for 14/25
-          months.
-        </p>
-        <p>
-          The purpose of data processing: analytics. Legal basis: Art. 6 (1)(a)
-          GDPR.
-        </p>
-        <p>
-          Piwik PRO does not send the data about you to any other sub-processors
-          or third parties and does not use it for its own purposes. For more,
-          read{" "}
-          <a
-            href="https://piwik.pro/privacy-policy/?pk_vid=b9514cbe42ac928e17075637164eac6f#product"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Piwik PRO's privacy policy
-          </a>
-          .
-        </p> */}
-
-        {/* <div id="_stg_opt_out_iframe_content" style={{ display: "none" }}>
-          <p>
-            Privacy on this site: We collect and process your data on this site
-            to better understand how it is used. You can opt-in or opt-out at
-            any time.
-          </p>
-          <div className="checkbox">
-            <input
-              id="_stg_optout_checkbox"
-              onChange={handleOptOut}
-              type="checkbox"
-              className="checkbox__input"
-            />
-            <label
-              className="checkbox__label"
-              id="_stg_optout_checkbox_label"
-              htmlFor="_stg_optout_checkbox"
-            ></label>
-          </div>
-        </div> */}
 
         <h3>Links to Other Sites</h3>
         <p>
@@ -193,8 +102,8 @@ export const Privacy = () => {
         <h3>Contact Us</h3>
         <p>
           If you have any questions or suggestions about my Privacy Policy, do
-          not hesitate to contact me at{" "}
-          <Link to="/help">old-world-builder.com/help</Link>.
+          not hesitate to contact me through the{" "}
+          <Link to="/help">Help page</Link>.
         </p>
       </Main>
     </>

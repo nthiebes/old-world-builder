@@ -3,7 +3,6 @@ import ReactDOM from "react-dom";
 import { Provider as ReduxProvider } from "react-redux";
 import { IntlProvider } from "react-intl";
 import { HelmetProvider } from "react-helmet-async";
-import * as Sentry from "@sentry/react";
 
 import reportWebVitals from "./reportWebVitals";
 // import * as serviceWorkerRegistration from "./serviceWorkerRegistration";
@@ -17,16 +16,6 @@ import French from "./i18n/fr.json";
 import Italian from "./i18n/it.json";
 import Polish from "./i18n/pl.json";
 import Chinese from "./i18n/cn.json";
-
-// Sentry error tracking
-if (import.meta.env.NODE_ENV !== "development") {
-  Sentry.init({
-    dsn: "https://3947feb62e2f5348c1759e8d4d9ed084@o314295.ingest.sentry.io/4506569636642816",
-    integrations: [],
-    environment: import.meta.env.NODE_ENV,
-    release: `owb@${import.meta.env.VITE_VERSION}`,
-  });
-}
 
 const metaDescription = {
   de: "Armeebauer für Warhammer: The Old World.",

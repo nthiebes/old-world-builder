@@ -133,7 +133,7 @@ export const Datasets = ({ isMobile }) => {
             id: "footer.datasets-editor",
           })}`}
         </title>
-        <link rel="canonical" href="https://old-world-builder.com/datasets" />
+        <link rel="canonical" href="https://pexegouva.github.io/old-world-builder-pexegouva/datasets" />
       </Helmet>
 
       <Header headline="Old World Builder" hasMainNavigation hasHomeButton />

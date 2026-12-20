@@ -102,7 +102,7 @@ const getUnitsString = ({
         noMagic: isShowList,
         pageNumbers: showPageNumbers,
         armyComposition,
-        compositionRule
+        compositionRule,
       });
       const specialRules =
         unit.armyComposition?.[armyComposition]?.specialRules ||
@@ -262,7 +262,7 @@ export const getListAsText = ({
 
     listString += `\n\n---\n${intl.formatMessage({
       id: "export.createdWith",
-    })} "Old World Builder"\n\n[https://old-world-builder.com]`;
+    })} "Old World Builder"\n\n[https://pexegouva.github.io/old-world-builder-pexegouva]`;
 
     return listString;
   }
@@ -513,14 +513,14 @@ ${game.name}, ${armyName}${armyCompositionString}, ${compositionRuleString}
     listString += `
 *${intl.formatMessage({
       id: "export.createdWith",
-    })} "Old World Builder"* - https://old-world-builder.com`;
+    })} "Old World Builder"* - https://pexegouva.github.io/old-world-builder-pexegouva`;
   } else {
     listString += `---
 ${intl.formatMessage({
   id: "export.createdWith",
 })} "Old World Builder"
 
-[https://old-world-builder.com]`;
+[https://pexegouva.github.io/old-world-builder-pexegouva]`;
   }
 
   if (isMarkdownList) {

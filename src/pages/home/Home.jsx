@@ -13,16 +13,10 @@ import { Header, Main } from "../../components/page";
 import { Dialog } from "../../components/dialog";
 import { ErrorMessage } from "../../components/error-message";
 import { getAllPoints } from "../../utils/points";
-import { useTimezone } from "../../utils/useTimezone";
 import { setArmy } from "../../state/army";
 import { setItems } from "../../state/items";
 import owb from "../../assets/owb.svg";
-import forg3dBanner from "../../assets/forg3d.jpg";
-import fantasyweltDe from "../../assets/fantasywelt_de.jpg";
-import fantasyweltEn from "../../assets/fantasywelt_en.jpg";
-import mwgForge from "../../assets/mwg-forge.gif";
 import { swap } from "../../utils/collection";
-import { useLanguage } from "../../utils/useLanguage";
 import {
   saveLocalLists,
   updateLocalList,
@@ -120,8 +114,6 @@ export const Home = ({ isMobile }) => {
   }
 
   const location = useLocation();
-  const { language } = useLanguage();
-  const { timezone } = useTimezone();
   const dispatch = useDispatch();
   const intl = useIntl();
   const [listsInFolder, setListsInFolder] = useState([]);
@@ -391,7 +383,10 @@ export const Home = ({ isMobile }) => {
         <title>
           Old World Builder - Army builder for Warhammer: The Old World
         </title>
-        <link rel="canonical" href="https://old-world-builder.com/" />
+        <link
+          rel="canonical"
+          href="https://pexegouva.github.io/old-world-builder-pexegouva/"
+        />
       </Helmet>
 
       <Dialog
@@ -781,62 +776,6 @@ export const Home = ({ isMobile }) => {
         >
           <FormattedMessage id="home.import" />
         </Button>
-
-        <hr />
-
-        <p>
-          <b>
-            <i>
-              <FormattedMessage id="home.sponsored" />
-            </i>
-          </b>
-        </p>
-
-        <a
-          className="home__banner-link"
-          href="https://tinyurl.com/Forg3dOWB"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img
-            src={forg3dBanner}
-            className="home__banner-image"
-            alt={intl.formatMessage({ id: "home.forg3d" })}
-            loading="lazy"
-          />
-        </a>
-
-        {timezone === "europe" ? (
-          <a
-            className="home__banner-link"
-            href={`https://www.fantasywelt.de/?wsa=jcdi7h53acjhc${
-              language === "de" ? "&lang=ger" : "&lang=eng"
-            }`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src={language === "de" ? fantasyweltDe : fantasyweltEn}
-              className="home__banner-image"
-              alt={intl.formatMessage({ id: "home.fantasywelt" })}
-              loading="lazy"
-            />
-          </a>
-        ) : (
-          <a
-            className="home__banner-link"
-            href="https://miniwargamingforge.com?sca_ref=6115787.XxehNS6tUCHiFExD"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src={mwgForge}
-              className="home__banner-image"
-              alt={intl.formatMessage({ id: "home.mwgForge" })}
-              loading="lazy"
-            />
-          </a>
-        )}
       </MainComponent>
     </>
   );
