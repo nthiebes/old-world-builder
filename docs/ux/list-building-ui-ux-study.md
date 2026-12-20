@@ -77,12 +77,12 @@ The best tools reduce context switching (rulebook/wiki/app), make legality visib
 | 6 | List reading | Visible Print / Export / Rules Reference actions in editor; Back to list button in unit sheet | `src/pages/editor/Editor.jsx`, `Editor.css`, `src/pages/unit/Unit.jsx` |
 | 7 | New list | Faction select controlled; composition select remounts on army change | `src/pages/new-list/NewList.jsx`, `src/components/select/Select.jsx` |
 | 8 | Accessibility | Global `:focus-visible` ring | `src/App.css` |
-| 9 | Tests | Unit tests for grouped rule collection/dedup/sorting | `src/utils/list-rules.test.js` |
+| 9 | Tests | Unit tests for grouped rule collection/dedup/sorting and rule-content sanitizer helpers | `src/utils/list-rules.test.js`, `src/utils/rule-content.test.js` |
+| 10 | Rule reading controls | Internal rule links open in the same modal, back history, A-/A+ text size persisted in `localStorage` | `src/components/rules-index/RulesIndex.jsx`, `RulesIndex.css`, `src/utils/rule-content.js` |
 
 ## 6. Deferred for the next iteration
 
 - Grouped "show all descriptions" for equipment, options, magic items and lores (the special-rules version is implemented).
-- Internal rule links inside the native viewer currently open tow.whfb.app in a new tab; a reverse URL-to-rule lookup could open them in the same modal.
 - List-level comparison/diff between two lists (e.g. two variants of the same army).
 - Mobile swipe actions on unit rows (duplicate/delete) and larger touch targets.
 - Compact mobile roster header that stays sticky while scrolling; collapsed option groups showing nested error icons.

@@ -8,3 +8,4 @@ Fork decisions, following the same ADR style as the PexegoUva News Digest:
 - [ADR 0004 — Ad-free personal fork cleanup](0004-ad-free-personal-fork-cleanup.md)
 - [ADR 0005 — List-building and rules-reading UX improvements](0005-list-building-and-rules-reading-ux.md)
 - [ADR 0006 — Native rule viewer instead of the external iframe](0006-native-rule-viewer.md)
+- [ADR 0007 — Rule viewer navigation, history and reading controls](0007-rule-viewer-navigation-and-reading-controls.md)

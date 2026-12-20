@@ -162,6 +162,16 @@ export const fetchRuleContent = async (url) => {
     const main = doc.querySelector("main");
     if (!main) return null;
 
+    const title =
+      main.querySelector("#page-title")?.textContent?.trim() ||
+      main.querySelector(".page-title")?.textContent?.trim() ||
+      null;
+    const pageRef =
+      main
+        .querySelector(".page-reference")
+        ?.textContent?.replace(/\s+/g, " ")
+        .trim() || null;
+
     const clone = main.cloneNode(true);
     clone
       .querySelectorAll(DROP_SELECTORS.join(","))
@@ -174,8 +184,9 @@ export const fetchRuleContent = async (url) => {
 
     const content = Array.from(clone.childNodes).map(serializeNode).join("");
     if (!content.trim()) return null;
-    contentCache.set(url, content);
-    return content;
+    const result = { html: content, title, pageRef };
+    contentCache.set(url, result);
+    return result;
   } catch {
     return null;
   }

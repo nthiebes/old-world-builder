@@ -31,10 +31,12 @@ CI (`.github/workflows/ci.yml`) runs `yarn verify` on PRs to `main`. Pushing to 
 - `src/utils/`: domain logic: `points.js`, `validation.js` + `validation-checks.js`, `rules.js` (per-army/composition category limits), `army.js`, `unit.jsx`, `list.js`, `magic-item-limitations.js`, `dropbox-auth-and-synchronization.js`.
 - `src/assets/the-old-world.json`: game-system manifest (armies, `armyComposition` options, allowed `items` categories, `allies`, `mercenaries`, optional `versions`).
 - `public/games/the-old-world/<army-id>.json`: unit datasets (`characters`, `core`, `special`, `rare`, `mercenaries`, `allies`). `magic-items.json` holds magic items. These are fetched at runtime, not bundled. `public/games/the-old-world/1.5/` and `public/games/warhammer-fantasy/` hold older datasets.
-- `src/components/rules-index/rules-index-export.json`: rule name → external URL, book page and (for ~590 entries) unit stat profiles (`stats`, `troopType`). `rules-map.js` resolves names/synonyms. `RulesIndex.jsx` shows descriptions in an iframe from the external site; `src/utils/rule-descriptions.js` fetches description text from `tow.whfb.app`.
+- `src/components/rules-index/rules-index-export.json`: rule name → external URL, book page and (for ~590 entries) unit stat profiles (`stats`, `troopType`). `rules-map.js` resolves names/synonyms. `RulesIndex.jsx` renders external rule pages natively through `src/utils/rule-content.js` (sanitized HTML, internal navigation/history and text-size controls), with an iframe fallback; `src/utils/rule-descriptions.js` fetches description text from `tow.whfb.app`. `src/utils/list-rules.js` groups unique special rules for the Rules Reference and Print views.
 - `src/i18n/*.json`: UI strings for en, de, fr, es, it, pl, cn.
+- `src/pages/changelog/Changelog.jsx`: user-facing release notes ("What's new?") rendered from `changelog.changeN` i18n keys.
 - `docs/datasets.md`: dataset JSON format reference.
-- `docs/adr/`: fork architecture decisions (read before changing hosting, theme or ownership boundaries).
+- `docs/adr/`: fork architecture decisions (read before changing hosting, theme, rule viewer or ownership boundaries).
+- `docs/ux/`: UX research notes and implemented/deferred list-building improvements.
 - `.opencode/skills/humanizer/`: prose editing pass for reader-facing copy.
 
 ## Ownership contract
@@ -77,6 +79,17 @@ Keep changes inside the boundary of the task, the same principle the PexegoUva n
 - All colors go through the CSS variables at the top of `src/App.css`. Do not put raw hex colors in component CSS; if a new token is needed, add it to both `:root` and `:root.dark`.
 - Print styles (`Print.css`) intentionally stay white/ink for paper.
 - See `docs/adr/0003-solarized-theme.md`.
+
+
+## Changelog and release notes
+
+Every user-facing change must be recorded in the "What's new?" page:
+
+1. Add an entry to `src/pages/changelog/Changelog.jsx` (newest release first) using the existing shape: `<h3>vX.Y</h3>`, a `<FormattedDate>`, and `<ul className="changelog__list">` with `<FormattedMessage id="changelog.changeN" />` items. Use `b`/`a` values for inline markup, as the existing entries do.
+2. Add the new `changelog.changeN` key (continuing the numeric sequence) to **all seven** `src/i18n/*.json` files. English placeholder copy is acceptable, but keep keys consistent.
+3. Bump `version` in `package.json` when cutting a release that adds changelog entries. This also busts the versioned rule-description cache.
+4. Keep entries factual and user-facing: describe what changed, not internal implementation details. Credit the original project and license where relevant.
+5. Record major UX/architecture decisions in `docs/adr/` (and UX research in `docs/ux/`) and link them from `AGENTS.md`/README when they affect future agent work.
 
 ## Prose
 
