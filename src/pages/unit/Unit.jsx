@@ -39,7 +39,7 @@ import {
   isWizard,
   getStats,
   getUnitStrength,
-  optionIsAvailable
+  optionIsAvailable,
 } from "../../utils/unit";
 import { getGameSystems, getCustomDatasetData } from "../../utils/game-systems";
 
@@ -698,8 +698,10 @@ export const Unit = ({ isMobile, previewData = {} }) => {
   const compositionRule = list?.compositionRule;
   const stats = unit.profile?.stats || getStats(unit, unitArmyComposition);
   const notes =
-    unit?.armyComposition?.[unitArmyComposition]?.compositionRule?.[compositionRule]?.notes ||
-    unit?.armyComposition?.[unitArmyComposition]?.notes || 
+    unit?.armyComposition?.[unitArmyComposition]?.compositionRule?.[
+      compositionRule
+    ]?.notes ||
+    unit?.armyComposition?.[unitArmyComposition]?.notes ||
     unit.notes;
   const lores =
     unit?.armyComposition?.[unitArmyComposition]?.lores || unit.lores;
@@ -839,8 +841,12 @@ export const Unit = ({ isMobile, previewData = {} }) => {
               </h2>
             )}
             {unit.command
-              .filter(
-                (unitCommand) => optionIsAvailable(unitCommand, unitArmyComposition, compositionRule)
+              .filter((unitCommand) =>
+                optionIsAvailable(
+                  unitCommand,
+                  unitArmyComposition,
+                  compositionRule,
+                ),
               )
               .map(
                 (
@@ -1004,8 +1010,12 @@ export const Unit = ({ isMobile, previewData = {} }) => {
                       {options?.length > 0 && active && (
                         <Fragment>
                           {options
-                            .filter(
-                              (unitCommand) => optionIsAvailable(unitCommand, unitArmyComposition, compositionRule)
+                            .filter((unitCommand) =>
+                              optionIsAvailable(
+                                unitCommand,
+                                unitArmyComposition,
+                                compositionRule,
+                              ),
                             )
                             .map((option, optionIndex) => {
                               const exclusiveCheckedOption = options.find(
@@ -1027,7 +1037,9 @@ export const Unit = ({ isMobile, previewData = {} }) => {
                                           options.indexOf(option),
                                         )
                                       }
-                                      checked={Boolean(option.active || option.alwaysActive)}
+                                      checked={Boolean(
+                                        option.active || option.alwaysActive,
+                                      )}
                                       className="checkbox__input"
                                       disabled={
                                         (exclusiveCheckedOption &&
@@ -1076,8 +1088,12 @@ export const Unit = ({ isMobile, previewData = {} }) => {
               <FormattedMessage id="unit.equipment" />
             </h2>
             {unit.equipment
-              .filter(
-                (unitEquipment) => optionIsAvailable(unitEquipment, unitArmyComposition, compositionRule)
+              .filter((unitEquipment) =>
+                optionIsAvailable(
+                  unitEquipment,
+                  unitArmyComposition,
+                  compositionRule,
+                ),
               )
               .filter(({ requiredMagicItem }) =>
                 requiredMagicItem ? unitHasItem(unit, requiredMagicItem) : true,
@@ -1132,8 +1148,12 @@ export const Unit = ({ isMobile, previewData = {} }) => {
               <FormattedMessage id="unit.armor" />
             </h2>
             {unit.armor
-              .filter(
-                (unitArmor) => optionIsAvailable(unitArmor, unitArmyComposition, compositionRule)
+              .filter((unitArmor) =>
+                optionIsAvailable(
+                  unitArmor,
+                  unitArmyComposition,
+                  compositionRule,
+                ),
               )
               .filter(({ requiredMagicItem }) =>
                 requiredMagicItem ? unitHasItem(unit, requiredMagicItem) : true,
@@ -1196,8 +1216,12 @@ export const Unit = ({ isMobile, previewData = {} }) => {
               <FormattedMessage id="unit.options" />
             </h2>
             {unit.options
-              .filter(
-                (unitOption) => optionIsAvailable(unitOption, unitArmyComposition, compositionRule)
+              .filter((unitOption) =>
+                optionIsAvailable(
+                  unitOption,
+                  unitArmyComposition,
+                  compositionRule,
+                ),
               )
               .filter(({ requiredMagicItem }) =>
                 requiredMagicItem ? unitHasItem(unit, requiredMagicItem) : true,
@@ -1267,9 +1291,12 @@ export const Unit = ({ isMobile, previewData = {} }) => {
                         {options?.length > 0 && active && (
                           <>
                             {options
-                              .filter(
-                                (option) =>
-                                  optionIsAvailable(option, unitArmyComposition, compositionRule),
+                              .filter((option) =>
+                                optionIsAvailable(
+                                  option,
+                                  unitArmyComposition,
+                                  compositionRule,
+                                ),
                               )
                               .map((option, optionIndex) => {
                                 const exclusiveCheckedOption = options.find(
@@ -1792,8 +1819,8 @@ export const Unit = ({ isMobile, previewData = {} }) => {
               <FormattedMessage id="unit.mount" />
             </h2>
             {unit.mounts
-              .filter(
-                (mount) => optionIsAvailable(mount, unitArmyComposition, compositionRule),
+              .filter((mount) =>
+                optionIsAvailable(mount, unitArmyComposition, compositionRule),
               )
               .filter(({ requiredMagicItem }) =>
                 requiredMagicItem ? unitHasItem(unit, requiredMagicItem) : true,
@@ -1837,8 +1864,12 @@ export const Unit = ({ isMobile, previewData = {} }) => {
                     {options?.length > 0 && active && (
                       <>
                         {options
-                          .filter(
-                            (option) => optionIsAvailable(option, unitArmyComposition, compositionRule),
+                          .filter((option) =>
+                            optionIsAvailable(
+                              option,
+                              unitArmyComposition,
+                              compositionRule,
+                            ),
                           )
                           .map((option, optionIndex) => {
                             const exclusiveCheckedOption = options.find(
@@ -1999,7 +2030,9 @@ export const Unit = ({ isMobile, previewData = {} }) => {
                   item.armyComposition[unitArmyComposition]?.maxPoints) ||
                 item.maxPoints;
 
-              if (!optionIsAvailable(item, unitArmyComposition, compositionRule)) {
+              if (
+                !optionIsAvailable(item, unitArmyComposition, compositionRule)
+              ) {
                 return null;
               }
 
@@ -2145,6 +2178,17 @@ export const Unit = ({ isMobile, previewData = {} }) => {
               </>
             )}
           </>
+        )}
+        {!isPreview && (
+          <Button
+            type="secondary"
+            centered
+            to={`/editor/${listId}`}
+            icon="back"
+            spaceTop
+          >
+            <FormattedMessage id="misc.backToList" />
+          </Button>
         )}
       </MainComponent>
     </>

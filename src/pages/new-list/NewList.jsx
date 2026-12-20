@@ -256,7 +256,7 @@ export const NewList = ({ isMobile }) => {
             options={armies}
             optionGroups={armyGroups}
             onChange={handleArmyChange}
-            selected="empire-of-man"
+            value={army}
             spaceBottom
             required
           />
@@ -266,6 +266,7 @@ export const NewList = ({ isMobile }) => {
                 <FormattedMessage id="new.armyComposition" />
               </label>
               <Select
+                key={army}
                 id="arcane-journal"
                 options={armyCompositionOptions}
                 onChange={handleArcaneJournalChange}

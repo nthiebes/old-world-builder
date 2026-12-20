@@ -28,32 +28,39 @@ export const RulesWithIcon = ({ textObject }) => {
   const ruleButtons = ruleString.split(/, | \+ |\[/);
 
   return ruleButtons.map((rule, index) => {
+    const displayRule = rule
+      .replace(/\[/g, "")
+      .replace(/\]/g, "")
+      .replace(/ *\{[^)]*\}/g, "");
+    const showRulesLabel = `${intl.formatMessage({
+      id: "misc.showRules",
+    })}: ${displayRule}`;
+
     return (
       <Fragment key={`${rule}-${index}`}>
         {getRuleData(textEn[index], listArmyComposition) ? (
           <span className="unit__rule-wrapper">
-            {rule
-              .replace(/\[/g, "")
-              .replace(/\]/g, "")
-              .replace(/ *\{[^)]*\}/g, "")}
+            {displayRule}
             <Button
               type="text"
               className="unit__rules"
               color="dark"
-              label={intl.formatMessage({ id: "misc.showRules" })}
+              label={showRulesLabel}
               icon="preview"
               onClick={() =>
-                dispatch(openRulesIndex({ activeRule: textEn[index] }))
+                dispatch(
+                  openRulesIndex({
+                    activeRule: textEn[index],
+                    ruleLabel: displayRule,
+                  }),
+                )
               }
             />
             {index !== ruleButtons.length - 1 && ", "}
           </span>
         ) : (
           <>
-            {rule
-              .replace(/\[/g, "")
-              .replace(/\]/g, "")
-              .replace(/ *\{[^)]*\}/g, "")}
+            {displayRule}
             {index !== ruleButtons.length - 1 && ", "}
           </>
         )}

@@ -19,6 +19,8 @@ import { getUnitPoints, getPoints, getAllPoints } from "../../utils/points";
 import { useLanguage } from "../../utils/useLanguage";
 import { validateList } from "../../utils/validation";
 import { removeFromLocalList } from "../../utils/list";
+import { collectUniqueRules } from "../../utils/list-rules";
+import { fetchRuleDescription } from "../../utils/rule-descriptions";
 import { deleteList, moveUnit } from "../../state/lists";
 import { setErrors } from "../../state/errors";
 
@@ -32,6 +34,10 @@ export const Editor = ({ isMobile }) => {
   const { language } = useLanguage();
   const [redirect, setRedirect] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [validationOpen, setValidationOpen] = useState(false);
+  const [rulesOpen, setRulesOpen] = useState(false);
+  const [rulesLoading, setRulesLoading] = useState(false);
+  const [ruleDescriptions, setRuleDescriptions] = useState({});
   const location = useLocation();
   const errors = useSelector((state) => state.errors);
   const list = useSelector((state) =>
@@ -76,6 +82,47 @@ export const Editor = ({ isMobile }) => {
     }
   }, [list, dispatch, language, intl]);
 
+  useEffect(() => {
+    if (!rulesOpen || !list) return;
+    const armyComposition = list.armyComposition || list.army;
+    const rules = collectUniqueRules(list, armyComposition);
+    if (rules.length === 0) {
+      setRuleDescriptions({});
+      setRulesLoading(false);
+      return;
+    }
+    let cancelled = false;
+    setRulesLoading(true);
+    Promise.all(
+      rules.map(({ rulePath }) =>
+        fetchRuleDescription(rulePath).then((description) => [
+          rulePath,
+          description,
+        ]),
+      ),
+    ).then((results) => {
+      if (cancelled) return;
+      setRuleDescriptions(Object.fromEntries(results));
+      setRulesLoading(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [rulesOpen, list]);
+
+  const validationErrors = errors.filter(({ section }) => section !== "home");
+  const scrollToSection = (section) => {
+    setValidationOpen(false);
+    const target = document.getElementById(
+      `editor-section-${section || "global"}`,
+    );
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   if (redirect) {
     return <Redirect to="/" />;
   }
@@ -100,6 +147,7 @@ export const Editor = ({ isMobile }) => {
 
   const armyComposition = list.armyComposition || list.army;
   const compositionRule = list.compositionRule;
+  const uniqueRules = collectUniqueRules(list, armyComposition);
   const allPoints = getAllPoints(list);
   const lordsPoints = getPoints({ list, type: "lords" });
   const heroesPoints = getPoints({ list, type: "heroes" });
@@ -167,6 +215,65 @@ export const Editor = ({ isMobile }) => {
       points: alliesPoints,
       armyComposition,
     });
+  const pointIssues = [];
+  if (list.lords && lordsData?.diff > 0) {
+    pointIssues.push({
+      section: "lords",
+      message: "editor.pointsTooMany",
+      diff: lordsData.diff,
+    });
+  }
+  if (list.heroes && heroesData?.diff > 0) {
+    pointIssues.push({
+      section: "heroes",
+      message: "editor.pointsTooMany",
+      diff: heroesData.diff,
+    });
+  }
+  if (list.characters && charactersData?.diff > 0) {
+    pointIssues.push({
+      section: "characters",
+      message: "editor.pointsTooMany",
+      diff: charactersData.diff,
+    });
+  }
+  if (coreData?.diff > 0) {
+    pointIssues.push({
+      section: "core",
+      message: "editor.pointsMissing",
+      diff: coreData.diff,
+    });
+  }
+  if (specialData?.diff > 0) {
+    pointIssues.push({
+      section: "special",
+      message: "editor.pointsTooMany",
+      diff: specialData.diff,
+    });
+  }
+  if (rareData?.diff > 0) {
+    pointIssues.push({
+      section: "rare",
+      message: "editor.pointsTooMany",
+      diff: rareData.diff,
+    });
+  }
+  if (list.mercenaries && mercenariesData?.diff > 0) {
+    pointIssues.push({
+      section: "mercenaries",
+      message: "editor.pointsTooMany",
+      diff: mercenariesData.diff,
+    });
+  }
+  if (list.allies && alliesData?.diff > 0) {
+    pointIssues.push({
+      section: "allies",
+      message: "editor.pointsTooMany",
+      diff: alliesData.diff,
+    });
+  }
+  const allValidationIssues = [...validationErrors, ...pointIssues];
+
   const moreButtons = [
     {
       name: intl.formatMessage({
@@ -249,6 +356,63 @@ export const Editor = ({ isMobile }) => {
         </div>
       </Dialog>
 
+      <Dialog open={validationOpen} onClose={() => setValidationOpen(false)}>
+        <h2 className="editor__validation-title">
+          <FormattedMessage id="editor.validationTitle" />
+        </h2>
+        <ul className="editor__validation-list">
+          {allValidationIssues.map((error, index) => (
+            <li key={`${error.message}-${index}`}>
+              <button
+                type="button"
+                className="editor__validation-item"
+                onClick={() => scrollToSection(error.section)}
+              >
+                <Icon
+                  symbol="error"
+                  color="red"
+                  className="error-message__icon"
+                />
+                <span>
+                  <FormattedMessage id={error.message} values={error} />
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </Dialog>
+
+      <Dialog open={rulesOpen} onClose={() => setRulesOpen(false)}>
+        <div className="editor__rules-dialog">
+          <h2 className="editor__rules-title">
+            <FormattedMessage id="print.rulesReference" />
+          </h2>
+          {rulesLoading ? (
+            <p>
+              <FormattedMessage id="print.loadingRules" />
+            </p>
+          ) : uniqueRules.length === 0 ? (
+            <p>
+              <FormattedMessage id="editor.noRules" />
+            </p>
+          ) : (
+            <dl className="editor__rules-list">
+              {uniqueRules.map(({ displayName, rulePath, pageRef }) => {
+                const description = ruleDescriptions[rulePath];
+                const content = description || pageRef;
+                if (!content) return null;
+                return (
+                  <div key={rulePath} className="editor__rule-entry">
+                    <dt>{displayName}</dt>
+                    <dd>{content}</dd>
+                  </div>
+                );
+              })}
+            </dl>
+          )}
+        </div>
+      </Dialog>
+
       {isMobile && (
         <Header
           to="/"
@@ -300,7 +464,42 @@ export const Editor = ({ isMobile }) => {
             navigationIcon="more"
           />
         )}
-        <section>
+        <div
+          className={classNames(
+            "editor__validation-bar",
+            allValidationIssues.length === 0
+              ? "editor__validation-bar--valid"
+              : "editor__validation-bar--invalid",
+          )}
+          role="status"
+          aria-live="polite"
+        >
+          <Icon
+            symbol={allValidationIssues.length === 0 ? "check" : "error"}
+            color={allValidationIssues.length === 0 ? "green" : "red"}
+          />
+          <span className="editor__validation-text">
+            {allValidationIssues.length === 0 ? (
+              <FormattedMessage id="editor.validationValid" />
+            ) : (
+              <FormattedMessage
+                id="editor.validationIssues"
+                values={{ count: allValidationIssues.length }}
+              />
+            )}
+          </span>
+          {allValidationIssues.length > 0 && (
+            <Button
+              type="text"
+              color="dark"
+              icon="preview"
+              onClick={() => setValidationOpen(true)}
+            >
+              <FormattedMessage id="editor.reviewIssues" />
+            </Button>
+          )}
+        </div>
+        <section id="editor-section-global">
           {errors
             .filter(({ section }) => section === "global" || section === "home")
             .map(({ message }) => (
@@ -310,7 +509,7 @@ export const Editor = ({ isMobile }) => {
             ))}
         </section>
         {list.lords && (
-          <section className="editor__section">
+          <section id="editor-section-lords" className="editor__section">
             <header className="editor__header">
               <h2>
                 <FormattedMessage id="editor.lords" />
@@ -353,7 +552,7 @@ export const Editor = ({ isMobile }) => {
         )}
 
         {list.heroes && (
-          <section className="editor__section">
+          <section id="editor-section-heroes" className="editor__section">
             <header className="editor__header">
               <h2>
                 <FormattedMessage id="editor.heroes" />
@@ -396,7 +595,7 @@ export const Editor = ({ isMobile }) => {
         )}
 
         {list.characters && (
-          <section className="editor__section">
+          <section id="editor-section-characters" className="editor__section">
             <header className="editor__header">
               <h2>
                 <FormattedMessage id="editor.characters" />
@@ -455,7 +654,7 @@ export const Editor = ({ isMobile }) => {
           </section>
         )}
 
-        <section className="editor__section">
+        <section id="editor-section-core" className="editor__section">
           <header className="editor__header">
             <h2>
               <FormattedMessage id="editor.core" />
@@ -514,7 +713,7 @@ export const Editor = ({ isMobile }) => {
           </Button>
         </section>
 
-        <section className="editor__section">
+        <section id="editor-section-special" className="editor__section">
           <header className="editor__header">
             <h2>
               <FormattedMessage id="editor.special" />
@@ -572,7 +771,7 @@ export const Editor = ({ isMobile }) => {
           </Button>
         </section>
 
-        <section className="editor__section">
+        <section id="editor-section-rare" className="editor__section">
           <header className="editor__header">
             <h2>
               <FormattedMessage id="editor.rare" />
@@ -635,7 +834,10 @@ export const Editor = ({ isMobile }) => {
           armyComposition &&
           list?.army !== "daemons-of-chaos" &&
           armyComposition !== "vampire-counts" && (
-            <section className="editor__section">
+            <section
+              id="editor-section-mercenaries"
+              className="editor__section"
+            >
               <header className="editor__header">
                 <h2>
                   <FormattedMessage id="editor.mercenaries" />
@@ -700,7 +902,7 @@ export const Editor = ({ isMobile }) => {
           alliesData &&
           (list?.army !== "daemons-of-chaos" ||
             list?.armyComposition === "doc-renegade") && (
-            <section className="editor__section">
+            <section id="editor-section-allies" className="editor__section">
               <header className="editor__header">
                 <h2>
                   <FormattedMessage id="editor.allies" />
@@ -759,6 +961,25 @@ export const Editor = ({ isMobile }) => {
             </section>
           )}
 
+        <div className="editor__actions">
+          <Button type="secondary" to={`/print/${listId}`} icon="print">
+            <FormattedMessage id="misc.print" />
+          </Button>
+          <Button
+            type="secondary"
+            to={`/editor/${listId}/export`}
+            icon="export"
+          >
+            <FormattedMessage id="misc.export" />
+          </Button>
+          <Button
+            type="secondary"
+            onClick={() => setRulesOpen(true)}
+            icon="preview"
+          >
+            <FormattedMessage id="print.rulesReference" />
+          </Button>
+        </div>
         <Button
           type="secondary"
           centered

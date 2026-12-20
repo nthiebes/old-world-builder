@@ -33,13 +33,23 @@ export const Select = ({
   );
   if (optionGroups) {
     innerElements = optionGroups.map(({ id: groupId, ...group }) => (
-      <optgroup label={group[`name_${language}`] || group.name_en} key={groupId}>
-        {options.filter((option) => option.group === groupId).map(mapSelectElements)}
+      <optgroup
+        label={group[`name_${language}`] || group.name_en}
+        key={groupId}
+      >
+        {options
+          .filter((option) => option.group === groupId)
+          .map(mapSelectElements)}
       </optgroup>
     ));
     innerElements = innerElements.concat(
-      options.filter((option) => !option.group || optionGroups.findIndex((group) => group.id === option.group) < 0)
-        .map(mapSelectElements)
+      options
+        .filter(
+          (option) =>
+            !option.group ||
+            optionGroups.findIndex((group) => group.id === option.group) < 0,
+        )
+        .map(mapSelectElements),
     );
   } else {
     innerElements = options.map(mapSelectElements);
@@ -52,13 +62,13 @@ export const Select = ({
       required={required}
       onChange={handleOnChange}
       value={value}
-      defaultValue={selected}
+      defaultValue={value === undefined ? selected : undefined}
       disabled={disabled}
       className={classNames(
         "select",
         spaceTop && "select--spaceTop",
         spaceBottom && "select--spaceBottom",
-        className
+        className,
       )}
     >
       {innerElements}

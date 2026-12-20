@@ -83,3 +83,122 @@
   justify-content: space-between;
   margin-top: 1rem;
 }
+
+.editor__validation-bar {
+  position: sticky;
+  top: 62px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+  border: 2px solid var(--color-list);
+  border-radius: 5px;
+  background: var(--color-background-lighter);
+}
+
+.editor__validation-bar--invalid {
+  border-color: var(--color-error);
+}
+
+.editor__validation-bar--valid {
+  border-color: var(--color-success);
+}
+
+.editor__validation-text {
+  flex-grow: 1;
+  font-weight: 700;
+}
+
+.editor__validation-bar--invalid .editor__validation-text {
+  color: var(--color-error);
+}
+
+.editor__validation-bar--valid .editor__validation-text {
+  color: var(--color-success);
+}
+
+.editor__validation-bar .button {
+  height: auto;
+  padding: 0.25rem 0.5rem;
+  white-space: normal;
+}
+
+.editor__validation-title,
+.editor__rules-title {
+  margin-bottom: 1rem;
+}
+
+.editor__validation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 60vh;
+  overflow-y: auto;
+  max-width: 32rem;
+}
+
+.editor__validation-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem;
+  text-align: left;
+  cursor: pointer;
+  color: var(--color-error);
+  background: transparent;
+  border-bottom: 1px solid var(--color-list);
+}
+
+.editor__validation-item:hover,
+.editor__validation-item:focus-visible {
+  background: var(--color-list);
+}
+
+.editor__rules-dialog {
+  width: min(78vw, 720px);
+  max-height: 68vh;
+  overflow-y: auto;
+}
+
+.editor__rules-list {
+  margin: 0;
+}
+
+.editor__rule-entry {
+  margin-bottom: 0.85rem;
+}
+
+.editor__rule-entry dt {
+  font-weight: 700;
+  color: var(--color-headline);
+}
+
+.editor__rule-entry dd {
+  margin: 0.15rem 0 0 0;
+  line-height: 1.45;
+}
+
+.editor__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.editor__actions .button {
+  flex: 1 1 auto;
+}
+
+@media (max-width: 599px) {
+  .editor__rules-dialog {
+    width: 82vw;
+  }
+
+  .editor__actions .button {
+    flex-basis: 100%;
+  }
+}

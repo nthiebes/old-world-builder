@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import { useDispatch } from "react-redux";
+import { useIntl } from "react-intl";
 
 import { useLanguage } from "../../utils/useLanguage";
 import { openRulesIndex } from "../../state/rules-index";
@@ -12,6 +13,7 @@ export const RulesLinksText = ({
   armyComposition,
 }) => {
   const dispatch = useDispatch();
+  const intl = useIntl();
   const { language } = useLanguage();
 
   if (!textObject?.name_en) {
@@ -24,6 +26,7 @@ export const RulesLinksText = ({
 
   return ruleButtons.map((rule, index) => {
     const ruleData = getRuleData(textEn[index], armyComposition);
+    const displayRule = rule.replace(/ *\{[^)]*\}/g, "");
 
     return (
       <Fragment key={rule}>
@@ -31,11 +34,19 @@ export const RulesLinksText = ({
           <>
             <button
               className="unit__rule"
+              aria-label={`${intl.formatMessage({
+                id: "misc.showRules",
+              })}: ${displayRule}`}
               onClick={() =>
-                dispatch(openRulesIndex({ activeRule: textEn[index] }))
+                dispatch(
+                  openRulesIndex({
+                    activeRule: textEn[index],
+                    ruleLabel: displayRule,
+                  }),
+                )
               }
             >
-              {rule.replace(/ *\{[^)]*\}/g, "")}
+              {displayRule}
             </button>
             {showPageNumbers && ` [${ruleData.page}]`}
             {index !== ruleButtons.length - 1 && ", "}

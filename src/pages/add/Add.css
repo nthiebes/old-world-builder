@@ -45,3 +45,39 @@
 .list__inner--delete {
   padding-right: 5.5rem;
 }
+
+.add__search {
+  margin-bottom: 1rem;
+}
+
+.add__search-label {
+  padding-bottom: 0.25rem;
+}
+
+.add__search-field {
+  position: relative;
+}
+
+.add__search-input {
+  margin: 0;
+  padding-right: 3rem;
+}
+
+.add__search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.add__search-clear {
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.6rem;
+}
+
+.add__no-results {
+  margin: 1rem 0;
+  text-align: center;
+  font-style: italic;
+  color: var(--color-font-medium);
+}

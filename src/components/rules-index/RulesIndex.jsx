@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { FormattedMessage } from "react-intl";
 import { useParams } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
@@ -12,7 +12,9 @@ import { getRuleData } from "./rules-map";
 import "./RulesIndex.css";
 
 export const RulesIndex = () => {
-  const { open, activeRule } = useSelector((state) => state.rulesIndex);
+  const { open, activeRule, activeRuleLabel } = useSelector(
+    (state) => state.rulesIndex,
+  );
   const [isLoading, setIsLoading] = useState(true);
   const { listId } = useParams();
   const list = useSelector((state) =>
@@ -26,10 +28,29 @@ export const RulesIndex = () => {
   };
   const ruleUrl = getRuleData(activeRule, listArmyComposition)?.url;
 
+  useEffect(() => {
+    if (open) {
+      setIsLoading(true);
+    }
+  }, [activeRule, open]);
+
   return (
     <Dialog open={open} onClose={handleClose}>
       {ruleUrl ? (
-        <>
+        <div className="rules-index">
+          <div className="rules-index__header">
+            <strong className="rules-index__title">
+              {activeRuleLabel || activeRule}
+            </strong>
+            <a
+              className="rules-index__external"
+              href={ruleUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FormattedMessage id="rules.openExternal" />
+            </a>
+          </div>
           <iframe
             onLoad={() => setIsLoading(false)}
             className={classNames(
@@ -37,12 +58,12 @@ export const RulesIndex = () => {
               !isLoading && "rules-index__iframe--show",
             )}
             src={ruleUrl}
-            title="Warhammer: The Old World Online Rules Index"
-            height="500"
-            width="700"
+            title={`Warhammer: The Old World rules — ${
+              activeRuleLabel || activeRule
+            }`}
           />
           {isLoading && <Spinner className="rules-index__spinner" />}
-        </>
+        </div>
       ) : (
         <p>
           <FormattedMessage id="editor.noRuleFound" />

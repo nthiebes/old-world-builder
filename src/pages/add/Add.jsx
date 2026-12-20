@@ -29,6 +29,12 @@ import "./Add.css";
 let allAllies = [];
 let allMercenaries = [];
 
+const normalizeSearch = (value = "") =>
+  value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+
 export const Add = ({ isMobile }) => {
   const MainComponent = isMobile ? Main : Fragment;
   const { listId, type } = useParams();
@@ -36,6 +42,7 @@ export const Add = ({ isMobile }) => {
   const [redirect, setRedirect] = useState(null);
   const [alliesLoaded, setAlliesLoaded] = useState(0);
   const [mercenariesLoaded, setMercenariesLoaded] = useState(0);
+  const [search, setSearch] = useState("");
   const intl = useIntl();
   const location = useLocation();
   const { language } = useLanguage();
@@ -53,6 +60,14 @@ export const Add = ({ isMobile }) => {
     (unit) =>
       unit.armyComposition === list?.armyComposition && unit.category === type,
   );
+  const normalizedSearch = normalizeSearch(search.trim());
+  const matchesSearch = (unit) => {
+    if (!normalizedSearch) return true;
+    const localizedName = getUnitName({ unit, language }) || "";
+    return normalizeSearch(`${localizedName} ${unit.name_en || ""}`).includes(
+      normalizedSearch,
+    );
+  };
   const handleAdd = (unit, ally, unitType, magicItemsArmy) => {
     const newUnit = {
       ...unit,
@@ -317,6 +332,40 @@ export const Add = ({ isMobile }) => {
     }
   }
 
+  const mainUnits =
+    type !== "allies" && type !== "mercenaries" && army
+      ? [...army[type]]
+          .sort((a, b) => {
+            const pointsA = getUnitPoints(a, {
+              ally: a.army,
+            });
+            const pointsB = getUnitPoints(b, {
+              ally: b.army,
+            });
+            return pointsB - pointsA;
+          })
+          .filter((unit) => !unit.detachment && matchesSearch(unit))
+      : [];
+  const visibleMercenaries =
+    type === "mercenaries" ? allMercenaries.filter(matchesSearch) : [];
+  const visibleFavorites = validFavorites.filter(matchesSearch);
+  const alliesHasResults =
+    type === "allies" &&
+    allAllies.some(({ characters, core, special, rare }) =>
+      [
+        ...characters,
+        ...core.filter((unit) => !unit.detachment),
+        ...special.filter((unit) => !unit.detachment),
+        ...rare.filter((unit) => !unit.detachment),
+      ].some(matchesSearch),
+    );
+  const noResults =
+    Boolean(normalizedSearch) &&
+    mainUnits.length === 0 &&
+    visibleMercenaries.length === 0 &&
+    visibleFavorites.length === 0 &&
+    !alliesHasResults;
+
   return (
     <>
       <Helmet>
@@ -343,6 +392,37 @@ export const Add = ({ isMobile }) => {
               id: "add.title",
             })}
           />
+        )}
+        <div className="add__search">
+          <label htmlFor="unit-search" className="add__search-label">
+            <FormattedMessage id="add.search" />
+          </label>
+          <div className="add__search-field">
+            <input
+              id="unit-search"
+              type="search"
+              className="input add__search-input"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder={intl.formatMessage({ id: "add.search" })}
+              autoComplete="off"
+            />
+            {search && (
+              <Button
+                type="text"
+                color="dark"
+                icon="close"
+                className="add__search-clear"
+                label={intl.formatMessage({ id: "add.clearSearch" })}
+                onClick={() => setSearch("")}
+              />
+            )}
+          </div>
+        </div>
+        {noResults && (
+          <p className="add__no-results">
+            <FormattedMessage id="add.noResults" />
+          </p>
         )}
         {type === "allies" && (
           <>
@@ -402,10 +482,32 @@ export const Add = ({ isMobile }) => {
                     }
                     return false;
                   });
+                  const filteredCharacters =
+                    tempCharacters.filter(matchesSearch);
+                  const filteredCore = tempCore
+                    .filter((unit) => !unit.detachment)
+                    .filter(matchesSearch);
+                  const filteredSpecial = tempSpecial
+                    .filter((unit) => !unit.detachment)
+                    .filter(matchesSearch);
+                  const filteredRare = tempRare
+                    .filter((unit) => !unit.detachment)
+                    .filter(matchesSearch);
+                  const hasAlliedMatches =
+                    filteredCharacters.length +
+                      filteredCore.length +
+                      filteredSpecial.length +
+                      filteredRare.length >
+                    0;
+
+                  if (!hasAlliedMatches) {
+                    return null;
+                  }
 
                   return (
                     <Expandable
                       key={index}
+                      open={Boolean(normalizedSearch)}
                       headline={`${
                         game?.armies.find((army) => army.id === ally)[
                           `name_${language}`
@@ -420,7 +522,7 @@ export const Add = ({ isMobile }) => {
                           : ""
                       }`}
                     >
-                      {tempCharacters.map((unit) =>
+                      {filteredCharacters.map((unit) =>
                         getUnit({
                           unit,
                           ally: armyComposition,
@@ -428,36 +530,30 @@ export const Add = ({ isMobile }) => {
                           magicItemsArmy,
                         }),
                       )}
-                      {tempCore
-                        .filter((unit) => !unit.detachment)
-                        .map((unit) =>
-                          getUnit({
-                            unit,
-                            ally: armyComposition,
-                            unitType: "core",
-                            magicItemsArmy,
-                          }),
-                        )}
-                      {tempSpecial
-                        .filter((unit) => !unit.detachment)
-                        .map((unit) =>
-                          getUnit({
-                            unit,
-                            ally: armyComposition,
-                            unitType: "special",
-                            magicItemsArmy,
-                          }),
-                        )}
-                      {tempRare
-                        .filter((unit) => !unit.detachment)
-                        .map((unit) =>
-                          getUnit({
-                            unit,
-                            ally: armyComposition,
-                            unitType: "rare",
-                            magicItemsArmy,
-                          }),
-                        )}
+                      {filteredCore.map((unit) =>
+                        getUnit({
+                          unit,
+                          ally: armyComposition,
+                          unitType: "core",
+                          magicItemsArmy,
+                        }),
+                      )}
+                      {filteredSpecial.map((unit) =>
+                        getUnit({
+                          unit,
+                          ally: armyComposition,
+                          unitType: "special",
+                          magicItemsArmy,
+                        }),
+                      )}
+                      {filteredRare.map((unit) =>
+                        getUnit({
+                          unit,
+                          ally: armyComposition,
+                          unitType: "rare",
+                          magicItemsArmy,
+                        }),
+                      )}
                     </Expandable>
                   );
                 },
@@ -467,31 +563,21 @@ export const Add = ({ isMobile }) => {
         )}
         {type === "mercenaries" && (
           <ul>
-            {allMercenaries.map((unit) => getUnit({ unit, ally: unit.army }))}
+            {visibleMercenaries.map((unit) =>
+              getUnit({ unit, ally: unit.army }),
+            )}
           </ul>
         )}
         {type !== "allies" && type !== "mercenaries" && (
-          <ul>
-            {[...army[type]]
-              .sort((a, b) => {
-                const pointsA = getUnitPoints(a, {
-                  ally: a.army,
-                });
-                const pointsB = getUnitPoints(b, {
-                  ally: b.army,
-                });
-                return pointsB - pointsA;
-              })
-              .map((unit) => !unit.detachment && getUnit({ unit }))}
-          </ul>
+          <ul>{mainUnits.map((unit) => getUnit({ unit }))}</ul>
         )}
-        {validFavorites.length > 0 && (
+        {visibleFavorites.length > 0 && (
           <>
             <h2 className="add__favorites-headline">
               <FormattedMessage id="add.favorites" />
             </h2>
             <ul className="add__favorites-list">
-              {validFavorites.map((unit) =>
+              {visibleFavorites.map((unit) =>
                 getUnit({ unit, deleteButton: true }),
               )}
             </ul>

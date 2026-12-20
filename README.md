@@ -6,6 +6,7 @@ Fork changes:
 
 - **Solarized Dark** theme shared with the PexegoUva News Digest (Solarized Light for the light setting; dark by default).
 - **Ad-free personal fork:** removed partnership banners, affiliate links, the PayPal donation prompt, upstream Sentry/Piwik reporting and referral UTM parameters. Creator credits, community credits and the CC BY 4.0 license are preserved.
+- **UX iteration (building & reading lists):** sticky validation summary with jump-to-section review, searchable unit picker, list-wide Rules Reference modal, improved rule viewer, visible Print/Export actions, responsive desktop workspace and accessibility fixes. See [`docs/ux/list-building-ui-ux-study.md`](docs/ux/list-building-ui-ux-study.md) and [ADR 0005](docs/adr/0005-list-building-and-rules-reading-ux.md).
 - GitHub Pages project-site hosting: base-path-aware assets/data/routes and a generated `404.html` SPA fallback.
 - Agent-ready workflow: [`AGENTS.md`](AGENTS.md), architecture decisions in [`docs/adr/`](docs/adr/README.md), vendored Humanizer skill and an executable `yarn verify` gate (tests + build) run in CI and before deploy.
 

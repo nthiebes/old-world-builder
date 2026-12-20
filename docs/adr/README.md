@@ -6,3 +6,4 @@ Fork decisions, following the same ADR style as the PexegoUva News Digest:
 - [ADR 0002 — GitHub Pages project-site deployment](0002-github-pages-project-site-deployment.md)
 - [ADR 0003 — Solarized theme](0003-solarized-theme.md)
 - [ADR 0004 — Ad-free personal fork cleanup](0004-ad-free-personal-fork-cleanup.md)
+- [ADR 0005 — List-building and rules-reading UX improvements](0005-list-building-and-rules-reading-ux.md)

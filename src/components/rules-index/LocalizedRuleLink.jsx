@@ -1,4 +1,4 @@
-import { FormattedMessage } from "react-intl";
+import { FormattedMessage, useIntl } from "react-intl";
 import { useDispatch } from "react-redux";
 
 import { normalizeRuleName } from "../../utils/string";
@@ -12,6 +12,7 @@ export const LocalizedRuleLink = ({
   showPageNumber,
 }) => {
   const dispatch = useDispatch();
+  const intl = useIntl();
   const normalizedRuleName = normalizeRuleName(ruleName);
   const ruleData = getRuleData(normalizedRuleName);
 
@@ -19,8 +20,16 @@ export const LocalizedRuleLink = ({
     <>
       <button
         className="unit__rule"
+        aria-label={`${intl.formatMessage({
+          id: "misc.showRules",
+        })}: ${ruleName}`}
         onClick={() =>
-          dispatch(openRulesIndex({ activeRule: normalizedRuleName }))
+          dispatch(
+            openRulesIndex({
+              activeRule: normalizedRuleName,
+              ruleLabel: ruleName,
+            }),
+          )
         }
       >
         <FormattedMessage

@@ -4,6 +4,7 @@ export const rulesIndexSlice = createSlice({
   name: "rulesIndex",
   initialState: {
     activeRule: "",
+    activeRuleLabel: "",
     open: false,
   },
   reducers: {
@@ -11,11 +12,17 @@ export const rulesIndexSlice = createSlice({
       return {
         ...state,
         activeRule: payload.activeRule,
+        activeRuleLabel: payload.ruleLabel || payload.activeRule,
         open: true,
       };
     },
     closeRulesIndex: (state) => {
-      return { ...state, activeRule: "", open: false };
+      return {
+        ...state,
+        activeRule: "",
+        activeRuleLabel: "",
+        open: false,
+      };
     },
   },
 });

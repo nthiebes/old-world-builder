@@ -24,9 +24,11 @@ export const RuleWithIcon = ({ name, armyComposition, isDark, className }) => {
       type="text"
       className={classNames("rule-icon", className && className)}
       color={isDark ? "dark" : "light"}
-      label={intl.formatMessage({ id: "misc.showRules" })}
+      label={`${intl.formatMessage({ id: "misc.showRules" })}: ${name}`}
       icon="preview"
-      onClick={() => dispatch(openRulesIndex({ activeRule: name }))}
+      onClick={() =>
+        dispatch(openRulesIndex({ activeRule: name, ruleLabel: name }))
+      }
     />
   ) : null;
 };
