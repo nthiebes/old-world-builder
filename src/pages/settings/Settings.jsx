@@ -33,6 +33,8 @@ export const Settings = () => {
           ? "dark"
           : newSettings.colorScheme === "light"
           ? "light"
+          : newSettings.colorScheme === "solarized"
+          ? "solarized"
           : defaultColorScheme
           ? "dark"
           : "light";
@@ -51,7 +53,10 @@ export const Settings = () => {
             id: "footer.settings",
           })}`}
         </title>
-        <link rel="canonical" href="https://pexegouva.github.io/old-world-builder-pexegouva/settings" />
+        <link
+          rel="canonical"
+          href="https://pexegouva.github.io/old-world-builder-pexegouva/settings"
+        />
       </Helmet>
 
       <Header headline="Old World Builder" hasMainNavigation hasHomeButton />
@@ -128,6 +133,19 @@ export const Settings = () => {
           />
           <label htmlFor="color-scheme-dark" className="radio__label">
             <FormattedMessage id="settings.colorSchemeDark" />
+          </label>
+        </div>
+        <div className="radio">
+          <input
+            type="radio"
+            id="color-scheme-solarized"
+            value="solarized"
+            onChange={handleSettingChange("colorScheme", "solarized")}
+            checked={settings.colorScheme === "solarized"}
+            className="radio__input"
+          />
+          <label htmlFor="color-scheme-solarized" className="radio__label">
+            <FormattedMessage id="settings.colorSchemeSolarized" />
           </label>
         </div>
 

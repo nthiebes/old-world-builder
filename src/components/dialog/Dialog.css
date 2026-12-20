@@ -19,11 +19,20 @@
 }
 
 .dark .dialog {
+  background: #111;
+  border-color: #999;
+}
+
+.dark label {
+  color: var(--color-font);
+}
+
+.solarized .dialog {
   background: var(--color-background-lighter);
   border-color: var(--color-list);
 }
 
-.dark label {
+.solarized label {
   color: var(--color-font);
 }
 

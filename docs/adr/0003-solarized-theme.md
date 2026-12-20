@@ -1,6 +1,6 @@
 # ADR 0003: Solarized theme
 
-- **Status:** Accepted
+- **Status:** Superseded by ADR 0008 for palette and color-scheme options
 - **Date:** 2026-12-19
 - **Decision owner:** PexegoUva
 - **Related:** `src/App.css`, `src/components/button/Button.css`, `src/components/dialog/Dialog.css`, `src/index.jsx`, `src/state/settings.js`, PexegoUva News Digest `assets/site.css`

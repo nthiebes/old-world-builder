@@ -199,12 +199,14 @@
   opacity: 1;
 }
 
-.dark .rules-index__iframe {
+.dark .rules-index__iframe,
+.solarized .rules-index__iframe {
   filter: invert(1) hue-rotate(175deg);
   background: #eee;
 }
 
-.dark .rules-index__spinner {
+.dark .rules-index__spinner,
+.solarized .rules-index__spinner {
   color: var(--color-font);
 }
 

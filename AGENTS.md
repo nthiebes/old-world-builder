@@ -75,10 +75,10 @@ Keep changes inside the boundary of the task, the same principle the PexegoUva n
 
 ## Theme rules
 
-- The fork uses the **Solarized Dark** palette shared with the PexegoUva News Digest, with Solarized Light for the light setting; the app defaults to dark.
-- All colors go through the CSS variables at the top of `src/App.css`. Do not put raw hex colors in component CSS; if a new token is needed, add it to both `:root` and `:root.dark`.
+- Color schemes are explicit classes on `<html>`: `light` (default `:root`), `dark` (`.dark`), and `solarized` (`.solarized`, the Solarized Dark palette shared with the PexegoUva News Digest). The app defaults to the original `dark` scheme; users can pick any scheme (or `auto`) in Settings.
+- All colors go through the CSS variables at the top of `src/App.css`. Do not put raw hex colors in component CSS; if a new token is needed, add it to `:root`, `:root.dark` and `:root.solarized` (and add matching `.dark`/`.solarized` selectors wherever component CSS targets dark mode).
 - Print styles (`Print.css`) intentionally stay white/ink for paper.
-- See `docs/adr/0003-solarized-theme.md`.
+- See `docs/adr/0008-theme-options-original-light-dark-and-solarized.md` (supersedes the palette part of ADR 0003).
 
 
 ## Changelog and release notes

@@ -4,7 +4,7 @@ Personal fork of [nthiebes/old-world-builder](https://github.com/nthiebes/old-wo
 
 Fork changes:
 
-- **Solarized Dark** theme shared with the PexegoUva News Digest (Solarized Light for the light setting; dark by default).
+- **Theme options:** the original Light and Dark palettes plus **Solarized Dark** (shared with the PexegoUva News Digest) selectable in Settings.
 - **Ad-free personal fork:** removed partnership banners, affiliate links, the PayPal donation prompt, upstream Sentry/Piwik reporting and referral UTM parameters. Creator credits, community credits and the CC BY 4.0 license are preserved.
 - **UX iteration (building & reading lists):** sticky validation summary with jump-to-section review, searchable unit picker, list-wide Rules Reference modal, native sanitized rule viewer with in-modal rule navigation, back history and text-size controls, visible Print/Export actions, responsive desktop workspace and accessibility fixes. See [`docs/ux/list-building-ui-ux-study.md`](docs/ux/list-building-ui-ux-study.md) and [ADR 0005](docs/adr/0005-list-building-and-rules-reading-ux.md).
 - GitHub Pages project-site hosting: base-path-aware assets/data/routes and a generated `404.html` SPA fallback.

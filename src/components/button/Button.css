@@ -25,13 +25,13 @@
 
 @media (hover: hover) {
   .button--primary:hover {
-    color: var(--color-button-font);
+    color: var(--color-button-font-hover);
   }
 }
 
 .button--primary:focus,
 .button--primary:active {
-  color: var(--color-button-font);
+  color: var(--color-button-font-hover);
 }
 
 .button--secondary,
