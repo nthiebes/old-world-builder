@@ -37,7 +37,7 @@ The best tools reduce context switching (rulebook/wiki/app), make legality visib
 
 1. **Fixed four-column desktop grid.** Every column was 25% wide. With only the home + editor columns open, two columns sat in the middle of a 1440px screen with two empty columns, while the unit panel was cramped into ~340px for stats, options and rules.
 2. **Validation was easy to miss.** Errors appeared inline in sections and section headers showed point deficits, but there was no persistent summary of how many problems existed, no positive "list is valid" confirmation, and no single place to review/jump to all issues. The Old Warrior explicitly calls this OWB's biggest weakness versus New Recruit's visible warning system.
-3. **Rule lookup was one-by-one.** Each rule had an eye icon that opened a bare iframe with no rule title, no external link and a small fixed size. Comparing several rules or checking every special rule in a finished list meant opening/closing the same modal repeatedly. New Recruit's "list with descriptions" pattern and the existing Print rules reference show the value of a grouped reference.
+3. **Rule lookup was one-by-one and the embed was visually foreign.** Each rule had an eye icon that opened an iframe showing the external site's own header, breadcrumbs, copy/report buttons, blue links and — in dark mode — an inverted, hue-rotated page. There was no consistent typography, no page reference, no external-link escape hatch and a small fixed size. Comparing several rules or checking every special rule in a finished list meant opening/closing the same modal repeatedly.
 4. **Adding units had no search.** Factions have 15–40+ entries; the Add screen was a long sorted list. New Recruit's unit search includes a clear button; our add screen now needs the same for mobile and desktop.
 5. **List reading actions were hidden.** Print and Export lived in the three-dot header menu, while the bottom of the editor only offered Game view. Reading/exporting the list is a core loop, so it should be visible.
 6. **Small selection bug in New list.** The faction `<select>` was uncontrolled with a hard-coded `"empire-of-man"` default, so changing game system/army could leave the visible selection out of sync with state. The composition select needed remounting when the army changes.
@@ -72,7 +72,7 @@ The best tools reduce context switching (rulebook/wiki/app), make legality visib
 | 1 | Desktop layout | Fluid capped columns; empty columns hidden; home sidebar fixed-width; detail panels wider | `src/App.css` |
 | 2 | Validation | Sticky validation status bar (valid/error), issue count including point deficits, review dialog with jump-to-section | `src/pages/editor/Editor.jsx`, `Editor.css`, i18n |
 | 3 | Rules reading | Rules Reference modal for the whole list (unique special rules + descriptions/page refs), shared `collectUniqueRules` util | `src/pages/editor/Editor.jsx`, `src/utils/list-rules.js`, `src/pages/print/Print.jsx` |
-| 4 | Rule viewer | Larger responsive rule dialog with title, external link, loading reset, named rule buttons/aria labels | `src/components/rules-index/*`, `src/state/rules-index.js` |
+| 4 | Rule viewer | Native in-app rule renderer: fetches and sanitizes the external rule page HTML into Solarized-styled content (tables, lists, links, unit profiles), with title, page reference, external link and iframe fallback | `src/components/rules-index/*`, `src/utils/rule-content.js`, `src/state/rules-index.js` |
 | 5 | Unit creation | Search in Select unit (accent-insensitive, clear button, no-results state, allies auto-expanded while searching, favourites filtered) | `src/pages/add/Add.jsx`, `Add.css`, i18n |
 | 6 | List reading | Visible Print / Export / Rules Reference actions in editor; Back to list button in unit sheet | `src/pages/editor/Editor.jsx`, `Editor.css`, `src/pages/unit/Unit.jsx` |
 | 7 | New list | Faction select controlled; composition select remounts on army change | `src/pages/new-list/NewList.jsx`, `src/components/select/Select.jsx` |
@@ -82,6 +82,7 @@ The best tools reduce context switching (rulebook/wiki/app), make legality visib
 ## 6. Deferred for the next iteration
 
 - Grouped "show all descriptions" for equipment, options, magic items and lores (the special-rules version is implemented).
+- Internal rule links inside the native viewer currently open tow.whfb.app in a new tab; a reverse URL-to-rule lookup could open them in the same modal.
 - List-level comparison/diff between two lists (e.g. two variants of the same army).
 - Mobile swipe actions on unit rows (duplicate/delete) and larger touch targets.
 - Compact mobile roster header that stays sticky while scrolling; collapsed option groups showing nested error icons.

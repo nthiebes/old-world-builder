@@ -69,7 +69,7 @@ Keep changes inside the boundary of the task, the same principle the PexegoUva n
 - GitHub Pages serves a **project site** under the repo name. In GitHub Actions the base path is `/old-world-builder-pexegouva/`; use `import.meta.env.BASE_URL` for any runtime URL (default in `src/utils/fetcher.js`, router `basename`, data download links). Do not hardcode leading-slash public URLs.
 - `build/404.html` is a copy of the built `index.html` and `build/.nojekyll` is written by `scripts/build-404.js` (run by `yarn build` and `yarn verify`), so BrowserRouter deep links work on GitHub Pages. The deploy workflow publishes `build/` to the `gh-pages` branch, which is the Pages source.
 - `public/CNAME` is intentionally absent; do not re-add it (upstream owns `old-world-builder.com`).
-- External rule fonts/pages remain external (`tow.whfb.app`, `renegade-rules.old-world-builder.com`). The iframe rule viewer needs network access.
+- External rule pages remain external (`tow.whfb.app`, `renegade-rules.old-world-builder.com`). The rule viewer fetches and sanitizes `tow.whfb.app` content at runtime and falls back to an iframe for other hosts; it needs network access and must never commit rule text.
 
 ## Theme rules
 
