@@ -1,8 +1,9 @@
 import { getGenerals } from "./army";
 import { getUnitRulesByCategory } from "./rules";
 import { getUnitPoints } from "./points";
-import { equalsOrIncludes } from "./string";
+import { equalsOrIncludes, joinWithOr } from "./string";
 import { getUnitName, getUnitLeadership, getUnitRuleData } from "./unit";
+import { uniq } from "./collection";
 
 const DIVIDED_MARKS = [
   "Mark of Khorne",
@@ -14,18 +15,26 @@ const DIVIDED_MARKS = [
 /**
  * An army must include exactly one general.
  */
-export const oneGeneral = (list) => {
+export const oneGeneral = (list, language) => {
   const errors = [];
   const generals = getGenerals(list);
   if (generals.length < 1) {
     errors.push({
       message: "misc.error.noGeneral",
+      rule: "misc.error.noGeneralRule",
+      fix: "misc.error.noGeneralFix",
       section: "characters",
     });
   } else if (generals.length > 1) {
     errors.push({
       message: "misc.error.multipleGenerals",
+      rule: "misc.error.multipleGeneralsRule",
+      fix: "misc.error.multipleGeneralsFix",
       section: "characters",
+      count: generals.length,
+      names: joinWithOr(
+        generals.map((unit) => getUnitName({ unit, language })),
+      ),
     });
   }
   return errors;
@@ -36,9 +45,10 @@ export const oneGeneral = (list) => {
  * leadership in the army, not including characters ineligible to be the
  * general like Loners.
  */
-export const generalLeadership = (list) => {
+export const generalLeadership = (list, language) => {
   const errors = [];
   let highestLeadership = 0;
+  let highestUnits = [];
   const generals = getGenerals(list);
 
   if (generals.length === 1) {
@@ -60,6 +70,9 @@ export const generalLeadership = (list) => {
 
           if (leadership && leadership > highestLeadership) {
             highestLeadership = leadership;
+            highestUnits = [unit];
+          } else if (leadership && leadership === highestLeadership) {
+            highestUnits = [...highestUnits, unit];
           }
         }
       });
@@ -69,7 +82,15 @@ export const generalLeadership = (list) => {
     if (unitLeadership && unitLeadership < highestLeadership) {
       errors.push({
         message: "misc.error.generalLeadership",
+        rule: "misc.error.generalLeadershipRule",
+        fix: "misc.error.generalLeadershipFix",
         section: "characters",
+        general: getUnitName({ unit: generals[0], language }),
+        generalLd: unitLeadership,
+        highest: joinWithOr(
+          uniq(highestUnits.map((unit) => getUnitName({ unit, language }))),
+        ),
+        highestLd: highestLeadership,
       });
     }
   }
@@ -79,7 +100,7 @@ export const generalLeadership = (list) => {
 /**
  * An army can have at most one Battle Standard Bearer.
  */
-export const maxOneBSB = (list) => {
+export const maxOneBSB = (list, language) => {
   const errors = [];
   const BSBs = list.characters?.length
     ? list.characters.filter(
@@ -95,7 +116,11 @@ export const maxOneBSB = (list) => {
   if (BSBs.length > 1) {
     errors.push({
       message: "misc.error.multipleBSBs",
+      rule: "misc.error.multipleBSBsRule",
+      fix: "misc.error.multipleBSBsFix",
       section: "characters",
+      count: BSBs.length,
+      names: joinWithOr(BSBs.map((unit) => getUnitName({ unit, language }))),
     });
   }
   return errors;
@@ -109,28 +134,29 @@ export const maxOneBSB = (list) => {
  * In Battle March Hierophants are not required if the army takes the Arch
  * Hierophant rule.
  */
-export const hierophantChecks = (list) => {
-  let hasArchHierophant = false
+export const hierophantChecks = (list, language) => {
+  let hasArchHierophant = false;
   if (list.compositionRule && list.compositionRule === "battle-march") {
     hasArchHierophant = list?.characters?.length
       ? list.characters.find(
-        (unit) =>
-          unit.command &&
-        unit.command.find(
-          (command) => 
-            command.active && 
-            command.name_en === "General" &&
-            command.options?.find(
-              (commandSubOption) => 
-                commandSubOption.active && commandSubOption.name_en === "The Arch Hierophant"
-            )
+          (unit) =>
+            unit.command &&
+            unit.command.find(
+              (command) =>
+                command.active &&
+                command.name_en === "General" &&
+                command.options?.find(
+                  (commandSubOption) =>
+                    commandSubOption.active &&
+                    commandSubOption.name_en === "The Arch Hierophant",
+                ),
+            ),
         )
-      )
       : false;
   }
 
   const hierophants = list?.characters?.length
-    ? list.characters.filter( 
+    ? list.characters.filter(
         (unit) =>
           unit.command &&
           unit.command.find(
@@ -138,15 +164,22 @@ export const hierophantChecks = (list) => {
           ),
       )
     : [];
+  const hierophantNames = joinWithOr(
+    hierophants.map((unit) => getUnitName({ unit, language })),
+  );
 
   if (hasArchHierophant) {
     if (hierophants.length > 0) {
       return [
         {
           message: "misc.error.multipleHierophants",
+          rule: "misc.error.multipleHierophantsArchRule",
+          fix: "misc.error.multipleHierophantsArchFix",
           section: "characters",
-        }
-      ]
+          count: hierophants.length,
+          names: hierophantNames,
+        },
+      ];
     } else {
       return [];
     }
@@ -154,6 +187,8 @@ export const hierophantChecks = (list) => {
     return [
       {
         message: "misc.error.noHierophant",
+        rule: "misc.error.noHierophantRule",
+        fix: "misc.error.noHierophantFix",
         section: "characters",
       },
     ];
@@ -161,11 +196,16 @@ export const hierophantChecks = (list) => {
     return [
       {
         message: "misc.error.multipleHierophants",
+        rule: "misc.error.multipleHierophantsRule",
+        fix: "misc.error.multipleHierophantsFix",
         section: "characters",
+        count: hierophants.length,
+        names: hierophantNames,
       },
     ];
   } else {
     let highestLichePriestLevel = 0;
+    let highestUnit = null;
     if (list?.characters?.length) {
       list.characters.forEach((unit) => {
         if (
@@ -194,6 +234,7 @@ export const hierophantChecks = (list) => {
               : getWizardLevels(unit).lastIndexOf(1);
           if (wizardLevel && wizardLevel > highestLichePriestLevel) {
             highestLichePriestLevel = wizardLevel;
+            highestUnit = unit;
           }
         }
       });
@@ -213,10 +254,17 @@ export const hierophantChecks = (list) => {
         : getWizardLevels(hierophants[0]).lastIndexOf(1);
 
     if (hierophantLevel < highestLichePriestLevel) {
+      const hierophant = getUnitName({ unit: hierophants[0], language });
       return [
         {
           message: "misc.error.hierophantLevel",
+          rule: "misc.error.hierophantLevelRule",
+          fix: "misc.error.hierophantLevelFix",
           section: "characters",
+          hierophant,
+          highest: highestUnit
+            ? getUnitName({ unit: highestUnit, language })
+            : hierophant,
         },
       ];
     } else {
@@ -225,7 +273,7 @@ export const hierophantChecks = (list) => {
   }
 };
 
-export const generalIsHierophant = (list) => {
+export const generalIsHierophant = (list, language) => {
   const errors = [];
   const generals = getGenerals(list);
   if (generals.length === 1) {
@@ -235,21 +283,27 @@ export const generalIsHierophant = (list) => {
     if (!isHierophant) {
       errors.push({
         message: "misc.error.hierophantGeneral",
+        rule: "misc.error.hierophantGeneralRule",
+        fix: "misc.error.hierophantGeneralFix",
         section: "characters",
+        general: getUnitName({ unit: generals[0], language }),
       });
     }
   }
   return errors;
 };
 
-export const generalIsWizard = (list) => {
+export const generalIsWizard = (list, language) => {
   const errors = [];
   const generals = getGenerals(list);
   if (generals.length === 1) {
     if (getWizardLevels(generals[0]).lastIndexOf(1) < 0) {
       errors.push({
         message: "misc.error.wizardGeneral",
+        rule: "misc.error.wizardGeneralRule",
+        fix: "misc.error.wizardGeneralFix",
         section: "characters",
+        general: getUnitName({ unit: generals[0], language }),
       });
     }
   }
@@ -280,7 +334,12 @@ export function createMinNonCharacters(minNum, notCountedTypes, errorMsg) {
       return [
         {
           message: errorMsg,
+          rule: `${errorMsg}Rule`,
+          fix: `${errorMsg}Fix`,
           section: "global",
+          count,
+          min: minNum,
+          diff: minNum - count,
         },
       ];
     } else {
@@ -301,8 +360,14 @@ export function createMaxPointsSingleUnit(
   errorMsg,
   skipNamed,
 ) {
-  return (list) => {
+  return (list, language) => {
     const errors = [];
+    const listPoints = list.points || 0;
+    const maxPercent = listPoints
+      ? Math.round((maxPoints / listPoints) * 100)
+      : 0;
+    const limit = Math.floor(maxPoints);
+
     list[unitCategory] &&
       list[unitCategory].forEach((unit) => {
         if (!(!!skipNamed && unit.named)) {
@@ -315,7 +380,21 @@ export function createMaxPointsSingleUnit(
           if (unitPoints > maxPoints) {
             errors.push({
               message: errorMsg,
+              rule: `${errorMsg}Rule`,
+              fix: "misc.error.maxPointsPerUnitFix",
               section: unitCategory,
+              name: getUnitName({ unit, language }),
+              points: unitPoints,
+              limit,
+              listPoints,
+              unitPercent: listPoints
+                ? Math.round((unitPoints / listPoints) * 100)
+                : 0,
+              maxPercent,
+              excess: unitPoints - limit,
+              neededPoints: maxPercent
+                ? Math.ceil((unitPoints * 100) / maxPercent)
+                : listPoints,
             });
           }
         }
@@ -328,89 +407,64 @@ export function createMaxPointsSingleUnit(
  * In Grand Melee, an army can only have 1 level 3 wizard per 1000 points,
  * and 1 level 4 wizard per 2000 points. Named characters are ignored.
  */
-export const grandMeleeWizardLimits = (list) => {
+export const grandMeleeWizardLimits = (list, language) => {
   const errors = [];
   const level3Max = Math.floor(list.points / 1000);
   const level4Max = Math.floor(list.points / 2000);
-  let characterWizards = [0, 0, 0, 0, 0];
-  let specialWizards = [0, 0, 0, 0, 0];
-  let rareWizards = [0, 0, 0, 0, 0];
-  let totalWizards = [0, 0, 0, 0, 0];
+  const sections = ["characters", "special", "rare"];
+  const wizardCounts = {
+    characters: [0, 0, 0, 0, 0],
+    special: [0, 0, 0, 0, 0],
+    rare: [0, 0, 0, 0, 0],
+  };
+  const wizardNames = {
+    characters: { 3: [], 4: [] },
+    special: { 3: [], 4: [] },
+    rare: { 3: [], 4: [] },
+  };
+  const totalWizards = [0, 0, 0, 0, 0];
 
-  list?.characters &&
-    list.characters.forEach((unit) => {
-      if (!unit.named) {
-        getWizardLevels(unit).forEach((numberAtThisLevel, level) => {
-          characterWizards[level] += numberAtThisLevel;
-          totalWizards[level] += numberAtThisLevel;
+  sections.forEach((section) => {
+    (list?.[section] || []).forEach((unit) => {
+      if (unit.named) return;
+      getWizardLevels(unit).forEach((numberAtThisLevel, level) => {
+        wizardCounts[section][level] += numberAtThisLevel;
+        totalWizards[level] += numberAtThisLevel;
+        if ((level === 3 || level === 4) && numberAtThisLevel > 0) {
+          wizardNames[section][level].push(getUnitName({ unit, language }));
+        }
+      });
+    });
+  });
+
+  const addLevelErrors = (level, max, pointsPerWizard) => {
+    if (totalWizards[level] <= max) return;
+    sections.forEach((section) => {
+      if (wizardCounts[section][level] > 0) {
+        errors.push({
+          message: `misc.error.grandMeleeLevel${level}`,
+          rule: `misc.error.grandMeleeLevel${level}Rule`,
+          fix: `misc.error.grandMeleeLevel${level}Fix`,
+          section,
+          count: totalWizards[level],
+          max,
+          listPoints: list.points,
+          diff: totalWizards[level] - max,
+          neededPoints: totalWizards[level] * pointsPerWizard,
+          names: joinWithOr(uniq(wizardNames[section][level])),
         });
       }
     });
-  list?.special &&
-    list.special.forEach((unit) => {
-      if (!unit.named) {
-        getWizardLevels(unit).forEach((numberAtThisLevel, level) => {
-          specialWizards[level] += numberAtThisLevel;
-          totalWizards[level] += numberAtThisLevel;
-        });
-      }
-    });
-  list?.rare &&
-    list.rare.forEach((unit) => {
-      if (!unit.named) {
-        getWizardLevels(unit).forEach((numberAtThisLevel, level) => {
-          rareWizards[level] += numberAtThisLevel;
-          totalWizards[level] += numberAtThisLevel;
-        });
-      }
-    });
-  if (totalWizards[4] > level4Max) {
-    if (characterWizards[4] > 0) {
-      errors.push({
-        message: "misc.error.grandMeleeLevel4",
-        section: "characters",
-      });
-    }
-    if (specialWizards[4] > 0) {
-      errors.push({
-        message: "misc.error.grandMeleeLevel4",
-        section: "special",
-      });
-    }
-    if (rareWizards[4] > 0) {
-      errors.push({
-        message: "misc.error.grandMeleeLevel4",
-        section: "rare",
-      });
-    }
-  }
-  if (totalWizards[3] > level3Max) {
-    if (characterWizards[3] > 0) {
-      errors.push({
-        message: "misc.error.grandMeleeLevel3",
-        section: "characters",
-      });
-    }
-    if (specialWizards[3] > 0) {
-      errors.push({
-        message: "misc.error.grandMeleeLevel3",
-        section: "special",
-      });
-    }
-    if (rareWizards[3] > 0) {
-      errors.push({
-        message: "misc.error.grandMeleeLevel3",
-        section: "rare",
-      });
-    }
-  }
+  };
+  addLevelErrors(4, level4Max, 2000);
+  addLevelErrors(3, level3Max, 1000);
   return errors;
 };
 
 /**
  * In Grand Melee, no single unit can contain more than half the models in the army.
  */
-export const grandMeleeMaxModelsSingleUnit = (list) => {
+export const grandMeleeMaxModelsSingleUnit = (list, language) => {
   const unitEntries = getArmyModelEntries(list);
   const totalModels = unitEntries.reduce(
     (total, { models }) => total + models,
@@ -423,10 +477,21 @@ export const grandMeleeMaxModelsSingleUnit = (list) => {
 
   return unitEntries
     .filter(({ models }) => models > totalModels / 2)
-    .map(({ section }) => ({
-      message: "misc.error.grandMelee50Models",
-      section,
-    }));
+    .map(({ section, unit, models }) => {
+      const otherModels = totalModels - models;
+      return {
+        message: "misc.error.grandMelee50Models",
+        rule: "misc.error.grandMelee50ModelsRule",
+        fix: "misc.error.grandMelee50ModelsFix",
+        section,
+        name: getUnitName({ unit, language }),
+        models,
+        totalModels,
+        modelPercent: Math.round((models / totalModels) * 100),
+        maxModels: otherModels,
+        excess: models - otherModels,
+      };
+    });
 };
 
 /**
@@ -472,6 +537,8 @@ export function createLimitUnitRepeats(max, unitCategory, errorMsg) {
             name: getUnitName({ unit, language }),
             section: unitCategory,
             diff: count - max,
+            count,
+            max,
           });
         }
       });
@@ -479,9 +546,13 @@ export function createLimitUnitRepeats(max, unitCategory, errorMsg) {
     restrictedUnits.forEach((restrictedUnit) => {
       errors.push({
         message: errorMsg,
+        rule: `${errorMsg}Rule`,
+        fix: `${errorMsg}Fix`,
         section: restrictedUnit.section,
         diff: restrictedUnit.diff,
         name: restrictedUnit.name,
+        count: restrictedUnit.count,
+        max: restrictedUnit.max,
       });
     });
     return errors;
@@ -522,6 +593,8 @@ export const theShadowGrows = (list) => {
       involvedSections.forEach((section) =>
         errors.push({
           message: "misc.error.shadowGrows",
+          rule: "misc.error.shadowGrowsRule",
+          fix: "misc.error.shadowGrowsFix",
           section: section,
           name: mark,
           min: charCount,
@@ -594,10 +667,12 @@ const getArmyModelEntries = (list) => {
     (list[section] || []).flatMap((unit) => [
       {
         section,
+        unit,
         models: getModelCount(unit),
       },
       ...(unit.detachments || []).map((detachment) => ({
         section,
+        unit: detachment,
         models: getModelCount(detachment),
       })),
     ]),

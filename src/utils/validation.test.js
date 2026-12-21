@@ -1053,4 +1053,166 @@ describe("validateList", () => {
     const errors2 = validateList({ list, language: "en", intl });
     expect(getMessages(errors2)).toEqual([]);
   });
+
+  test("includes model counts and fix hints in grandMelee50Models", () => {
+    const list = {
+      ...baseList,
+      compositionRule: "grand-melee",
+      characters: [
+        makeCharacter({
+          id: "baron.1",
+          name_en: "Baron",
+          isGeneral: true,
+        }),
+      ],
+      core: [
+        {
+          id: "badlands-ogre-bulls.1",
+          name_en: "Badlands Ogre Bulls",
+          strength: 12,
+        },
+        { id: "battle-pilgrims.1", name_en: "Battle Pilgrims", strength: 5 },
+        {
+          id: "black-guard-of-naggarond.1",
+          name_en: "Black Guard of Naggarond",
+          strength: 5,
+        },
+      ],
+    };
+
+    const errors = validateList({ list, language: "en", intl });
+    const error = getErrorByMessage(errors, "misc.error.grandMelee50Models");
+
+    expect(error.name).toBe("Badlands Ogre Bulls");
+    expect(error.models).toBe(12);
+    expect(error.totalModels).toBe(23);
+    expect(error.maxModels).toBe(11);
+    expect(error.excess).toBe(1);
+    expect(error.rule).toBe("misc.error.grandMelee50ModelsRule");
+    expect(error.fix).toBe("misc.error.grandMelee50ModelsFix");
+  });
+
+  test("includes points, limit and fix hints in grandMelee25", () => {
+    const list = {
+      ...baseList,
+      points: 2000,
+      compositionRule: "grand-melee",
+      characters: [
+        makeCharacter({
+          id: "baron.1",
+          name_en: "Baron",
+          isGeneral: true,
+          points: 600,
+        }),
+      ],
+    };
+
+    const errors = validateList({ list, language: "en", intl });
+    const error = getErrorByMessage(errors, "misc.error.grandMelee25");
+
+    expect(error.name).toBe("Baron");
+    expect(error.points).toBe(600);
+    expect(error.limit).toBe(500);
+    expect(error.excess).toBe(100);
+    expect(error.maxPercent).toBe(25);
+    expect(error.unitPercent).toBe(30);
+    expect(error.neededPoints).toBe(2400);
+    expect(error.rule).toBe("misc.error.grandMelee25Rule");
+    expect(error.fix).toBe("misc.error.maxPointsPerUnitFix");
+  });
+
+  test("includes limit and needed points in battleMarch35PercentPerCore", () => {
+    const list = {
+      ...baseList,
+      points: 1000,
+      compositionRule: "battle-march",
+      characters: [
+        makeCharacter({
+          id: "baron.1",
+          name_en: "Baron",
+          isGeneral: true,
+        }),
+      ],
+      core: [
+        {
+          id: "badlands-ogre-bulls.1",
+          name_en: "Badlands Ogre Bulls",
+          points: 400,
+        },
+        { id: "battle-pilgrims.1", name_en: "Battle Pilgrims" },
+      ],
+    };
+
+    const errors = validateList({ list, language: "en", intl });
+    const error = getErrorByMessage(
+      errors,
+      "misc.error.battleMarch35PercentPerCore",
+    );
+
+    expect(error.name).toBe("Badlands Ogre Bulls");
+    expect(error.points).toBe(400);
+    expect(error.limit).toBe(350);
+    expect(error.excess).toBe(50);
+    expect(error.neededPoints).toBe(1143);
+    expect(error.rule).toBe("misc.error.battleMarch35PercentPerCoreRule");
+  });
+
+  test("includes counts and limits in maxUnits errors", () => {
+    const list = {
+      ...baseList,
+      compositionRule: "combined-arms",
+      characters: [
+        makeCharacter({
+          id: "baron.1",
+          name_en: "Baron",
+          isGeneral: true,
+        }),
+      ],
+      core: [
+        { id: "badlands-ogre-bulls.1", name_en: "Badlands Ogre Bulls" },
+        { id: "badlands-ogre-bulls.2", name_en: "Badlands Ogre Bulls" },
+        { id: "badlands-ogre-bulls.3", name_en: "Badlands Ogre Bulls" },
+        { id: "badlands-ogre-bulls.4", name_en: "Badlands Ogre Bulls" },
+        { id: "badlands-ogre-bulls.5", name_en: "Badlands Ogre Bulls" },
+      ],
+    };
+
+    const errors = validateList({ list, language: "en", intl });
+    const error = getErrorByMessage(errors, "misc.error.maxUnits");
+
+    expect(error.count).toBe(5);
+    expect(error.max).toBe(4);
+    expect(error.diff).toBe(1);
+    expect(error.rule).toBe("misc.error.maxUnitsRule");
+    expect(error.fix).toBe("misc.error.maxUnitsFix");
+  });
+
+  test("includes counts and fix hints in notEnoughNonCharacters", () => {
+    const list = {
+      ...baseList,
+      characters: [
+        makeCharacter({
+          id: "baron.1",
+          name_en: "Baron",
+          isGeneral: true,
+        }),
+      ],
+      core: [
+        { id: "badlands-ogre-bulls.1", name_en: "Badlands Ogre Bulls" },
+        { id: "helblaster-volley-gun.1", name_en: "Helblaster Volley Gun" },
+      ],
+    };
+
+    const errors = validateList({ list, language: "en", intl });
+    const error = getErrorByMessage(
+      errors,
+      "misc.error.notEnoughNonCharacters",
+    );
+
+    expect(error.count).toBe(1);
+    expect(error.min).toBe(3);
+    expect(error.diff).toBe(2);
+    expect(error.rule).toBe("misc.error.notEnoughNonCharactersRule");
+    expect(error.fix).toBe("misc.error.notEnoughNonCharactersFix");
+  });
 });

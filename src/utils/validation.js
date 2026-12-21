@@ -260,9 +260,13 @@ export const validateList = ({ list, language, intl }) => {
     ) {
       errors.push({
         message: "misc.error.minUnits",
+        rule: "misc.error.minUnitsRule",
+        fix: "misc.error.minUnitsFix",
         section: type,
         name: unitNames,
         min,
+        count: unitsInList.length,
+        diff: Math.max(min - unitsInList.length, 0),
       });
     }
 
@@ -278,9 +282,13 @@ export const validateList = ({ list, language, intl }) => {
     ) {
       errors.push({
         message: "misc.error.maxUnits",
+        rule: "misc.error.maxUnitsRule",
+        fix: "misc.error.maxUnitsFix",
         section: type,
         name: namesInList,
         diff: unitsInList.length - max,
+        count: unitsInList.length,
+        max,
       });
     }
 
@@ -294,7 +302,10 @@ export const validateList = ({ list, language, intl }) => {
     ) {
       errors.push({
         message: "misc.error.battleMarchMultiple0XUnits",
+        rule: "misc.error.battleMarchMultiple0XUnitsRule",
+        fix: "misc.error.battleMarchMultiple0XUnitsFix",
         section: type,
+        names: joinWithOr(uniq(used0XUnits)),
       });
     }
 
@@ -307,8 +318,11 @@ export const validateList = ({ list, language, intl }) => {
       !matchingGeneral &&
         errors.push({
           message: "misc.error.requiresGeneral",
+          rule: "misc.error.requiresGeneralRule",
+          fix: "misc.error.requiresGeneralFix",
           section: type,
           name: requiredNames,
+          units: namesInList,
         });
 
       // Unit requires general with specific active option
@@ -332,6 +346,8 @@ export const validateList = ({ list, language, intl }) => {
         ) {
           errors.push({
             message: "misc.error.requiresOption",
+            rule: "misc.error.requiresOptionRule",
+            fix: "misc.error.requiresOptionFix",
             section: type,
             name: intl.formatMessage({ id: ruleUnit.requiresOption.unit }),
             option: intl.formatMessage({ id: ruleUnit.requiresOption.id }),
@@ -353,10 +369,23 @@ export const validateList = ({ list, language, intl }) => {
           ruleUnit.requiresIfGeneral.includes(unit.id.split(".")[0]),
       );
       if (requiredUnitsByGeneralInList.length === 0) {
+        const requiredNamesIfGeneral = joinWithOr(
+          uniq(
+            ruleUnit.requiresIfGeneral.map((id) => {
+              const name = intl.formatMessage({
+                id: id.replace("-renegade", ""),
+              });
+
+              return getUnitName({ unit: { name }, language });
+            }),
+          ),
+        );
         errors.push({
           message: "misc.error.requiresUnits",
+          rule: "misc.error.requiresUnitsForGeneralRule",
+          fix: "misc.error.requiresUnitsForGeneralFix",
           section: type,
-          name: ruleUnit.requiresIfGeneral,
+          name: requiredNamesIfGeneral,
           diff: 1,
         });
       }
@@ -379,6 +408,8 @@ export const validateList = ({ list, language, intl }) => {
       charactersNotMounted.length &&
         errors.push({
           message: "misc.error.requiresMounted",
+          rule: "misc.error.requiresMountedRule",
+          fix: "misc.error.requiresMountedFix",
           section: type,
           name: requiredNames,
         });
@@ -399,6 +430,8 @@ export const validateList = ({ list, language, intl }) => {
       if (charactersInList.length && !characterWithOption) {
         errors.push({
           message: "misc.error.requiresOption",
+          rule: "misc.error.requiresOptionRule",
+          fix: "misc.error.requiresOptionFix",
           section: type,
           name: intl.formatMessage({ id: ruleUnit.requiresOption.unit }),
           option: intl.formatMessage({ id: ruleUnit.requiresOption.id }),
@@ -422,6 +455,8 @@ export const validateList = ({ list, language, intl }) => {
       if (charactersInList.length && !characterWithCommand) {
         errors.push({
           message: "misc.error.requiresCommand",
+          rule: "misc.error.requiresCommandRule",
+          fix: "misc.error.requiresCommandFix",
           section: type,
           name: intl.formatMessage({ id: ruleUnit.requiresCommand.unit }),
           command: intl.formatMessage({ id: ruleUnit.requiresCommand.id }),
@@ -434,9 +469,13 @@ export const validateList = ({ list, language, intl }) => {
       if (!max && ruleUnit.perUnit && unitsInList.length < min) {
         errors.push({
           message: "misc.error.minUnits",
+          rule: "misc.error.minUnitsRule",
+          fix: "misc.error.minUnitsFix",
           section: type,
           name: unitNames,
           min,
+          count: unitsInList.length,
+          diff: Math.max(min - unitsInList.length, 0),
         });
       }
 
@@ -448,8 +487,11 @@ export const validateList = ({ list, language, intl }) => {
       ) {
         errors.push({
           message: "misc.error.requiresUnits",
+          rule: "misc.error.requiresUnitsRule",
+          fix: "misc.error.requiresUnitsFix",
           section: type,
           name: requiredNames,
+          units: namesInList,
           diff: unitsInList.length - requiredUnitsInList.length * max,
         });
         // Each other unit allows another unit with scaling max value
@@ -460,8 +502,11 @@ export const validateList = ({ list, language, intl }) => {
       ) {
         errors.push({
           message: "misc.error.requiresUnits",
+          rule: "misc.error.requiresUnitsRule",
+          fix: "misc.error.requiresUnitsFix",
           section: type,
           name: requiredNames,
+          units: namesInList,
           diff: unitsInList.length - requiredUnitsInList.length - min,
         });
       } else if (
@@ -471,8 +516,11 @@ export const validateList = ({ list, language, intl }) => {
       ) {
         errors.push({
           message: "misc.error.requiresUnits",
+          rule: "misc.error.requiresUnitsRule",
+          fix: "misc.error.requiresUnitsFix",
           section: type,
           name: requiredNames,
+          units: namesInList,
           diff: 1,
         });
       }
@@ -487,9 +535,13 @@ export const validateList = ({ list, language, intl }) => {
       ) {
         errors.push({
           message: "misc.error.maxUnits",
+          rule: "misc.error.maxUnitsRule",
+          fix: "misc.error.maxUnitsFix",
           section: type,
           name: namesInList,
           diff: unitsInList.length - max,
+          count: unitsInList.length,
+          max,
         });
       }
     }
@@ -515,8 +567,11 @@ export const validateList = ({ list, language, intl }) => {
       !hasMagicItem &&
         errors.push({
           message: "misc.error.requiresMagicItem",
+          rule: "misc.error.requiresMagicItemRule",
+          fix: "misc.error.requiresMagicItemFix",
           section: type,
           name: intl.formatMessage({ id: ruleUnit.requiresMagicItem }),
+          units: namesInList,
         });
     }
   };
@@ -538,7 +593,7 @@ export const validateList = ({ list, language, intl }) => {
     ) {
       used0XUnits = [
         ...used0XUnits,
-        ...unitsInList.map((unit) => unit.id.split(".")[0]),
+        ...unitsInList.map((unit) => getUnitName({ unit, language })),
       ];
     }
   };

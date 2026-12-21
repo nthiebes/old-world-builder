@@ -11,8 +11,8 @@ import { Icon } from "../../components/icon";
 import { OrderableList } from "../../components/list";
 import { Header, Main } from "../../components/page";
 import { Dialog } from "../../components/dialog";
+import { ValidationMessage } from "../../components/validation-message";
 import { ListItem } from "../../components/list/ListItem";
-import { ErrorMessage } from "../../components/error-message";
 import { getAllOptions, getUnitName } from "../../utils/unit";
 import { throttle } from "../../utils/throttle";
 import { getUnitPoints, getPoints, getAllPoints } from "../../utils/points";
@@ -215,62 +215,118 @@ export const Editor = ({ isMobile }) => {
       points: alliesPoints,
       armyComposition,
     });
+  const getPointIssue = ({ section, kind, points, data }) => {
+    const sectionName = intl.formatMessage({ id: `editor.${section}` });
+    const armyPoints = list.points;
+    const { diff, points: limit, percent } = data;
+    const base = {
+      section,
+      sectionName,
+      points,
+      limit,
+      diff,
+      armyPoints,
+      percent,
+    };
+
+    if (kind === "missing") {
+      return {
+        ...base,
+        message: "editor.validationPointsMissing",
+        rule: "editor.validationPointsMissingRule",
+        fix: "editor.validationPointsMissingFix",
+      };
+    }
+
+    return {
+      ...base,
+      message: "editor.validationPointsTooMany",
+      rule: "editor.validationPointsTooManyRule",
+      fix: "editor.validationPointsTooManyFix",
+      neededPoints:
+        percent > 0 ? Math.ceil((points * 100) / percent) : armyPoints,
+    };
+  };
   const pointIssues = [];
   if (list.lords && lordsData?.diff > 0) {
-    pointIssues.push({
-      section: "lords",
-      message: "editor.pointsTooMany",
-      diff: lordsData.diff,
-    });
+    pointIssues.push(
+      getPointIssue({
+        section: "lords",
+        kind: "tooMany",
+        points: lordsPoints,
+        data: lordsData,
+      }),
+    );
   }
   if (list.heroes && heroesData?.diff > 0) {
-    pointIssues.push({
-      section: "heroes",
-      message: "editor.pointsTooMany",
-      diff: heroesData.diff,
-    });
+    pointIssues.push(
+      getPointIssue({
+        section: "heroes",
+        kind: "tooMany",
+        points: heroesPoints,
+        data: heroesData,
+      }),
+    );
   }
   if (list.characters && charactersData?.diff > 0) {
-    pointIssues.push({
-      section: "characters",
-      message: "editor.pointsTooMany",
-      diff: charactersData.diff,
-    });
+    pointIssues.push(
+      getPointIssue({
+        section: "characters",
+        kind: "tooMany",
+        points: charactersPoints,
+        data: charactersData,
+      }),
+    );
   }
   if (coreData?.diff > 0) {
-    pointIssues.push({
-      section: "core",
-      message: "editor.pointsMissing",
-      diff: coreData.diff,
-    });
+    pointIssues.push(
+      getPointIssue({
+        section: "core",
+        kind: "missing",
+        points: corePoints,
+        data: coreData,
+      }),
+    );
   }
   if (specialData?.diff > 0) {
-    pointIssues.push({
-      section: "special",
-      message: "editor.pointsTooMany",
-      diff: specialData.diff,
-    });
+    pointIssues.push(
+      getPointIssue({
+        section: "special",
+        kind: "tooMany",
+        points: specialPoints,
+        data: specialData,
+      }),
+    );
   }
   if (rareData?.diff > 0) {
-    pointIssues.push({
-      section: "rare",
-      message: "editor.pointsTooMany",
-      diff: rareData.diff,
-    });
+    pointIssues.push(
+      getPointIssue({
+        section: "rare",
+        kind: "tooMany",
+        points: rarePoints,
+        data: rareData,
+      }),
+    );
   }
   if (list.mercenaries && mercenariesData?.diff > 0) {
-    pointIssues.push({
-      section: "mercenaries",
-      message: "editor.pointsTooMany",
-      diff: mercenariesData.diff,
-    });
+    pointIssues.push(
+      getPointIssue({
+        section: "mercenaries",
+        kind: "tooMany",
+        points: mercenariesPoints,
+        data: mercenariesData,
+      }),
+    );
   }
   if (list.allies && alliesData?.diff > 0) {
-    pointIssues.push({
-      section: "allies",
-      message: "editor.pointsTooMany",
-      diff: alliesData.diff,
-    });
+    pointIssues.push(
+      getPointIssue({
+        section: "allies",
+        kind: "tooMany",
+        points: alliesPoints,
+        data: alliesData,
+      }),
+    );
   }
   const allValidationIssues = [...validationErrors, ...pointIssues];
 
@@ -363,20 +419,10 @@ export const Editor = ({ isMobile }) => {
         <ul className="editor__validation-list">
           {allValidationIssues.map((error, index) => (
             <li key={`${error.message}-${index}`}>
-              <button
-                type="button"
-                className="editor__validation-item"
+              <ValidationMessage
+                error={error}
                 onClick={() => scrollToSection(error.section)}
-              >
-                <Icon
-                  symbol="error"
-                  color="red"
-                  className="error-message__icon"
-                />
-                <span>
-                  <FormattedMessage id={error.message} values={error} />
-                </span>
-              </button>
+              />
             </li>
           ))}
         </ul>
@@ -505,10 +551,13 @@ export const Editor = ({ isMobile }) => {
         <section id="editor-section-global">
           {errors
             .filter(({ section }) => section === "global" || section === "home")
-            .map(({ message }) => (
-              <ErrorMessage key={message} spaceAfter spaceBefore={isMobile}>
-                <FormattedMessage id={message} />
-              </ErrorMessage>
+            .map((error, index) => (
+              <ValidationMessage
+                key={`${error.message}-${index}`}
+                error={error}
+                spaceAfter
+                spaceBefore={isMobile}
+              />
             ))}
         </section>
         {list.lords && (
@@ -630,19 +679,12 @@ export const Editor = ({ isMobile }) => {
 
             {errors
               .filter(({ section }) => section === "characters")
-              .map(({ message, name, diff, min, max, option }, index) => (
-                <ErrorMessage key={message + index} spaceBefore>
-                  <FormattedMessage
-                    id={message}
-                    values={{
-                      name,
-                      diff,
-                      min,
-                      max,
-                      option,
-                    }}
-                  />
-                </ErrorMessage>
+              .map((error, index) => (
+                <ValidationMessage
+                  key={`${error.message}-${index}`}
+                  error={error}
+                  spaceBefore
+                />
               ))}
 
             <Button
@@ -690,19 +732,12 @@ export const Editor = ({ isMobile }) => {
 
           {errors
             .filter(({ section }) => section === "core")
-            .map(({ message, name, min, max, diff, option }, index) => (
-              <ErrorMessage key={message + index} spaceBefore>
-                <FormattedMessage
-                  id={message}
-                  values={{
-                    name,
-                    min,
-                    max,
-                    diff,
-                    option,
-                  }}
-                />
-              </ErrorMessage>
+            .map((error, index) => (
+              <ValidationMessage
+                key={`${error.message}-${index}`}
+                error={error}
+                spaceBefore
+              />
             ))}
 
           <Button
@@ -748,19 +783,12 @@ export const Editor = ({ isMobile }) => {
 
           {errors
             .filter(({ section }) => section === "special")
-            .map(({ message, name, diff, min, max, option }, index) => (
-              <ErrorMessage key={message + index} spaceBefore>
-                <FormattedMessage
-                  id={message}
-                  values={{
-                    name,
-                    diff,
-                    min,
-                    max,
-                    option,
-                  }}
-                />
-              </ErrorMessage>
+            .map((error, index) => (
+              <ValidationMessage
+                key={`${error.message}-${index}`}
+                error={error}
+                spaceBefore
+              />
             ))}
 
           <Button
@@ -806,19 +834,12 @@ export const Editor = ({ isMobile }) => {
 
           {errors
             .filter(({ section }) => section === "rare")
-            .map(({ message, name, diff, min, max, option }, index) => (
-              <ErrorMessage key={message + index} spaceBefore>
-                <FormattedMessage
-                  id={message}
-                  values={{
-                    name,
-                    diff,
-                    min,
-                    max,
-                    option,
-                  }}
-                />
-              </ErrorMessage>
+            .map((error, index) => (
+              <ValidationMessage
+                key={`${error.message}-${index}`}
+                error={error}
+                spaceBefore
+              />
             ))}
 
           <Button
@@ -874,19 +895,12 @@ export const Editor = ({ isMobile }) => {
 
               {errors
                 .filter(({ section }) => section === "mercenaries")
-                .map(({ message, name, diff, min, max, option }, index) => (
-                  <ErrorMessage key={message + index} spaceBefore>
-                    <FormattedMessage
-                      id={message}
-                      values={{
-                        name,
-                        diff,
-                        min,
-                        max,
-                        option,
-                      }}
-                    />
-                  </ErrorMessage>
+                .map((error, index) => (
+                  <ValidationMessage
+                    key={`${error.message}-${index}`}
+                    error={error}
+                    spaceBefore
+                  />
                 ))}
 
               <Button
@@ -937,19 +951,12 @@ export const Editor = ({ isMobile }) => {
 
               {errors
                 .filter(({ section }) => section === "allies")
-                .map(({ message, name, diff, min, max, option }, index) => (
-                  <ErrorMessage key={message + index} spaceBefore>
-                    <FormattedMessage
-                      id={message}
-                      values={{
-                        name,
-                        diff,
-                        min,
-                        max,
-                        option,
-                      }}
-                    />
-                  </ErrorMessage>
+                .map((error, index) => (
+                  <ValidationMessage
+                    key={`${error.message}-${index}`}
+                    error={error}
+                    spaceBefore
+                  />
                 ))}
 
               <Button

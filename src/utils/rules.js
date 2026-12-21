@@ -5254,6 +5254,7 @@ export const getMaxPercentData = ({
 
   return {
     points: maxPoints,
+    percent: maxPercent,
     overLimit: points > maxPoints,
     diff: points > maxPoints ? Math.ceil(points - maxPoints) : 0,
   };
@@ -5272,6 +5273,7 @@ export const getMinPercentData = ({
 
   return {
     points: minPoints,
+    percent: minPercent,
     overLimit: points <= minPoints,
     diff: points <= minPoints ? Math.ceil(minPoints - points) : 0,
   };
