@@ -38,20 +38,7 @@ import "./App.css";
 
 const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
 
-let intervalId = null;
 let isWindowActive = true;
-const autoSyncLists = ({ dispatch }) => {
-  intervalId = setInterval(() => {
-    // const settings = JSON.parse(localStorage.getItem("owb.settings"));
-    // const lastChanged = new Date(settings.lastChanged).getTime();
-    // const lastSynced = new Date(settings.lastSynced).getTime();
-
-    // if (lastChanged > lastSynced) {
-    if (isWindowActive) {
-      syncLists({ dispatch });
-    }
-  }, 30000);
-};
 
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") {
@@ -78,10 +65,35 @@ export const App = () => {
   }, [dispatch]);
 
   useEffect(() => {
-    if (settings.autoSync && !intervalId) {
-      autoSyncLists({ dispatch });
+    if (!settings.autoSync) {
+      return undefined;
     }
+
+    const intervalId = setInterval(() => {
+      if (isWindowActive) {
+        syncLists({ dispatch });
+      }
+    }, 30000);
+
+    return () => clearInterval(intervalId);
   }, [settings.autoSync, dispatch]);
+
+  useEffect(() => {
+    const syncWhenVisible = () => {
+      if (document.visibilityState === "visible") {
+        syncLists({ dispatch });
+      }
+    };
+    const syncOnFocus = () => syncLists({ dispatch });
+
+    document.addEventListener("visibilitychange", syncWhenVisible);
+    window.addEventListener("focus", syncOnFocus);
+
+    return () => {
+      document.removeEventListener("visibilitychange", syncWhenVisible);
+      window.removeEventListener("focus", syncOnFocus);
+    };
+  }, [dispatch]);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 1279px)");

@@ -8,6 +8,7 @@ import { Header, Main } from "../../components/page";
 import { getRandomId } from "../../utils/id";
 import { saveLocalLists } from "../../utils/list";
 import { setLists } from "../../state/lists";
+import { updateSetting } from "../../state/settings";
 
 import "./Import.css";
 
@@ -17,6 +18,7 @@ export const Import = ({ isMobile }) => {
   const dispatch = useDispatch();
   const intl = useIntl();
   const lists = useSelector((state) => state.lists);
+  const settings = useSelector((state) => state.settings);
   const [list, setList] = useState(null);
   const [error, setError] = useState(false);
   const [typeError, setTypeError] = useState(false);
@@ -46,6 +48,12 @@ export const Import = ({ isMobile }) => {
 
       saveLocalLists(newLists);
       dispatch(setLists(newLists));
+      const newSettings = {
+        ...settings,
+        lastChanged: new Date().toISOString(),
+      };
+      localStorage.setItem("owb.settings", JSON.stringify(newSettings));
+      dispatch(updateSetting({ lastChanged: newSettings.lastChanged }));
       setRedirect(importedList.id);
     };
     reader.onerror = () => {

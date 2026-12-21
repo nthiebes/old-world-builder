@@ -24,6 +24,7 @@ import { collectUniqueRules } from "../../utils/list-rules";
 import { fetchRuleDescription } from "../../utils/rule-descriptions";
 import { deleteList, moveUnit } from "../../state/lists";
 import { setErrors } from "../../state/errors";
+import { updateSetting } from "../../state/settings";
 
 import "./Editor.css";
 
@@ -41,6 +42,7 @@ export const Editor = ({ isMobile }) => {
   const [ruleDescriptions, setRuleDescriptions] = useState({});
   const location = useLocation();
   const errors = useSelector((state) => state.errors);
+  const settings = useSelector((state) => state.settings);
   const list = useSelector((state) =>
     state.lists.find(({ id }) => listId === id),
   );
@@ -54,6 +56,12 @@ export const Editor = ({ isMobile }) => {
     setIsDialogOpen(false);
     dispatch(deleteList(listId));
     removeFromLocalList(listId);
+    const newSettings = {
+      ...settings,
+      lastChanged: new Date().toISOString(),
+    };
+    localStorage.setItem("owb.settings", JSON.stringify(newSettings));
+    dispatch(updateSetting({ lastChanged: newSettings.lastChanged }));
     setRedirect(true);
   };
 

@@ -14,3 +14,4 @@ Fork decisions, following the same ADR style as the PexegoUva News Digest:
 - [ADR 0010 — Fantasy faction icons and Icons gallery](0010-fantasy-faction-icons-and-icons-gallery.md)
 - [ADR 0011 — PexegoUva pixel wordmark for the app title](0011-pexegouva-pixel-title-wordmark.md)
 - [ADR 0012 — Actionable validation messages](0012-actionable-validation-messages.md)
+- [ADR 0013 — Reliable Dropbox synchronization](0013-reliable-dropbox-synchronization.md)

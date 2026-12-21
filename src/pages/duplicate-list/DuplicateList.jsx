@@ -10,6 +10,7 @@ import { NumberInput } from "../../components/number-input";
 import { getRandomId } from "../../utils/id";
 import { saveLocalLists } from "../../utils/list";
 import { setLists } from "../../state/lists";
+import { updateSetting } from "../../state/settings";
 
 import "./DuplicateList.css";
 
@@ -24,6 +25,7 @@ export const DuplicateList = ({ isMobile }) => {
   const [description, setDescription] = useState("");
   const [redirect, setRedirect] = useState(null);
   const lists = useSelector((state) => state.lists);
+  const settings = useSelector((state) => state.settings);
   const list = useSelector((state) =>
     state.lists.find(({ id }) => listId === id),
   );
@@ -54,6 +56,12 @@ export const DuplicateList = ({ isMobile }) => {
 
     saveLocalLists(newLists);
     dispatch(setLists(newLists));
+    const newSettings = {
+      ...settings,
+      lastChanged: new Date().toISOString(),
+    };
+    localStorage.setItem("owb.settings", JSON.stringify(newSettings));
+    dispatch(updateSetting({ lastChanged: newSettings.lastChanged }));
 
     setRedirect(newId);
   };

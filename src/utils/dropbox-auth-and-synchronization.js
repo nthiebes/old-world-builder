@@ -8,6 +8,7 @@ import { setLists } from "../state/lists";
 import { getSyncFile, getDataFile } from "./file";
 import { saveLocalLists } from "./list";
 import { parseQueryString } from "../utils/query-string";
+import { getSyncDecision } from "./sync-state";
 
 const clientId = import.meta.env.VITE_DROPBOX_CLIENT_ID;
 const dbxAuth = new DropboxAuth({
@@ -17,13 +18,19 @@ let dbx = null;
 let isSyncing = false;
 const DATA_FILE_PATH = "/owb-data.json";
 const SYNC_FILE_PATH = "/owb-sync.txt";
+
+const readSettings = () =>
+  JSON.parse(localStorage.getItem("owb.settings")) || {};
+const saveSettings = (settings) =>
+  localStorage.setItem("owb.settings", JSON.stringify(settings));
+
 const uploadSyncFile = (sync) => {
   return new Promise((resolve, reject) => {
     const { file } = getSyncFile(sync);
 
     dbx
       .filesUpload({
-        path: "/owb-sync.txt",
+        path: SYNC_FILE_PATH,
         contents: file,
         mode: { ".tag": "overwrite" },
       })
@@ -37,7 +44,7 @@ const uploadDataFile = (data) => {
 
     dbx
       .filesUpload({
-        path: "/owb-data.json",
+        path: DATA_FILE_PATH,
         contents: file,
         mode: { ".tag": "overwrite" },
       })
@@ -78,6 +85,7 @@ export const useDropboxAuthentication = () => {
       dispatch(
         updateLogin({ loggedIn: true, loginLoading: false, loginError: false }),
       );
+      syncLists({ dispatch });
     } else if (hasRedirectedFromAuth()) {
       const code = getCodeFromUrl();
 
@@ -112,6 +120,7 @@ export const useDropboxAuthentication = () => {
           dispatch(updateLogin({ loginError: true, loginLoading: false }));
         });
     } else {
+      dbx = null;
       dispatch(updateLogin({ loginLoading: false }));
     }
   }, [accessToken, refreshToken, dispatch]);
@@ -140,39 +149,42 @@ export const login = ({ dispatch }) => {
 
 export const uploadLocalDataToDropbox = ({ dispatch, settings }) => {
   const localLists = JSON.parse(localStorage.getItem("owb.lists")) || [];
+  const currentSettings = { ...readSettings(), ...(settings || {}) };
+  const revision = new Date().toISOString();
+  const newSettings = {
+    ...currentSettings,
+    lastChanged: revision,
+    lastSynced: revision,
+    syncRevision: revision,
+  };
 
-  uploadSyncFile(settings.lastChanged)
+  isSyncing = true;
+  dispatch(
+    updateLogin({ isSyncing: true, syncConflict: false, syncError: false }),
+  );
+
+  uploadDataFile({
+    lists: localLists,
+    settings: newSettings,
+  })
+    .then(() => uploadSyncFile(revision))
     .then(() => {
-      uploadDataFile({
-        lists: localLists,
-        settings,
-      })
-        .then(() => {
-          dispatch(updateLogin({ isSyncing: false, syncConflict: false }));
-          dispatch(
-            updateSetting({
-              lastSynced: settings.lastChanged,
-            }),
-          );
-          localStorage.setItem(
-            "owb.settings",
-            JSON.stringify({
-              ...settings,
-              lastSynced: settings.lastChanged,
-            }),
-          );
-          isSyncing = false;
-        })
-        .catch(() => {
-          dispatch(
-            updateLogin({
-              isSyncing: false,
-              syncConflict: false,
-              syncError: true,
-            }),
-          );
-          isSyncing = false;
-        });
+      dispatch(
+        updateSetting({
+          lastChanged: newSettings.lastChanged,
+          lastSynced: newSettings.lastSynced,
+          syncRevision: newSettings.syncRevision,
+        }),
+      );
+      saveSettings(newSettings);
+      dispatch(
+        updateLogin({
+          isSyncing: false,
+          syncConflict: false,
+          syncError: false,
+        }),
+      );
+      isSyncing = false;
     })
     .catch(() => {
       dispatch(
@@ -183,27 +195,66 @@ export const uploadLocalDataToDropbox = ({ dispatch, settings }) => {
 };
 
 export const downloadRemoteDataFromDropbox = ({ dispatch }) => {
+  isSyncing = true;
+  dispatch(
+    updateLogin({ isSyncing: true, syncConflict: false, syncError: false }),
+  );
+
   dbx
     .filesDownload({ path: DATA_FILE_PATH })
     .then(function (response) {
       const reader = new FileReader();
 
-      reader.readAsText(response.result.fileBlob, "UTF-8");
       reader.onload = (event) => {
-        const downloadedDataFile = JSON.parse(event.target.result);
-        const newSettings = {
-          ...downloadedDataFile.settings,
-          lastSynced: downloadedDataFile.settings.lastChanged,
-        };
+        try {
+          const downloadedDataFile = JSON.parse(event.target.result);
+          const remoteRevision =
+            downloadedDataFile.settings?.syncRevision ??
+            downloadedDataFile.settings?.lastChanged ??
+            new Date().toISOString();
+          const syncedAt = new Date().toISOString();
+          const newSettings = {
+            ...(downloadedDataFile.settings || {}),
+            lastChanged: syncedAt,
+            lastSynced: syncedAt,
+            syncRevision: remoteRevision,
+          };
 
-        // Update local lists
-        dispatch(setLists(downloadedDataFile.lists));
-        dispatch(setSettings(newSettings));
-        dispatch(updateLogin({ isSyncing: false, syncConflict: false }));
-        isSyncing = false;
-        saveLocalLists(downloadedDataFile.lists);
-        localStorage.setItem("owb.settings", JSON.stringify(newSettings));
+          // Update local lists
+          dispatch(setLists(downloadedDataFile.lists));
+          dispatch(setSettings(newSettings));
+          dispatch(
+            updateLogin({
+              isSyncing: false,
+              syncConflict: false,
+              syncError: false,
+            }),
+          );
+          isSyncing = false;
+          saveLocalLists(downloadedDataFile.lists);
+          saveSettings(newSettings);
+        } catch {
+          dispatch(
+            updateLogin({
+              isSyncing: false,
+              syncConflict: false,
+              syncError: true,
+            }),
+          );
+          isSyncing = false;
+        }
       };
+      reader.onerror = () => {
+        dispatch(
+          updateLogin({
+            isSyncing: false,
+            syncConflict: false,
+            syncError: true,
+          }),
+        );
+        isSyncing = false;
+      };
+      reader.readAsText(response.result.fileBlob, "UTF-8");
     })
     .catch(() => {
       dispatch(
@@ -214,9 +265,14 @@ export const downloadRemoteDataFromDropbox = ({ dispatch }) => {
 };
 
 export const syncLists = ({ dispatch }) => {
-  const settings = JSON.parse(localStorage.getItem("owb.settings")) || {};
+  const settings = readSettings();
 
-  if (isSyncing || !dbx) {
+  if (
+    isSyncing ||
+    !dbx ||
+    !localStorage.getItem("owb.accessToken") ||
+    !localStorage.getItem("owb.refreshToken")
+  ) {
     return;
   }
 
@@ -226,132 +282,88 @@ export const syncLists = ({ dispatch }) => {
   dbx
     .filesListFolder({ path: "" })
     .then(function (response) {
-      const entries = response?.result?.entries;
-      const localLists = JSON.parse(localStorage.getItem("owb.lists")) || [];
+      const entries = response?.result?.entries || [];
 
-      if (response) {
-        const syncFiles = entries.filter(({ name }) => name === "owb-sync.txt");
-        const dataFiles = entries.filter(
-          ({ name }) => name === "owb-data.json",
-        );
-
-        // Upload new files if none exist remotely
-        if (syncFiles.length === 0 || dataFiles.length === 0) {
-          const lastChanged = new Date().toString();
-          const newSettings = {
-            ...settings,
-            lastChanged,
-            lastSynced: lastChanged,
-          };
-
-          uploadSyncFile(lastChanged)
-            .then(() => {
-              dispatch(updateLogin({ isSyncing: false }));
-              isSyncing = false;
-            })
-            .catch(() => {
-              dispatch(updateLogin({ isSyncing: false, syncError: true }));
-              isSyncing = false;
-            });
-          uploadDataFile({
-            lists: localLists,
-            settings: newSettings,
-          })
-            .then(() => {
-              dispatch(updateLogin({ isSyncing: false }));
-              isSyncing = false;
-            })
-            .catch(() => {
-              dispatch(updateLogin({ isSyncing: false, syncError: true }));
-              isSyncing = false;
-            });
-          dispatch(
-            updateSetting({
-              lastChanged: newSettings.lastChanged,
-              lastSynced: newSettings.lastSynced,
-            }),
-          );
-          localStorage.setItem("owb.settings", JSON.stringify(newSettings));
-        }
-
-        // Download existing file
-        else {
-          dbx
-            .filesDownload({ path: SYNC_FILE_PATH })
-            .then(function (response) {
-              const reader = new FileReader();
-              let syncConflict = false;
-
-              reader.readAsText(response.result.fileBlob, "UTF-8");
-              reader.onload = (event) => {
-                const downloadedSyncFile = event.target.result;
-                const remoteLastChanged = new Date(
-                  downloadedSyncFile,
-                ).getTime();
-                const localLastChanged =
-                  new Date(settings.lastChanged).getTime() || 0;
-                const lastSynced = settings.lastSynced
-                  ? new Date(settings.lastSynced).getTime()
-                  : 0;
-
-                // First time sync or conflict
-                if (
-                  lastSynced < remoteLastChanged &&
-                  localLastChanged > remoteLastChanged
-                ) {
-                  dispatch(
-                    updateLogin({ syncConflict: true, isSyncing: false }),
-                  );
-                  syncConflict = true;
-                  isSyncing = false;
-                }
-
-                // New local changes
-                else if (remoteLastChanged < localLastChanged) {
-                  uploadLocalDataToDropbox({ dispatch, settings });
-                }
-
-                // Remote changes
-                else if (remoteLastChanged > localLastChanged) {
-                  downloadRemoteDataFromDropbox({ dispatch, settings });
-                }
-
-                // In sync
-                else {
-                  dispatch(updateLogin({ isSyncing: false }));
-                  isSyncing = false;
-                }
-
-                if (!syncConflict) {
-                  dispatch(
-                    updateSetting({
-                      lastSynced: settings.lastChanged,
-                    }),
-                  );
-                  localStorage.setItem(
-                    "owb.settings",
-                    JSON.stringify({
-                      ...settings,
-                      lastSynced: settings.lastChanged,
-                    }),
-                  );
-                }
-              };
-            })
-            .catch(() => {
-              dispatch(updateLogin({ isSyncing: false, syncError: true }));
-              isSyncing = false;
-            });
-        }
+      if (!response) {
+        dispatch(updateLogin({ isSyncing: false, syncError: true }));
+        isSyncing = false;
+        return;
       }
+
+      const syncFiles = entries.filter(({ name }) => name === "owb-sync.txt");
+      const dataFiles = entries.filter(({ name }) => name === "owb-data.json");
+
+      // Upload new files if none exist remotely
+      if (syncFiles.length === 0 || dataFiles.length === 0) {
+        uploadLocalDataToDropbox({ dispatch, settings });
+        return;
+      }
+
+      // Compare remote and local revisions
+      dbx
+        .filesDownload({ path: SYNC_FILE_PATH })
+        .then(function (response) {
+          const reader = new FileReader();
+
+          reader.onload = (event) => {
+            const remoteRevision = String(event.target.result).trim();
+            const decision = getSyncDecision({ settings, remoteRevision });
+
+            if (decision === "conflict") {
+              dispatch(updateLogin({ syncConflict: true, isSyncing: false }));
+              isSyncing = false;
+              return;
+            }
+
+            if (decision === "upload") {
+              uploadLocalDataToDropbox({ dispatch, settings });
+              return;
+            }
+
+            if (decision === "download") {
+              downloadRemoteDataFromDropbox({ dispatch });
+              return;
+            }
+
+            if (settings.syncRevision !== remoteRevision) {
+              const newSettings = { ...settings, syncRevision: remoteRevision };
+              dispatch(updateSetting({ syncRevision: remoteRevision }));
+              saveSettings(newSettings);
+            }
+
+            dispatch(updateLogin({ isSyncing: false, syncError: false }));
+            isSyncing = false;
+          };
+          reader.onerror = () => {
+            dispatch(updateLogin({ isSyncing: false, syncError: true }));
+            isSyncing = false;
+          };
+          reader.readAsText(response.result.fileBlob, "UTF-8");
+        })
+        .catch(() => {
+          dispatch(updateLogin({ isSyncing: false, syncError: true }));
+          isSyncing = false;
+        });
     })
-    .catch(() => {
-      dispatch(
-        updateLogin({ isSyncing: false, loggedIn: false, loginLoading: false }),
-      );
-      isSyncing = false;
-      window.location.href = getRedirectUri();
-      localStorage.setItem("owb.accessToken", "");
-      localStorage.setItem("owb.refreshToken", "");
+    .catch((error) => {
+      const isAuthError = error?.status === 400 || error?.status === 401;
+
+      if (isAuthError) {
+        dbx = null;
+        localStorage.removeItem("owb.accessToken");
+        localStorage.removeItem("owb.refreshToken");
+        dispatch(
+          updateLogin({
+            isSyncing: false,
+            loggedIn: false,
+            loginLoading: false,
+          }),
+        );
+        isSyncing = false;
+        window.location.href = getRedirectUri();
+      } else {
+        dispatch(updateLogin({ isSyncing: false, syncError: true }));
+        isSyncing = false;
+      }
     });
 };

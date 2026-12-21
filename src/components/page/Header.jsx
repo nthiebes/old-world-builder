@@ -126,7 +126,10 @@ export const Header = ({
         return;
       }
 
-      const newSettings = { ...settings, lastChanged: new Date().toString() };
+      const newSettings = {
+        ...settings,
+        lastChanged: new Date().toISOString(),
+      };
       dispatch(updateSetting({ lastChanged: newSettings.lastChanged }));
       localStorage.setItem("owb.settings", JSON.stringify(newSettings));
     }
@@ -438,9 +441,6 @@ export const Header = ({
                 autoHeight
                 onClick={() => {
                   uploadLocalDataToDropbox({ dispatch, settings });
-                  dispatch(
-                    updateLogin({ isSyncing: true, syncConflict: false }),
-                  );
                 }}
               >
                 <FormattedMessage id="header.useLocal" />
@@ -452,9 +452,6 @@ export const Header = ({
                 autoHeight
                 onClick={() => {
                   downloadRemoteDataFromDropbox({ dispatch });
-                  dispatch(
-                    updateLogin({ isSyncing: true, syncConflict: false }),
-                  );
                 }}
               >
                 <FormattedMessage id="header.useRemote" />

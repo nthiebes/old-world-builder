@@ -107,7 +107,7 @@ export const NewList = ({ isMobile }) => {
       compositionRule,
     };
     const newLists = [newList, ...lists];
-    const newSettings = { ...settings, lastChanged: new Date().toString() };
+    const newSettings = { ...settings, lastChanged: new Date().toISOString() };
 
     saveLocalLists(newLists);
     localStorage.setItem("owb.settings", JSON.stringify(newSettings));
