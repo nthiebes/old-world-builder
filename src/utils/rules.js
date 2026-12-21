@@ -896,6 +896,47 @@ export const rules = {
       ],
     },
   },
+  "black-orc-brawlerz": {
+    characters: {
+      maxPercent: 50,
+      units: [
+        {
+          ids: ["black-orc-bigboss"],
+          min: 1,
+          max: 1,
+        },
+        {
+          ids: ["orc-weirdboy"],
+          min: 0,
+          max: 1,
+        },
+        {
+          ids: ["orc-bigboss"],
+          min: 0,
+          max: 1,
+        },
+      ],
+    },
+    core: {
+      minPercent: 25,
+      units: [
+        {
+          ids: ["black-orc-mob"],
+          min: 1,
+          max: 1,
+        },
+      ],
+    },
+    special: {
+      maxPercent: 50,
+    },
+    rare: {
+      maxPercent: 25,
+    },
+    mercenaries: {
+      maxPercent: 20,
+    },
+  },
   "warriors-of-chaos": {
     characters: {
       maxPercent: 50,
@@ -1075,7 +1116,7 @@ export const rules = {
           min: 1,
         },
         {
-          ids: ["chaos-chariot"],
+          ids: ["chaos-chariot-core"],
           min: 0,
           max: 1,
         },
@@ -1198,6 +1239,45 @@ export const rules = {
           max: 1,
         },
       ],
+    },
+  },
+  "ruinous-cults": {
+    characters: {
+      maxPercent: 50,
+      units: [
+        {
+          ids: ["exalted-sorcerer"],
+          min: 1,
+          max: 1,
+        },
+        {
+          ids: ["marauder-tribe-chieftain"],
+          min: 0,
+          max: 2,
+        },
+      ],
+    },
+    core: {
+      minPercent: 25,
+      units: [
+        {
+          ids: ["chaos-marauders"],
+          min: 1
+        }
+      ],
+    },
+    special: {
+      maxPercent: 50,
+      units: [
+        {
+          ids: ["chaos-trolls"],
+          min: 0,
+          max: 1,
+        },
+      ],
+    },
+    rare: {
+      maxPercent: 25,
     },
   },
   "beastmen-brayherds": {
@@ -1404,6 +1484,44 @@ export const rules = {
     rare: {
       maxPercent: 33,
       units: [],
+    },
+  },
+  "centigor-warherds": {
+    characters: {
+      maxPercent: 50,
+      units: [
+        {
+          ids: ["warhoof", "ghorros"],
+          min: 1,
+        },
+        {
+          ids: ["bray-shaman"],
+          min: 0,
+          max: 1,
+        },
+      ],
+    },
+    core: {
+      minPercent: 25,
+      units: [
+        {
+          ids: ["centigor-herds"],
+          min: 1,
+        },
+      ],
+    },
+    special: {
+      maxPercent: 50,
+      units: [
+        {
+          ids: ["cockatrice", "preyton"],
+          min: 0,
+          max: 1,
+        },
+      ],
+    },
+    rare: {
+      maxPercent: 25,
     },
   },
   "dwarfen-mountain-holds": {

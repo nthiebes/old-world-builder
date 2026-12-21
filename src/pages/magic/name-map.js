@@ -890,4 +890,22 @@ export const nameMap = {
     name_cn: "Kinbands of Fyr Darric",
     name_fr: "Bandes Claniques de Fyr Darric",
   },
+  "black-orc-brawlerz": {
+    name_de: "Schwarzork-Kloppa",
+    name_en: "Black Orc Brawlerz",
+    name_cn: "Black Orc Brawlerz",
+    name_fr: "Kastagneurs Orques Noirs",
+  },
+  "ruinous-cults": {
+    name_de: "Kulte der Verderbnis",
+    name_en: "Ruinous Cults",
+    name_cn: "Ruinous Cults",
+    name_fr: "Cultes de la Ruine",
+  },
+  "centigor-warherds": {
+    name_de: "Zentigor-Kriegsherden",
+    name_en: "Centigor Warherds",
+    name_cn: "Centigor Warherds",
+    name_fr: "Hardes de Guerre de Centigors",
+  }
 };
