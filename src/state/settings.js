@@ -16,7 +16,7 @@ export const settingsSlice = createSlice({
     lastSynced: null,
     autoSync: false,
     favorites: [],
-    factionIcons: "owb",
+    factionIcons: "fantasy",
   },
   reducers: {
     setSettings: (_, { payload }) => {

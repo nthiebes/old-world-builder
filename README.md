@@ -6,6 +6,7 @@ Fork changes:
 
 - **Dedicated Dropbox app:** Dropbox login and sync use the fork's own Dropbox app through `VITE_DROPBOX_CLIENT_ID`, redirecting back to this site instead of upstream `old-world-builder.com`.
 - **Theme options:** the original Light and Dark palettes plus **Solarized Dark** (shared with the PexegoUva News Digest) selectable in Settings.
+- **Fantasy faction icons and gallery:** 18 colour faction icons with thick outlines and glow, now the default set, selectable alongside the classic OWB and community sets in Settings and browsable at `/icons` (see [ADR 0010](docs/adr/0010-fantasy-faction-icons-and-icons-gallery.md)).
 - **Ad-free personal fork:** removed partnership banners, affiliate links, the PayPal donation prompt, upstream Sentry/Piwik reporting and referral UTM parameters. Creator credits, community credits and the CC BY 4.0 license are preserved.
 - **UX iteration (building & reading lists):** sticky validation summary with jump-to-section review, searchable unit picker, list-wide Rules Reference modal, native sanitized rule viewer with in-modal rule navigation, back history and text-size controls, visible Print/Export actions, responsive desktop workspace and accessibility fixes. See [`docs/ux/list-building-ui-ux-study.md`](docs/ux/list-building-ui-ux-study.md) and [ADR 0005](docs/adr/0005-list-building-and-rules-reading-ux.md).
 - GitHub Pages project-site hosting: base-path-aware assets/data/routes and a generated `404.html` SPA fallback.

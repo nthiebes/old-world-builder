@@ -1,0 +1,53 @@
+.main--compact.icons {
+  max-width: 1000px;
+}
+
+.icons__styles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 1rem 0;
+}
+
+.icons__styles .radio {
+  margin-bottom: 0;
+}
+
+.icons__group {
+  margin-top: 1.5rem;
+}
+
+.icons__group h3 {
+  margin-bottom: 0.75rem;
+}
+
+.icons__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.icons__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0.5rem;
+  background: var(--color-list-lighter);
+  border-radius: 6px;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+.icons__item img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+
+.dark .icons__item--owb img,
+.solarized .icons__item--owb img {
+  filter: invert(1);
+}

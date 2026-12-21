@@ -11,3 +11,4 @@ Fork decisions, following the same ADR style as the PexegoUva News Digest:
 - [ADR 0007 — Rule viewer navigation, history and reading controls](0007-rule-viewer-navigation-and-reading-controls.md)
 - [ADR 0008 — Theme options: original Light/Dark plus Solarized Dark](0008-theme-options-original-light-dark-and-solarized.md)
 - [ADR 0009 — Dedicated Dropbox app and fork-scoped OAuth redirect](0009-dedicated-dropbox-app-and-oauth-redirect.md)
+- [ADR 0010 — Fantasy faction icons and Icons gallery](0010-fantasy-faction-icons-and-icons-gallery.md)

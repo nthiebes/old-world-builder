@@ -85,6 +85,13 @@ export const Header = ({
     },
     {
       name: intl.formatMessage({
+        id: "footer.icons",
+      }),
+      to: "/icons",
+      icon: "favorite",
+    },
+    {
+      name: intl.formatMessage({
         id: "footer.custom-datasets",
       }),
       to: "/custom-datasets",

@@ -24,6 +24,7 @@ import { GameView } from "./pages/game-view";
 import { CustomDatasets } from "./pages/custom-datasets";
 import { BattleTavern } from "./pages/battle-tavern/BattleTavern";
 import { Settings } from "./pages/settings";
+import { Icons } from "./pages/icons";
 import { setLists } from "./state/lists";
 import { setSettings } from "./state/settings";
 import { Header, Main } from "./components/page";
@@ -123,6 +124,7 @@ export const App = () => {
           <Route path="/help">{<Help />}</Route>
           <Route path="/custom-datasets">{<CustomDatasets />}</Route>
           <Route path="/settings">{<Settings />}</Route>
+          <Route path="/icons">{<Icons />}</Route>
           <Route path="/privacy">{<Privacy />}</Route>
           <Route path="/datasets">{<Datasets isMobile />}</Route>
           <Route path="/changelog">{<Changelog />}</Route>
@@ -140,6 +142,7 @@ export const App = () => {
           <Route path="/help">{<Help />}</Route>
           <Route path="/custom-datasets">{<CustomDatasets />}</Route>
           <Route path="/settings">{<Settings />}</Route>
+          <Route path="/icons">{<Icons />}</Route>
           <Route path="/privacy">{<Privacy />}</Route>
           <Route path="/datasets">{<Datasets />}</Route>
           <Route path="/changelog">{<Changelog />}</Route>

@@ -25,6 +25,7 @@ import {
 import { setLists, toggleFolder, updateList } from "../../state/lists";
 import { updateSetting } from "../../state/settings";
 import { getRandomId } from "../../utils/id";
+import { getFactionIcon } from "../../utils/faction-icons";
 
 import "./Home.css";
 
@@ -738,13 +739,7 @@ export const Home = ({ isMobile }) => {
                       width="40"
                       src={
                         game === "the-old-world"
-                          ? `${import.meta.env.BASE_URL}${
-                              settings.factionIcons === "owb"
-                                ? "army-icons"
-                                : "community-icons"
-                            }/${army}.${
-                              settings.factionIcons === "owb" ? "svg" : "png"
-                            }`
+                          ? getFactionIcon(army, settings.factionIcons)
                           : owb
                       }
                       alt=""

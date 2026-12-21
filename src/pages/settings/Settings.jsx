@@ -167,6 +167,19 @@ export const Settings = () => {
         <div className="radio">
           <input
             type="radio"
+            id="icons-fantasy"
+            value="fantasy"
+            onChange={handleSettingChange("factionIcons", "fantasy")}
+            checked={settings.factionIcons === "fantasy"}
+            className="radio__input"
+          />
+          <label htmlFor="icons-fantasy" className="radio__label">
+            <FormattedMessage id="settings.factionIconsFantasy" />
+          </label>
+        </div>
+        <div className="radio">
+          <input
+            type="radio"
             id="icons-owb"
             value="owb"
             onChange={handleSettingChange("factionIcons", "owb")}
