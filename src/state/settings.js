@@ -18,6 +18,8 @@ export const settingsSlice = createSlice({
     autoSync: true,
     favorites: [],
     factionIcons: "fantasy",
+    gameWakeLock: true,
+    gameVibration: true,
   },
   reducers: {
     setSettings: (_, { payload }) => {

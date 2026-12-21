@@ -36,6 +36,36 @@ export const Changelog = () => {
           <FormattedMessage id="changelog.title" />
         </h2>
 
+        <h3>v2.10</h3>
+        <p>
+          <time>
+            <i>
+              <FormattedDate
+                value={new Date("2026-12-21 17:30:00")}
+                month="long"
+                day="2-digit"
+                year="numeric"
+              />
+            </i>
+          </time>
+        </p>
+        <ul className="changelog__list">
+          <li>
+            <FormattedMessage
+              id="changelog.change108"
+              values={{ b: (msg) => <b>{msg}</b> }}
+            />
+          </li>
+          <li>
+            <FormattedMessage
+              id="changelog.change109"
+              values={{ b: (msg) => <b>{msg}</b> }}
+            />
+          </li>
+        </ul>
+
+        <hr />
+
         <h3>v2.9</h3>
         <p>
           <time>

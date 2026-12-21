@@ -6,16 +6,23 @@ import {
   advancePhase,
   createGameSession,
   getArmyCasualtySummary,
+  getCasualtyPointsForRound,
   getPhaseReminders,
+  getRoundFromTurn,
+  getSectionStatusCounts,
   getTurnNumber,
   getUnitCasualtyPoints,
   getUnitRecordPoints,
   getVictoryPointsSummary,
+  MAX_HISTORY_ENTRIES,
   normalizeGameSession,
   parseImportedList,
   previousPhase,
+  restoreHistoryEntry,
   setDetachmentCount,
   setUnitStatus,
+  undoLastAction,
+  withHistory,
 } from "./game-session";
 
 const unit = (overrides) => ({
@@ -279,6 +286,50 @@ describe("casualty points", () => {
         turn: 4,
       }),
     ).toBeNull();
+    expect(
+      setUnitStatus({
+        record: { status: "dead", turn: 3 },
+        status: "",
+        turn: 4,
+      }),
+    ).toBeNull();
+  });
+
+  test("counts unit statuses per section", () => {
+    const list = {
+      core: [unit({ id: "a" }), unit({ id: "b" }), unit({ id: "c" })],
+    };
+    const counts = getSectionStatusCounts({
+      list,
+      type: "core",
+      records: {
+        b: { status: "fleeing" },
+        c: { status: "25" },
+      },
+    });
+
+    expect(counts).toEqual({
+      total: 3,
+      alive: 1,
+      reduced: 1,
+      fleeing: 1,
+      dead: 0,
+    });
+    expect(getSectionStatusCounts({ list, type: "rare" })).toEqual({
+      total: 0,
+      alive: 0,
+      reduced: 0,
+      fleeing: 0,
+      dead: 0,
+    });
+  });
+
+  test("maps turns to rounds and sums casualty points per round", () => {
+    expect(getRoundFromTurn(1)).toBe(1);
+    expect(getRoundFromTurn(2)).toBe(1);
+    expect(getRoundFromTurn(5)).toBe(3);
+    expect(getCasualtyPointsForRound({ 1: 100, 2: 50, 3: 25 }, 1)).toBe(150);
+    expect(getCasualtyPointsForRound({ 1: 100, 2: 50, 3: 25 }, 2)).toBe(25);
   });
 
   test("summarizes army casualties and groups them by turn", () => {
@@ -432,6 +483,112 @@ describe("phase reminders", () => {
         ({ id }) => id,
       ),
     ).toEqual(["fireball"]);
+  });
+});
+
+describe("game history", () => {
+  test("records previous state and undo restores it", () => {
+    const initial = createGameSession({});
+    const changed = {
+      ...initial,
+      round: 2,
+      phase: "movement",
+      casualties: {
+        ...initial.casualties,
+        own: { a: { status: "dead", turn: 2 } },
+      },
+    };
+    const withEntry = withHistory(initial, changed, {
+      labelId: "game.action.markCasualty",
+      labelValues: { unit: "A", status: "Dead" },
+      timestamp: "2026-12-21T10:00:00.000Z",
+    });
+
+    expect(withEntry.history).toHaveLength(1);
+    expect(withEntry.history[0]).toMatchObject({
+      labelId: "game.action.markCasualty",
+      round: 2,
+      phase: "movement",
+      timestamp: "2026-12-21T10:00:00.000Z",
+    });
+    expect(withEntry.history[0].opponentList).toBeUndefined();
+
+    const undone = undoLastAction(withEntry);
+    expect(undone.round).toBe(1);
+    expect(undone.phase).toBe("strategy");
+    expect(undone.casualties.own).toEqual({});
+    expect(undone.history).toEqual([]);
+    expect(undoLastAction(initial)).toBe(initial);
+  });
+
+  test("restores opponent lists only for actions that changed them", () => {
+    const initial = createGameSession({});
+    const imported = withHistory(
+      initial,
+      { ...initial, opponentList: { name: "Rival" } },
+      {
+        labelId: "game.action.importOpponent",
+        includeOpponentList: true,
+        timestamp: "2026-12-21T10:00:00.000Z",
+      },
+    );
+    const casualty = withHistory(
+      imported,
+      {
+        ...imported,
+        casualties: {
+          ...imported.casualties,
+          opponent: { unit: { status: "dead", turn: 1 } },
+        },
+      },
+      {
+        labelId: "game.action.markCasualty",
+        timestamp: "2026-12-21T10:01:00.000Z",
+      },
+    );
+
+    const undoCasualty = undoLastAction(casualty);
+    expect(undoCasualty.opponentList).toEqual({ name: "Rival" });
+    expect(undoCasualty.casualties.opponent).toEqual({});
+
+    const undoImport = undoLastAction(undoCasualty);
+    expect(undoImport.opponentList).toBeNull();
+  });
+
+  test("can restore an earlier history entry and drops later ones", () => {
+    const initial = createGameSession({});
+    const first = withHistory(
+      initial,
+      { ...initial, phase: "movement" },
+      { labelId: "first", timestamp: "2026-12-21T10:00:00.000Z" },
+    );
+    const second = withHistory(
+      first,
+      { ...first, phase: "shooting" },
+      { labelId: "second", timestamp: "2026-12-21T10:01:00.000Z" },
+    );
+    const third = withHistory(
+      second,
+      { ...second, phase: "combat" },
+      { labelId: "third", timestamp: "2026-12-21T10:02:00.000Z" },
+    );
+
+    const restored = restoreHistoryEntry(third, 1);
+    expect(restored.phase).toBe("movement");
+    expect(restored.history.map(({ labelId }) => labelId)).toEqual(["first"]);
+  });
+
+  test("caps stored history entries", () => {
+    let session = createGameSession({});
+    for (let i = 0; i < MAX_HISTORY_ENTRIES + 5; i++) {
+      session = withHistory(
+        session,
+        { ...session, round: (i % 6) + 1 },
+        { labelId: `action-${i}` },
+      );
+    }
+    expect(session.history).toHaveLength(MAX_HISTORY_ENTRIES);
+    expect(session.history[0].labelId).toBe("action-5");
   });
 });
 

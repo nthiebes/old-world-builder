@@ -122,7 +122,10 @@ export const createGameSession = (list) => ({
   banners: { own: 0, opponent: 0 },
   scenarioPoints: { own: 0, opponent: 0 },
   opponentList: null,
+  history: [],
 });
+
+export const MAX_HISTORY_ENTRIES = 50;
 
 export const normalizeGameSession = (session, list) => {
   const defaults = createGameSession(list);
@@ -161,6 +164,109 @@ export const normalizeGameSession = (session, list) => {
       session.opponentList && typeof session.opponentList === "object"
         ? session.opponentList
         : null,
+    history: Array.isArray(session.history)
+      ? session.history
+          .filter(
+            (entry) =>
+              entry &&
+              typeof entry === "object" &&
+              entry.snapshot &&
+              typeof entry.snapshot === "object",
+          )
+          .slice(-MAX_HISTORY_ENTRIES)
+      : [],
+  };
+};
+
+const cloneGameSnapshot = (session) => ({
+  gameType: session.gameType,
+  round: session.round,
+  activeSide: session.activeSide,
+  firstSide: session.firstSide,
+  phase: session.phase,
+  finished: session.finished,
+  casualties: {
+    own: { ...(session.casualties?.own || {}) },
+    opponent: { ...(session.casualties?.opponent || {}) },
+  },
+  banners: { ...(session.banners || {}) },
+  scenarioPoints: { ...(session.scenarioPoints || {}) },
+});
+
+export const createHistoryEntry = ({
+  session,
+  context = session,
+  labelId,
+  labelValues = {},
+  timestamp = new Date().toISOString(),
+  includeOpponentList = false,
+}) => {
+  const entry = {
+    timestamp,
+    labelId,
+    labelValues,
+    round: context.round,
+    activeSide: context.activeSide,
+    phase: context.phase,
+    snapshot: cloneGameSnapshot(session),
+  };
+
+  if (includeOpponentList) {
+    entry.opponentList = session.opponentList ?? null;
+  }
+
+  return entry;
+};
+
+export const withHistory = (previousSession, nextSession, historyMeta) => ({
+  ...nextSession,
+  history: [
+    ...(previousSession.history || []),
+    createHistoryEntry({
+      session: previousSession,
+      context: nextSession,
+      ...historyMeta,
+    }),
+  ].slice(-MAX_HISTORY_ENTRIES),
+});
+
+const restoreSnapshot = (session, entry) => {
+  const restored = {
+    ...session,
+    ...entry.snapshot,
+    history: [],
+  };
+
+  if (Object.prototype.hasOwnProperty.call(entry, "opponentList")) {
+    restored.opponentList = entry.opponentList;
+  }
+
+  return restored;
+};
+
+export const undoLastAction = (session) => {
+  const history = session.history || [];
+  if (!history.length) {
+    return session;
+  }
+
+  const entry = history[history.length - 1];
+  return {
+    ...restoreSnapshot(session, entry),
+    history: history.slice(0, -1),
+  };
+};
+
+export const restoreHistoryEntry = (session, index) => {
+  const history = session.history || [];
+  const entry = history[index];
+  if (!entry) {
+    return session;
+  }
+
+  return {
+    ...restoreSnapshot(session, entry),
+    history: history.slice(0, index),
   };
 };
 
@@ -269,9 +375,9 @@ export const previousPhase = (state) => {
 export const setUnitStatus = ({ record, status, turn }) => {
   const next = { ...(record || {}) };
 
-  if (next.status === status) {
+  if (!status || next.status === status) {
     delete next.status;
-  } else if (status) {
+  } else {
     next.status = status;
     next.turn = turn;
   }
@@ -285,6 +391,37 @@ export const setUnitStatus = ({ record, status, turn }) => {
 
   return next;
 };
+
+export const getSectionStatusCounts = ({ list, type, records = {} }) => {
+  const counts = { total: 0, alive: 0, reduced: 0, fleeing: 0, dead: 0 };
+
+  for (const unit of list?.[type] || []) {
+    counts.total += 1;
+    const status = records?.[unit.id]?.status;
+
+    if (status === "dead") {
+      counts.dead += 1;
+    } else if (status === "fleeing") {
+      counts.fleeing += 1;
+    } else if (status === "25") {
+      counts.reduced += 1;
+    } else {
+      counts.alive += 1;
+    }
+  }
+
+  return counts;
+};
+
+export const getRoundFromTurn = (turn) =>
+  Math.max(1, Math.ceil(Number(turn) / 2));
+
+export const getCasualtyPointsForRound = (byTurn = {}, round) =>
+  Object.entries(byTurn).reduce(
+    (total, [turn, points]) =>
+      getRoundFromTurn(turn) === round ? total + points : total,
+    0,
+  );
 
 export const setDetachmentCount = ({ record, detachmentId, count, turn }) => {
   const next = {
