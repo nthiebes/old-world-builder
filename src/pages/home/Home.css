@@ -45,6 +45,27 @@
   margin-top: 0.5rem;
 }
 
+.home__validation {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+}
+
+.home__validation .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.home__validation--valid {
+  color: var(--color-success);
+}
+
+.home__validation--invalid {
+  color: var(--color-error);
+}
+
 .home__info {
   display: flex;
   flex-direction: column;

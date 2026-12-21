@@ -18,6 +18,7 @@ import { throttle } from "../../utils/throttle";
 import { getUnitPoints, getPoints, getAllPoints } from "../../utils/points";
 import { useLanguage } from "../../utils/useLanguage";
 import { validateList } from "../../utils/validation";
+import { getListPointIssues } from "../../utils/list-validation";
 import { removeFromLocalList } from "../../utils/list";
 import { collectUniqueRules } from "../../utils/list-rules";
 import { fetchRuleDescription } from "../../utils/rule-descriptions";
@@ -215,119 +216,7 @@ export const Editor = ({ isMobile }) => {
       points: alliesPoints,
       armyComposition,
     });
-  const getPointIssue = ({ section, kind, points, data }) => {
-    const sectionName = intl.formatMessage({ id: `editor.${section}` });
-    const armyPoints = list.points;
-    const { diff, points: limit, percent } = data;
-    const base = {
-      section,
-      sectionName,
-      points,
-      limit,
-      diff,
-      armyPoints,
-      percent,
-    };
-
-    if (kind === "missing") {
-      return {
-        ...base,
-        message: "editor.validationPointsMissing",
-        rule: "editor.validationPointsMissingRule",
-        fix: "editor.validationPointsMissingFix",
-      };
-    }
-
-    return {
-      ...base,
-      message: "editor.validationPointsTooMany",
-      rule: "editor.validationPointsTooManyRule",
-      fix: "editor.validationPointsTooManyFix",
-      neededPoints:
-        percent > 0 ? Math.ceil((points * 100) / percent) : armyPoints,
-    };
-  };
-  const pointIssues = [];
-  if (list.lords && lordsData?.diff > 0) {
-    pointIssues.push(
-      getPointIssue({
-        section: "lords",
-        kind: "tooMany",
-        points: lordsPoints,
-        data: lordsData,
-      }),
-    );
-  }
-  if (list.heroes && heroesData?.diff > 0) {
-    pointIssues.push(
-      getPointIssue({
-        section: "heroes",
-        kind: "tooMany",
-        points: heroesPoints,
-        data: heroesData,
-      }),
-    );
-  }
-  if (list.characters && charactersData?.diff > 0) {
-    pointIssues.push(
-      getPointIssue({
-        section: "characters",
-        kind: "tooMany",
-        points: charactersPoints,
-        data: charactersData,
-      }),
-    );
-  }
-  if (coreData?.diff > 0) {
-    pointIssues.push(
-      getPointIssue({
-        section: "core",
-        kind: "missing",
-        points: corePoints,
-        data: coreData,
-      }),
-    );
-  }
-  if (specialData?.diff > 0) {
-    pointIssues.push(
-      getPointIssue({
-        section: "special",
-        kind: "tooMany",
-        points: specialPoints,
-        data: specialData,
-      }),
-    );
-  }
-  if (rareData?.diff > 0) {
-    pointIssues.push(
-      getPointIssue({
-        section: "rare",
-        kind: "tooMany",
-        points: rarePoints,
-        data: rareData,
-      }),
-    );
-  }
-  if (list.mercenaries && mercenariesData?.diff > 0) {
-    pointIssues.push(
-      getPointIssue({
-        section: "mercenaries",
-        kind: "tooMany",
-        points: mercenariesPoints,
-        data: mercenariesData,
-      }),
-    );
-  }
-  if (list.allies && alliesData?.diff > 0) {
-    pointIssues.push(
-      getPointIssue({
-        section: "allies",
-        kind: "tooMany",
-        points: alliesPoints,
-        data: alliesData,
-      }),
-    );
-  }
+  const pointIssues = getListPointIssues({ list, intl });
   const allValidationIssues = [...validationErrors, ...pointIssues];
 
   const moreButtons = [

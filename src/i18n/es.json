@@ -30,6 +30,8 @@
   "home.deleteLists": "Eliminar todas las listas de la carpeta",
   "home.keepLists": "Mantener todas las listas",
   "home.confirmDelete": "¿De verdad quieres borrar la carpeta {folder}?",
+  "home.validationValid": "Válida",
+  "home.validationIssues": "{count, plural, one {# problema} other {# problemas}}",
   "new.title": "Nueva lista",
   "new.army": "Ejército:",
   "new.create": "Crear lista",
@@ -783,5 +785,6 @@
   "changelog.change100": "Each <b>unit characteristic</b> (M, WS, BS, S, T, W, I, A, Ld) now has its own colour in unit profiles, rule pop-ups and Game view, and the list menu now stays above the validation bar so its actions remain visible.",
   "changelog.change101": "New <b>fantasy faction icons</b> with bold colours, thick outlines and glowing highlights, now the default set, plus a new <b>Icons</b> page to browse all three faction icon sets.",
   "changelog.change102": "New <b>pixel-art title</b> in PexegoUva's style: the header now shows the <b>Old World Builder (by PexegoUva)</b> wordmark, and browser and app titles use the same name.",
-  "changelog.change103": "Validation errors now explain <b>what failed and how to fix it</b>: the unit or section, current points/models versus the rule's limit, the rule behind it, and the concrete action to resolve it."
+  "changelog.change103": "Validation errors now explain <b>what failed and how to fix it</b>: the unit or section, current points/models versus the rule's limit, the rule behind it, and the concrete action to resolve it.",
+  "changelog.change104": "The home list now shows whether each army list is <b>valid or has validation issues</b>, using the same checks as the editor."
 }

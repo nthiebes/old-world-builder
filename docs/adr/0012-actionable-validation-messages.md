@@ -22,3 +22,7 @@ Validation errors were single generic sentences (for example, the Grand Melee 50
 - Valid lists look unchanged; detail only appears when a rule fails.
 - Validation checks keep their existing message ids and sections, so existing tests and list logic stay compatible.
 - New validation rules should provide `rule` and `fix` keys and pass real values in the error object; missing keys simply hide those lines.
+
+## Amendment (2026-12-21)
+
+- `src/utils/list-validation.js` centralises the combined list validation (rule checks plus category point issues). The editor and the home list both use it, and every army list on the home screen shows a compact `Valid` / `N issues` status line with the matching check or error icon.

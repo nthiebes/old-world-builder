@@ -26,6 +26,8 @@ import { setLists, toggleFolder, updateList } from "../../state/lists";
 import { updateSetting } from "../../state/settings";
 import { getRandomId } from "../../utils/id";
 import { getFactionIcon } from "../../utils/faction-icons";
+import { useLanguage } from "../../utils/useLanguage";
+import { getListValidationIssues } from "../../utils/list-validation";
 
 import "./Home.css";
 
@@ -117,6 +119,13 @@ export const Home = ({ isMobile }) => {
   const location = useLocation();
   const dispatch = useDispatch();
   const intl = useIntl();
+  const { language } = useLanguage();
+  const validationIssuesByList = lists.reduce((issues, list) => {
+    if (list.type !== "folder") {
+      issues[list.id] = getListValidationIssues({ list, language, intl });
+    }
+    return issues;
+  }, {});
   const [listsInFolder, setListsInFolder] = useState([]);
   const [dialogOpen, setDialogOpen] = useState(null);
   const [activeMenu, setActiveMenu] = useState(false);
@@ -726,6 +735,20 @@ export const Home = ({ isMobile }) => {
                       })}{" "}
                       / {points} <FormattedMessage id="app.points" />
                     </p>
+                    {validationIssuesByList[id]?.length === 0 ? (
+                      <p className="home__validation home__validation--valid">
+                        <Icon symbol="check" color="green" />
+                        <FormattedMessage id="home.validationValid" />
+                      </p>
+                    ) : (
+                      <p className="home__validation home__validation--invalid">
+                        <Icon symbol="error" color="red" />
+                        <FormattedMessage
+                          id="home.validationIssues"
+                          values={{ count: validationIssuesByList[id]?.length }}
+                        />
+                      </p>
+                    )}
                   </span>
                   <div
                     className={classNames(
