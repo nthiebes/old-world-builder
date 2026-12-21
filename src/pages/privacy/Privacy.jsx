@@ -17,7 +17,7 @@ export const Privacy = () => {
     <>
       <Helmet>
         <title>
-          {`Old World Builder | ${intl.formatMessage({
+          {`Old World Builder (by PexegoUva) | ${intl.formatMessage({
             id: "footer.privacy",
           })}`}
         </title>

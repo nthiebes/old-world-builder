@@ -184,9 +184,9 @@ export const Print = () => {
   ];
   const handlePrintClick = () => {
     setIsPrinting(true);
-    document.title = `${list.name} - Old World Builder`;
+    document.title = `${list.name} - Old World Builder (by PexegoUva)`;
     window.onafterprint = () => {
-      document.title = "Old World Builder";
+      document.title = "Old World Builder (by PexegoUva)";
       setIsPrinting(false);
     };
     window.print();

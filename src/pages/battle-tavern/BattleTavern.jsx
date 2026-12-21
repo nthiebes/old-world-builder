@@ -133,7 +133,7 @@ export const BattleTavern = () => {
     <>
       <Helmet>
         <title>
-          {`Old World Builder | ${intl.formatMessage({
+          {`Old World Builder (by PexegoUva) | ${intl.formatMessage({
             id: "battleTavern.title",
           })}`}
         </title>

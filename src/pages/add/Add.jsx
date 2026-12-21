@@ -372,7 +372,7 @@ export const Add = ({ isMobile }) => {
   return (
     <>
       <Helmet>
-        <title>{`Old World Builder | ${list?.name}`}</title>
+        <title>{`Old World Builder (by PexegoUva) | ${list?.name}`}</title>
       </Helmet>
 
       {isMobile && (

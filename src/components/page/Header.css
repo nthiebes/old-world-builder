@@ -69,6 +69,20 @@
   text-decoration: underline;
 }
 
+.header__logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .header__logo {
+    height: 38px;
+  }
+}
+
 .header__name-text {
   white-space: nowrap;
   overflow: hidden;

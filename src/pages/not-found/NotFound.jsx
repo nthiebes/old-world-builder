@@ -16,7 +16,7 @@ export const NotFound = () => {
   return (
     <>
       <Helmet>
-        <title>Old World Builder | 404</title>
+        <title>Old World Builder (by PexegoUva) | 404</title>
       </Helmet>
 
       <Header headline="Old World Builder" />

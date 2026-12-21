@@ -17,7 +17,9 @@ export const About = () => {
     <>
       <Helmet>
         <title>
-          {`Old World Builder | ${intl.formatMessage({ id: "footer.about" })}`}
+          {`Old World Builder (by PexegoUva) | ${intl.formatMessage({
+            id: "footer.about",
+          })}`}
         </title>
         <link
           rel="canonical"

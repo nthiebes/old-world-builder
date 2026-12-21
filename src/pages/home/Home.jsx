@@ -381,7 +381,8 @@ export const Home = ({ isMobile }) => {
     <>
       <Helmet>
         <title>
-          Old World Builder - Army builder for Warhammer: The Old World
+          Old World Builder (by PexegoUva) - Army builder for Warhammer: The Old
+          World
         </title>
         <link
           rel="canonical"

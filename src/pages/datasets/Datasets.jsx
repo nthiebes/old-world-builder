@@ -129,7 +129,7 @@ export const Datasets = ({ isMobile }) => {
     <>
       <Helmet>
         <title>
-          {`Old World Builder | ${intl.formatMessage({
+          {`Old World Builder (by PexegoUva) | ${intl.formatMessage({
             id: "footer.datasets-editor",
           })}`}
         </title>

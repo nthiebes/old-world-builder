@@ -19,7 +19,7 @@ export const Changelog = () => {
     <>
       <Helmet>
         <title>
-          {`Old World Builder | ${intl.formatMessage({
+          {`Old World Builder (by PexegoUva) | ${intl.formatMessage({
             id: "footer.changelog",
           })}`}
         </title>
@@ -53,6 +53,12 @@ export const Changelog = () => {
           <li>
             <FormattedMessage
               id="changelog.change101"
+              values={{ b: (msg) => <b>{msg}</b> }}
+            />
+          </li>
+          <li>
+            <FormattedMessage
+              id="changelog.change102"
               values={{ b: (msg) => <b>{msg}</b> }}
             />
           </li>

@@ -17,6 +17,7 @@ import {
 } from "../../utils/dropbox-auth-and-synchronization";
 import { updateSetting } from "../../state/settings";
 import { updateLogin } from "../../state/login";
+import owbWordmark from "../../assets/owb-wordmark.svg";
 
 import "./Header.css";
 
@@ -225,7 +226,13 @@ export const Header = ({
               {headline === "Old World Builder" ? (
                 <h1 className="header__name">
                   <Link className="header__name-link" to="/">
-                    {headline}
+                    <img
+                      className="header__logo"
+                      src={owbWordmark}
+                      alt="Old World Builder (by PexegoUva)"
+                      width="614"
+                      height="112"
+                    />
                   </Link>
                   {!isSection && (
                     <>

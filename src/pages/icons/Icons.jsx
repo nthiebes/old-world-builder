@@ -32,7 +32,9 @@ export const Icons = () => {
     <>
       <Helmet>
         <title>
-          {`Old World Builder | ${intl.formatMessage({ id: "footer.icons" })}`}
+          {`Old World Builder (by PexegoUva) | ${intl.formatMessage({
+            id: "footer.icons",
+          })}`}
         </title>
         <link
           rel="canonical"
