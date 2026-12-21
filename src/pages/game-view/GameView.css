@@ -47,6 +47,46 @@
   margin-bottom: 1rem;
 }
 
+.game-view__section-header {
+  margin: 0 -1rem 0 -1rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-list);
+  background: linear-gradient(
+    90deg,
+    var(--color-list) 0%,
+    var(--color-list-lighter) 50%,
+    var(--color-list) 100%
+  );
+}
+
+.game-view__section-header h2 {
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.game-view__section-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-font);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.game-view__section-toggle .icon {
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
 .game-view__name {
   display: inline;
 }
@@ -86,4 +126,254 @@
 
 .input.game-view__custom-note-input {
   margin-bottom: 0;
+}
+
+.game-view__panel {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--color-list);
+  border-radius: 5px;
+  background: var(--color-background-lighter);
+}
+
+.game-view__panel > h3 {
+  margin: 0 0 0.75rem;
+}
+
+.game-view__session-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.game-view__field {
+  flex: 1 1 14rem;
+  min-width: 12rem;
+}
+
+.game-view__field label {
+  margin-bottom: 0.25rem;
+}
+
+.game-view__field--small {
+  flex: 0 1 11rem;
+  min-width: 9rem;
+}
+
+.game-view__field .select {
+  margin: 0;
+  width: 100%;
+}
+
+.game-view__hint {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--color-font-muted);
+}
+
+.game-view__status {
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+
+.game-view__phases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.game-view__phase-button {
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--color-list);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-font);
+  font: inherit;
+  cursor: pointer;
+}
+
+.game-view__phase-button--active {
+  border-color: var(--color-button);
+  background: var(--color-button);
+  color: var(--color-button-font);
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .game-view__phase-button:hover {
+    border-color: var(--color-button);
+  }
+}
+
+.game-view__turn-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.game-view__turn-controls .button {
+  margin: 0;
+}
+
+.game-view__reset {
+  margin-left: auto;
+}
+
+.game-view__reset-confirm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  font-size: 0.9rem;
+}
+
+.game-view__reminders {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-list);
+}
+
+.game-view__reminders h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.game-view__phase-steps {
+  margin-bottom: 0.75rem;
+  padding-left: 1.25rem;
+  color: var(--color-font-muted);
+}
+
+.game-view__reminder {
+  margin-top: 0.5rem;
+}
+
+.game-view__reminder-title {
+  margin-bottom: 0.15rem;
+  font-weight: 700;
+}
+
+.game-view__reminder-list {
+  margin: 0;
+}
+
+.game-view__score-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+
+.game-view__score-card {
+  padding: 0.75rem;
+  border: 1px solid var(--color-list);
+  border-radius: 4px;
+  background: var(--color-background);
+}
+
+.game-view__score-card h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.game-view__score-total {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1.35rem;
+}
+
+.game-view__score-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.game-view__score-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.game-view__score-field label {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+.game-view__score-field .number-input {
+  margin: 0;
+}
+
+.game-view__turn-log {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--color-font-muted);
+}
+
+.game-view__opponent-summary {
+  margin-bottom: 0.5rem;
+}
+
+.game-view__file-label {
+  margin-bottom: 0.25rem;
+}
+
+.game-view__opponent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.game-view__opponent-actions label {
+  flex: 1 1 12rem;
+  margin: 0;
+}
+
+.game-view__opponent-actions input[type="file"] {
+  flex: 1 1 14rem;
+  width: auto;
+}
+
+.game-view__opponent-actions .button {
+  margin: 0;
+}
+
+.game-view__opponent .export__error {
+  margin-top: 0.5rem;
+}
+
+.game-view__opponent-sections {
+  margin-top: 1rem;
+}
+
+.game-view__own .game-view__section:last-child,
+.game-view__opponent-sections .game-view__section:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 500px) {
+  .game-view__reset {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+
+  .game-view__reset-confirm {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .game-view__score-field {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }

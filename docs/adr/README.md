@@ -15,3 +15,4 @@ Fork decisions, following the same ADR style as the PexegoUva News Digest:
 - [ADR 0011 — PexegoUva pixel wordmark for the app title](0011-pexegouva-pixel-title-wordmark.md)
 - [ADR 0012 — Actionable validation messages](0012-actionable-validation-messages.md)
 - [ADR 0013 — Reliable Dropbox synchronization](0013-reliable-dropbox-synchronization.md)
+- [ADR 0014 — Game view sessions, opponent lists and casualty tracking](0014-game-view-session-and-casualty-tracking.md)

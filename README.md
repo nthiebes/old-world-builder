@@ -5,6 +5,7 @@ Personal fork of [nthiebes/old-world-builder](https://github.com/nthiebes/old-wo
 Fork changes:
 
 - **Dedicated Dropbox app:** Dropbox login and sync use the fork's own Dropbox app through `VITE_DROPBOX_CLIENT_ID`, redirecting back to this site instead of upstream `old-world-builder.com`. Sync runs on app open/return and every 30 seconds by default, uses revision-based conflict detection and marks imported, duplicated and deleted lists as changed (see [ADR 0013](docs/adr/0013-reliable-dropbox-synchronization.md)).
+- **Game view session:** collapsible unit sections, opponent list import, turn-by-turn casualty and victory point tracking, game format selection and phase reminders for spells and Impetuous units (see [ADR 0014](docs/adr/0014-game-view-session-and-casualty-tracking.md)).
 - **Theme options:** the original Light and Dark palettes plus **Solarized Dark** (shared with the PexegoUva News Digest) selectable in Settings.
 - **Fantasy faction icons and gallery:** 18 colour faction icons with thick outlines and glow, now the default set, selectable alongside the classic OWB and community sets in Settings and browsable at `/icons` (see [ADR 0010](docs/adr/0010-fantasy-faction-icons-and-icons-gallery.md)).
 - **PexegoUva pixel title:** the header title is a glowing green pixel wordmark `Old World Builder` with a `by PexegoUva` tagline, matching the PexegoUva News Digest style, and page/app titles read `Old World Builder (by PexegoUva)` (see [ADR 0011](docs/adr/0011-pexegouva-pixel-title-wordmark.md)).

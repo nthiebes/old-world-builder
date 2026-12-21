@@ -1,18 +1,22 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { FormattedMessage, useIntl } from "react-intl";
 import { Helmet } from "react-helmet-async";
+import classNames from "classnames";
 
 import { Header, Main } from "../../components/page";
 import { Stats } from "../../components/stats";
 import { Button } from "../../components/button";
 import { NumberInput } from "../../components/number-input";
+import { Icon } from "../../components/icon";
+import { Select } from "../../components/select";
 import {
+  LocalizedRuleLink,
   RulesIndex,
   RulesLinksText,
-  RulesWithIcon,
   RuleWithIcon,
+  RulesWithIcon,
 } from "../../components/rules-index";
 import { GeneratedSpells } from "../../components/generated-spells/GeneratedSpells";
 import {
@@ -26,14 +30,72 @@ import { getStats, getUnitName } from "../../utils/unit";
 import { editUnit } from "../../state/lists";
 import { updateSetting } from "../../state/settings";
 import { getGameSystems } from "../../utils/game-systems";
+import {
+  CASUALTY_STATUSES,
+  GAME_TYPES,
+  PHASES,
+  UNIT_CATEGORIES,
+  advancePhase,
+  createGameSession,
+  getGameType,
+  getListArmyComposition,
+  getPhaseReminders,
+  getTotalTurns,
+  getTurnNumber,
+  getSpellMessageId,
+  getUnitRecordPoints,
+  getVictoryPointsSummary,
+  normalizeGameSession,
+  parseImportedList,
+  previousPhase,
+  setDetachmentCount,
+  setUnitStatus,
+} from "../../utils/game-session";
 
 import "./GameView.css";
 
+const GAME_SESSIONS_KEY = "owb.gameSessions";
+
+const readGameSessions = () => {
+  try {
+    const stored = localStorage.getItem(GAME_SESSIONS_KEY);
+    const parsed = stored ? JSON.parse(stored) : {};
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? parsed
+      : {};
+  } catch {
+    return {};
+  }
+};
+
+const loadGameSession = (listId, list) =>
+  normalizeGameSession(readGameSessions()[listId], list);
+
+const saveGameSession = (listId, session) => {
+  try {
+    const sessions = readGameSessions();
+    sessions[listId] = session;
+    localStorage.setItem(GAME_SESSIONS_KEY, JSON.stringify(sessions));
+  } catch {}
+};
+
+const SPELL_TYPE_LABEL_IDS = {
+  Enchantment: "game.spellType.enchantment",
+  Hex: "game.spellType.hex",
+  Conveyance: "game.spellType.conveyance",
+  "Magic Missile": "game.spellType.magicMissile",
+  "Magical Vortex": "game.spellType.magicalVortex",
+  Assailment: "game.spellType.assailment",
+};
+
 export const GameView = () => {
-  const { listId, type } = useParams();
+  const { listId } = useParams();
   const { language } = useLanguage();
   const intl = useIntl();
   const dispatch = useDispatch();
+  const list = useSelector((state) =>
+    state.lists.find(({ id }) => listId === id),
+  );
   const settings = useSelector((state) => state.settings);
   const {
     showPoints,
@@ -44,20 +106,53 @@ export const GameView = () => {
     showCustomNotes,
     showGeneratedSpells,
   } = settings;
-  const [banners, setBanners] = useState(0);
-  const [scenarioPoints, setScenarioPoints] = useState(0);
-  const [generalDead, setGeneralDead] = useState(false);
-  const [BSBDead, setBSBDead] = useState(false);
-  const [detachmentsDead, setDetachmentsDead] = useState({});
-  const [victoryPoints, setVictoryPoints] = useState({});
-  const list = useSelector((state) =>
-    state.lists.find(({ id }) => listId === id),
-  );
-  const handleCustomNoteChange = ({ value, type, unitId }) => {
+  const [sessionState, setSessionState] = useState(() => ({
+    listId,
+    hydrated: Boolean(list),
+    session: loadGameSession(listId, list),
+  }));
+  const [collapsedSections, setCollapsedSections] = useState({});
+  const [importError, setImportError] = useState(false);
+  const [resetConfirm, setResetConfirm] = useState(false);
+
+  useEffect(() => {
+    if (list && (!sessionState.hydrated || sessionState.listId !== listId)) {
+      setSessionState({
+        listId,
+        hydrated: true,
+        session: loadGameSession(listId, list),
+      });
+    }
+  }, [list, listId, sessionState.hydrated, sessionState.listId]);
+
+  useEffect(() => {
+    if (list && sessionState.hydrated && sessionState.listId === listId) {
+      saveGameSession(listId, sessionState.session);
+    }
+  }, [list, listId, sessionState]);
+
+  const session =
+    sessionState.hydrated && sessionState.listId === listId
+      ? sessionState.session
+      : loadGameSession(listId, list);
+
+  const updateSession = (updater) => {
+    setSessionState((current) => ({
+      listId,
+      hydrated: true,
+      session: updater(
+        current.hydrated && current.listId === listId
+          ? current.session
+          : loadGameSession(listId, list),
+      ),
+    }));
+  };
+
+  const handleCustomNoteChange = ({ value, type: unitType, unitId }) => {
     dispatch(
       editUnit({
         listId,
-        type,
+        type: unitType,
         unitId,
         customNote: value,
       }),
@@ -84,70 +179,65 @@ export const GameView = () => {
   const armyComposition = list.armyComposition || list.army;
   const compositionRule = list.compositionRule;
   const allPoints = getAllPoints(list);
-  const charactersPoints = getPoints({ list, type: "characters" });
-  const corePoints = getPoints({ list, type: "core" });
-  const specialPoints = getPoints({ list, type: "special" });
-  const rarePoints = getPoints({ list, type: "rare" });
-  const mercenariesPoints = getPoints({ list, type: "mercenaries" });
-  const alliesPoints = getPoints({ list, type: "allies" });
   const gameSystems = getGameSystems();
+
+  const getArmyDisplayName = (armyList) => {
+    if (!armyList) {
+      return "";
+    }
+    const gameData =
+      gameSystems.find(({ id }) => id === armyList.game) ||
+      gameSystems.find(({ id }) => id === "the-old-world");
+    const army = gameData?.armies?.find(({ id }) => id === armyList.army);
+    return army?.[`name_${language}`] || army?.name_en || armyList.army;
+  };
+
   const game = gameSystems.find((game) => game.id === list.game);
-  const army = game.armies.find((army) => army.id === list.army);
-  const armyName = army[`name_${language}`] || army.name_en;
-  const getUnitVictoryPoints = (unitId) => {
-    let allPoints = 0;
-    let detachmentsSum = 0;
-    const unitVictoryPoints = victoryPoints[unitId];
+  const army = game?.armies.find((army) => army.id === list.army);
+  const armyName =
+    army?.[`name_${language}`] || army?.name_en || getArmyDisplayName(list);
 
-    if (unitVictoryPoints && unitVictoryPoints["detachments"]) {
-      const detachments = Object.values(unitVictoryPoints["detachments"]);
+  const opponentList = session.opponentList;
+  const opponentArmyComposition = opponentList
+    ? getListArmyComposition(opponentList)
+    : null;
+  const opponentArmyName = getArmyDisplayName(opponentList);
 
-      if (detachments.length) {
-        for (let i = 0; i < detachments.length; i++) {
-          detachmentsSum += detachments[i];
-        }
-      }
-    }
-    allPoints += unitVictoryPoints ? unitVictoryPoints["25"] : 0;
-    allPoints += unitVictoryPoints ? unitVictoryPoints["dead"] : 0;
-    allPoints += unitVictoryPoints ? unitVictoryPoints["fleeing"] : 0;
-    allPoints += detachmentsSum;
+  const gameType = getGameType(session.gameType);
+  const totalTurns = getTotalTurns(session.gameType);
+  const turnNumber = getTurnNumber({
+    round: session.round,
+    activeSide: session.activeSide,
+    firstSide: session.firstSide,
+  });
+  const activeList = session.activeSide === "own" ? list : opponentList;
+  const reminders = getPhaseReminders({
+    list: activeList,
+    phase: session.phase,
+    casualties: session.casualties[session.activeSide],
+  });
+  const phaseData = PHASES.find(({ id }) => id === session.phase) || PHASES[0];
+  const ownVictoryPoints = getVictoryPointsSummary({
+    enemyList: opponentList,
+    enemyRecords: session.casualties.opponent,
+    gameType: session.gameType,
+    banners: session.banners.own,
+    scenarioPoints: session.scenarioPoints.own,
+  });
+  const opponentVictoryPoints = getVictoryPointsSummary({
+    enemyList: list,
+    enemyRecords: session.casualties.own,
+    gameType: session.gameType,
+    banners: session.banners.opponent,
+    scenarioPoints: session.scenarioPoints.opponent,
+  });
 
-    return allPoints;
-  };
-  const getAllVictoryPoints = () => {
-    let allVictoryPoints = 0;
+  const spellsByType = reminders.spells.reduce((groups, spell) => {
+    groups[spell.type] = groups[spell.type] || [];
+    groups[spell.type].push(spell);
+    return groups;
+  }, {});
 
-    if (list.compositionRule === "battle-march") {
-      allVictoryPoints =
-        banners * 25 +
-        scenarioPoints +
-        (generalDead ? 50 : 0) +
-        (BSBDead ? 25 : 0);
-    } else {
-      allVictoryPoints =
-        banners * 50 +
-        scenarioPoints +
-        (generalDead ? 100 : 0) +
-        (BSBDead ? 50 : 0);
-    }
-
-    Object.keys(victoryPoints).forEach((unitId) => {
-      allVictoryPoints += getUnitVictoryPoints(unitId);
-    });
-
-    return allVictoryPoints;
-  };
-  const allUnits = [
-    ...(list["characters"] || []),
-    ...(list["lords"] || []),
-    ...(list["heroes"] || []),
-    ...(list["core"] || []),
-    ...(list["special"] || []),
-    ...(list["rare"] || []),
-    ...(list["mercenaries"] || []),
-    ...(list["allies"] || []),
-  ];
   const filters = [
     {
       name: intl.formatMessage({
@@ -256,20 +346,191 @@ export const GameView = () => {
       },
     },
   ];
-  const getSection = ({ type }) => {
-    const units = list[type];
+
+  const toggleSection = (key) => {
+    setCollapsedSections((current) => ({
+      ...current,
+      [key]: !current[key],
+    }));
+  };
+
+  const updateUnitCasualty = ({ side, unitId, status }) => {
+    const turn = getTurnNumber({
+      round: session.round,
+      activeSide: session.activeSide,
+      firstSide: session.firstSide,
+    });
+
+    updateSession((current) => {
+      const sideRecords = { ...current.casualties[side] };
+      const nextRecord = setUnitStatus({
+        record: sideRecords[unitId],
+        status,
+        turn,
+      });
+
+      if (nextRecord) {
+        sideRecords[unitId] = nextRecord;
+      } else {
+        delete sideRecords[unitId];
+      }
+
+      return {
+        ...current,
+        casualties: {
+          ...current.casualties,
+          [side]: sideRecords,
+        },
+      };
+    });
+  };
+
+  const updateDetachmentCasualty = ({ side, unitId, detachmentId, value }) => {
+    const turn = getTurnNumber({
+      round: session.round,
+      activeSide: session.activeSide,
+      firstSide: session.firstSide,
+    });
+
+    updateSession((current) => {
+      const sideRecords = { ...current.casualties[side] };
+      const nextRecord = setDetachmentCount({
+        record: sideRecords[unitId],
+        detachmentId,
+        count: value,
+        turn,
+      });
+
+      if (nextRecord) {
+        sideRecords[unitId] = nextRecord;
+      } else {
+        delete sideRecords[unitId];
+      }
+
+      return {
+        ...current,
+        casualties: {
+          ...current.casualties,
+          [side]: sideRecords,
+        },
+      };
+    });
+  };
+
+  const handleOpponentImport = (event) => {
+    const input = event.target;
+    const file = input.files?.[0];
+
+    if (!file) {
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = (loadEvent) => {
+      const importedList = parseImportedList(loadEvent.target.result);
+
+      if (!importedList) {
+        setImportError(true);
+        input.value = "";
+        return;
+      }
+
+      setImportError(false);
+      updateSession((current) => ({
+        ...current,
+        opponentList: importedList,
+        casualties: {
+          ...current.casualties,
+          opponent: {},
+        },
+      }));
+      input.value = "";
+    };
+    reader.onerror = () => setImportError(true);
+    reader.readAsText(file, "UTF-8");
+  };
+
+  const removeOpponentList = () => {
+    setImportError(false);
+    updateSession((current) => ({
+      ...current,
+      opponentList: null,
+      casualties: {
+        ...current.casualties,
+        opponent: {},
+      },
+    }));
+  };
+
+  const handleGameTypeChange = (gameTypeId) => {
+    updateSession((current) => ({
+      ...current,
+      gameType: gameTypeId,
+      round: Math.min(current.round, getGameType(gameTypeId).rounds),
+      finished: false,
+    }));
+  };
+
+  const handlePhaseChange = (phase) => {
+    updateSession((current) => ({
+      ...current,
+      phase,
+      finished: false,
+    }));
+  };
+
+  const handleFirstSideChange = (firstSide) => {
+    updateSession((current) => ({
+      ...current,
+      firstSide,
+      round: 1,
+      activeSide: firstSide,
+      phase: "strategy",
+      finished: false,
+    }));
+  };
+
+  const startNewGame = () => {
+    updateSession((current) => ({
+      ...createGameSession(list),
+      gameType: current.gameType,
+      opponentList: current.opponentList,
+    }));
+    setResetConfirm(false);
+  };
+
+  const renderSection = ({
+    sourceList,
+    armyComposition: listComposition,
+    side,
+    type,
+  }) => {
+    const units = sourceList[type] || [];
 
     return (
       <ul>
         {units.map((unit, index) => {
-          const stats = unit.profile?.stats || getStats(unit, armyComposition);
+          const stats = unit.profile?.stats || getStats(unit, listComposition);
           const unitGeneratedSpellCount = getUnitGeneratedSpellCount(unit);
           const specialRules =
-            unit.armyComposition?.[armyComposition]?.specialRules ||
+            unit.armyComposition?.[listComposition]?.specialRules ||
             unit.specialRules;
+          const record = session.casualties[side]?.[unit.id];
+          const unitPoints = getUnitRecordPoints({
+            unit,
+            type,
+            armyComposition: listComposition,
+            record,
+          });
+          const generatedSpellIds =
+            side === "opponent" && unit.generatedSpells
+              ? Object.values(unit.generatedSpells).flat()
+              : [];
+          const unitKey = `${side}-${type}-${unit.id}-${index}`;
 
           return (
-            <li key={index} className="list">
+            <li key={unitKey} className="list">
               <div className="list__inner game-view__list-inner">
                 <h3>
                   {unit.strength || unit.minimum ? (
@@ -281,7 +542,7 @@ export const GameView = () => {
                     <span>{getUnitName({ unit, language })}</span>
                     <RuleWithIcon
                       name={unit.name_en}
-                      armyComposition={armyComposition}
+                      armyComposition={listComposition}
                       isDark
                       className="game-view__rule-icon"
                     />
@@ -291,7 +552,7 @@ export const GameView = () => {
                         {getUnitPoints(
                           { ...unit, type },
                           {
-                            armyComposition,
+                            armyComposition: listComposition,
                           },
                         )}{" "}
                         <FormattedMessage id="app.points" />]
@@ -305,13 +566,19 @@ export const GameView = () => {
                       name_en: getAllOptions(unit, {
                         language: "en",
                         removeFactionName: false,
-                        armyComposition,
-                        compositionRule,
+                        armyComposition: listComposition,
+                        compositionRule:
+                          side === "own"
+                            ? compositionRule
+                            : sourceList.compositionRule,
                       }),
                       [`name_${language}`]: getAllOptions(unit, {
                         removeFactionName: false,
-                        armyComposition,
-                        compositionRule,
+                        armyComposition: listComposition,
+                        compositionRule:
+                          side === "own"
+                            ? compositionRule
+                            : sourceList.compositionRule,
                       }),
                     }}
                   />
@@ -326,15 +593,14 @@ export const GameView = () => {
                         <RulesLinksText
                           textObject={specialRules}
                           showPageNumbers={showPageNumbers}
-                          armyComposition={armyComposition}
+                          armyComposition={listComposition}
                         />
                       </p>
                       {unit.detachments &&
                         unit.detachments.map((detachment) => {
                           const specialRulesDetachment =
-                            detachment.armyComposition?.[
-                              list?.armyComposition || list?.army
-                            ]?.specialRules || detachment.specialRules;
+                            detachment.armyComposition?.[listComposition]
+                              ?.specialRules || detachment.specialRules;
 
                           if (!specialRulesDetachment) {
                             return null;
@@ -356,7 +622,7 @@ export const GameView = () => {
                               <RulesLinksText
                                 textObject={specialRulesDetachment}
                                 showPageNumbers={showPageNumbers}
-                                armyComposition={armyComposition}
+                                armyComposition={listComposition}
                               />
                             </p>
                           );
@@ -385,39 +651,61 @@ export const GameView = () => {
                         ]}
                       />
                     ))}
-                  {showGeneratedSpells && unitGeneratedSpellCount > 0 && (
-                    <GeneratedSpells
-                      availableLoresWithSpells={getUnitLoresWithSpells(
-                        unit,
-                        armyComposition,
-                      )}
-                      maxGeneratedSpellCount={unitGeneratedSpellCount}
-                      showPageNumbers={showPageNumbers}
-                      maxSignatureSpells={unit.maxSignatureSpells}
-                      unitId={unit.id}
-                      type={type}
-                      generatedSpells={unit.generatedSpells}
-                    />
-                  )}
-                  {showCustomNotes && (
+                  {showGeneratedSpells &&
+                    side === "own" &&
+                    unitGeneratedSpellCount > 0 && (
+                      <GeneratedSpells
+                        availableLoresWithSpells={getUnitLoresWithSpells(
+                          unit,
+                          listComposition,
+                        )}
+                        maxGeneratedSpellCount={unitGeneratedSpellCount}
+                        showPageNumbers={showPageNumbers}
+                        maxSignatureSpells={unit.maxSignatureSpells}
+                        unitId={unit.id}
+                        type={type}
+                        generatedSpells={unit.generatedSpells}
+                      />
+                    )}
+                  {showGeneratedSpells &&
+                    side === "opponent" &&
+                    generatedSpellIds.length > 0 && (
+                      <p className="game-view__special-rules">
+                        <b>
+                          <i>
+                            <FormattedMessage id="misc.generatedSpells" />:
+                          </i>
+                        </b>{" "}
+                        {generatedSpellIds.map((spellId, spellIndex) => (
+                          <span key={`${spellId}-${spellIndex}`}>
+                            <LocalizedRuleLink
+                              ruleName={spellId}
+                              formattedMessageId={getSpellMessageId(spellId)}
+                            />
+                            {spellIndex < generatedSpellIds.length - 1 && ", "}
+                          </span>
+                        ))}
+                      </p>
+                    )}
+                  {showCustomNotes && side === "own" && (
                     <div>
                       <label
                         className="game-view__custom-note-label"
-                        htmlFor="customNote"
+                        htmlFor={`customNote-${unit.id}`}
                       >
                         <i>
                           <FormattedMessage id="unit.customNote" />
                         </i>
                       </label>
                       <textarea
-                        id="customNote"
+                        id={`customNote-${unit.id}`}
                         className="input textarea game-view__custom-note-input"
                         rows="2"
                         value={unit.customNote || ""}
                         onChange={(event) =>
                           handleCustomNoteChange({
                             value: event.target.value,
-                            type: type,
+                            type,
                             unitId: unit.id,
                           })
                         }
@@ -426,9 +714,45 @@ export const GameView = () => {
                       />
                     </div>
                   )}
+                  {showCustomNotes &&
+                    side === "opponent" &&
+                    unit.customNote && (
+                      <p className="game-view__special-rules">
+                        <b>
+                          <i>
+                            <FormattedMessage id="unit.customNote" />:
+                          </i>
+                        </b>{" "}
+                        {unit.customNote}
+                      </p>
+                    )}
                   {showVictoryPoints && (
                     <div>
-                      {getVictoryButtons(unit, type)}
+                      {CASUALTY_STATUSES.map((status) => (
+                        <Button
+                          key={status}
+                          className="game-view__victory-button"
+                          type={
+                            record?.status === status ? "secondary" : "tertiary"
+                          }
+                          spaceTop
+                          onClick={() =>
+                            updateUnitCasualty({
+                              side,
+                              unitId: unit.id,
+                              status,
+                            })
+                          }
+                        >
+                          {status === "dead" ? (
+                            <FormattedMessage id="misc.dead" />
+                          ) : status === "fleeing" ? (
+                            <FormattedMessage id="misc.fleeing" />
+                          ) : (
+                            "≤25%"
+                          )}
+                        </Button>
+                      ))}
                       <p className="game-view__special-rules">
                         <b>
                           <i>
@@ -436,8 +760,39 @@ export const GameView = () => {
                             {": "}
                           </i>
                         </b>
-                        {getUnitVictoryPoints(unit.id)}
+                        {unitPoints}
                       </p>
+                      {unit.detachments &&
+                        !unit.ignoreNoDetachment &&
+                        unit.detachments.map((detachment) => (
+                          <span
+                            key={detachment.id}
+                            className="game-view__detachment"
+                          >
+                            <label
+                              htmlFor={`${side}-${unit.id}-dead-${detachment.id}`}
+                              className="game-view__detachment-label"
+                            >
+                              <FormattedMessage id="misc.dead" />{" "}
+                              {detachment[`name_${language}`] ||
+                                detachment.name_en}
+                            </label>
+                            <NumberInput
+                              id={`${side}-${unit.id}-dead-${detachment.id}`}
+                              min={0}
+                              max={detachment.strength}
+                              value={record?.detachments?.[detachment.id] || 0}
+                              onChange={(event) =>
+                                updateDetachmentCasualty({
+                                  side,
+                                  unitId: unit.id,
+                                  detachmentId: detachment.id,
+                                  value: event.target.value,
+                                })
+                              }
+                            />
+                          </span>
+                        ))}
                     </div>
                   )}
                 </div>
@@ -448,184 +803,139 @@ export const GameView = () => {
       </ul>
     );
   };
-  const updateVictoryPoints = ({ unit, value, deadDetachments }) => {
-    let unitPoints = victoryPoints[unit.id] || {
-      dead: 0,
-      fleeing: 0,
-      25: 0,
-      detachments: {},
-    };
-    const isGeneral = Boolean(
-      unit?.command?.length &&
-        unit.command.find(
-          (command) => command.name_en === "General" && command.active,
-        ),
-    );
-    const isBSB = Boolean(
-      unit?.command?.length &&
-        unit.command.find(
-          (command) =>
-            command.name_en === "Battle Standard Bearer" && command.active,
-        ),
-    );
 
-    // eslint-disable-next-line default-case
-    switch (value) {
-      case "dead": {
-        unitPoints = {
-          ...unitPoints,
-          dead: unitPoints.dead
-            ? 0
-            : getUnitPoints(
-                { ...unit, type },
-                {
-                  noDetachments: true,
-                  armyComposition,
-                },
-              ),
-          fleeing: 0,
-          25: 0,
-        };
-        if (isGeneral) {
-          setGeneralDead(Boolean(unitPoints.dead));
-        }
-        if (isBSB) {
-          setBSBDead(Boolean(unitPoints.dead));
-        }
-        break;
-      }
-      case "fleeing": {
-        unitPoints = {
-          ...unitPoints,
-          dead: 0,
-          fleeing: unitPoints.fleeing
-            ? 0
-            : Math.round(
-                getUnitPoints(
-                  { ...unit, type },
-                  {
-                    noDetachments: true,
-                    armyComposition,
-                  },
-                ) / 2,
-              ),
-          25: 0,
-        };
-        if (isGeneral) {
-          setGeneralDead(Boolean(unitPoints.fleeing));
-        }
-        if (isBSB) {
-          setBSBDead(Boolean(unitPoints.fleeing));
-        }
-        break;
-      }
-      case "25": {
-        unitPoints = {
-          ...unitPoints,
-          dead: 0,
-          fleeing: 0,
-          25: unitPoints["25"]
-            ? 0
-            : Math.round(
-                getUnitPoints(
-                  { ...unit, type },
-                  {
-                    noDetachments: true,
-                    armyComposition,
-                  },
-                ) / 2,
-              ),
-        };
-        break;
-      }
-      case "detachment": {
-        unit.detachments.forEach((detachment) => {
-          unitPoints = {
-            ...unitPoints,
-            detachments: {
-              ...unitPoints.detachments,
-              [detachment.id]:
-                deadDetachments *
-                getUnitPoints(
-                  {
-                    ...detachment,
-                    strength: 1,
-                    type,
-                  },
-                  { armyComposition },
-                ),
-            },
-          };
-        });
-      }
-    }
+  const renderArmySections = ({ sourceList, listComposition, side }) =>
+    UNIT_CATEGORIES.map(({ id: sectionType, labelId }) => {
+      const units = sourceList[sectionType] || [];
 
-    setVictoryPoints({
-      ...victoryPoints,
-      [unit.id]: { ...unitPoints, isGeneral, isBSB },
-    });
-  };
+      if (units.length === 0) {
+        return null;
+      }
 
-  const getVictoryButtons = (unit, type) => {
-    return (
-      <>
-        <Button
-          className="game-view__victory-button"
-          type={victoryPoints[unit.id]?.dead ? "secondary" : "tertiary"}
-          spaceTop
-          onClick={() => updateVictoryPoints({ unit, value: "dead" })}
-        >
-          <FormattedMessage id="misc.dead" />
-        </Button>
-        <Button
-          className="game-view__victory-button"
-          type={victoryPoints[unit.id]?.fleeing ? "secondary" : "tertiary"}
-          spaceTop
-          onClick={() => updateVictoryPoints({ unit, value: "fleeing" })}
-        >
-          <FormattedMessage id="misc.fleeing" />
-        </Button>
-        <Button
-          className="game-view__victory-button"
-          type={victoryPoints[unit.id]?.["25"] ? "secondary" : "tertiary"}
-          spaceTop
-          onClick={() => updateVictoryPoints({ unit, value: "25" })}
-        >
-          {"≤25%"}
-        </Button>
-        {unit.detachments &&
-          !unit.ignoreNoDetachment &&
-          unit.detachments.length &&
-          unit.detachments.map((detachment) => (
-            <span key={detachment.id} className="game-view__detachment">
-              <label
-                htmlFor={detachment.id}
-                className="game-view__detachment-label"
+      const sectionKey = `${side}-${sectionType}`;
+      const isCollapsed = Boolean(collapsedSections[sectionKey]);
+      const sectionPoints = getPoints({ list: sourceList, type: sectionType });
+
+      return (
+        <section key={sectionKey} className="game-view__section">
+          <header className="game-view__section-header">
+            <h2>
+              <button
+                type="button"
+                className="game-view__section-toggle"
+                aria-expanded={!isCollapsed}
+                aria-controls={`game-view-section-${sectionKey}`}
+                onClick={() => toggleSection(sectionKey)}
               >
-                <FormattedMessage id="misc.dead" /> {detachment.name_en}
-              </label>
-              <NumberInput
-                id={detachment.id}
-                min={0}
-                max={detachment.strength}
-                value={detachmentsDead[detachment.id] || 0}
-                onChange={(event) => {
-                  setDetachmentsDead({
-                    ...detachmentsDead,
-                    [detachment.id]: event.target.value,
-                  });
-                  updateVictoryPoints({
-                    unit,
-                    value: "detachment",
-                    deadDetachments: event.target.value,
-                  });
-                }}
-              />
-            </span>
-          ))}
-      </>
-    );
-  };
+                <span>
+                  <FormattedMessage id={labelId} />{" "}
+                  {showPoints && (
+                    <span className="game-view__points">
+                      [{sectionPoints} <FormattedMessage id="app.points" />]
+                    </span>
+                  )}
+                </span>
+                <Icon symbol={isCollapsed ? "down" : "up"} />
+              </button>
+            </h2>
+          </header>
+          {!isCollapsed && (
+            <div id={`game-view-section-${sectionKey}`}>
+              {renderSection({
+                sourceList,
+                armyComposition: listComposition,
+                side,
+                type: sectionType,
+              })}
+            </div>
+          )}
+        </section>
+      );
+    });
+
+  const renderReminderNames = (items) =>
+    items.map(({ unit }) => getUnitName({ unit, language })).join(", ");
+
+  const renderVictoryPointsCard = ({ side, titleId, summary }) => (
+    <div className="game-view__score-card">
+      <h3>
+        <FormattedMessage id={titleId} />
+      </h3>
+      <strong className="game-view__score-total">
+        {summary.total} <FormattedMessage id="app.points" />
+      </strong>
+      <p className="game-view__score-line">
+        <span>
+          <FormattedMessage id="game.casualtyPoints" />
+        </span>
+        <span>{summary.casualtyPoints}</span>
+      </p>
+      {summary.generalBonus > 0 && (
+        <p className="game-view__score-line">
+          <span>
+            <FormattedMessage id="misc.generalDead" />
+          </span>
+          <span>{summary.generalBonus}</span>
+        </p>
+      )}
+      {summary.bsbBonus > 0 && (
+        <p className="game-view__score-line">
+          <span>
+            <FormattedMessage id="misc.bsbDead" />
+          </span>
+          <span>{summary.bsbBonus}</span>
+        </p>
+      )}
+      <div className="game-view__score-field">
+        <label htmlFor={`banners-${side}`}>
+          <FormattedMessage id="misc.banners" />
+        </label>
+        <NumberInput
+          id={`banners-${side}`}
+          min={0}
+          value={session.banners[side]}
+          onChange={(event) =>
+            updateSession((current) => ({
+              ...current,
+              banners: {
+                ...current.banners,
+                [side]: event.target.value,
+              },
+            }))
+          }
+        />
+      </div>
+      <div className="game-view__score-field">
+        <label htmlFor={`scenario-points-${side}`}>
+          <FormattedMessage id="misc.scenarioPoints" />
+        </label>
+        <NumberInput
+          id={`scenario-points-${side}`}
+          min={0}
+          value={session.scenarioPoints[side]}
+          onChange={(event) =>
+            updateSession((current) => ({
+              ...current,
+              scenarioPoints: {
+                ...current.scenarioPoints,
+                [side]: event.target.value,
+              },
+            }))
+          }
+        />
+      </div>
+      {Object.keys(summary.casualtyByTurn).length > 0 && (
+        <p className="game-view__turn-log">
+          <FormattedMessage id="game.byTurn" />:{" "}
+          {Object.entries(summary.casualtyByTurn)
+            .map(([turn, points]) => `${turn}: ${points}`)
+            .join(" · ")}
+        </p>
+      )}
+    </div>
+  );
+
+  const selectedGameType = GAME_TYPES.find(({ id }) => id === gameType.id);
 
   return (
     <>
@@ -647,180 +957,337 @@ export const GameView = () => {
       />
 
       <Main className="game-view">
-        {list.characters.length > 0 && (
-          <section className="game-view__section">
-            <header className="editor__header">
-              <h2>
-                <FormattedMessage id="editor.characters" />{" "}
-                {showPoints && (
-                  <span className="game-view__points">
-                    [{charactersPoints} <FormattedMessage id="app.points" />]
-                  </span>
+        <section className="game-view__panel game-view__session">
+          <div className="game-view__session-controls">
+            <div className="game-view__field">
+              <label htmlFor="game-type">
+                <FormattedMessage id="game.type" />
+              </label>
+              <Select
+                id="game-type"
+                value={session.gameType}
+                options={GAME_TYPES.map(({ id, labelId }) => ({
+                  id,
+                  name_en: intl.formatMessage({ id: labelId }),
+                }))}
+                onChange={handleGameTypeChange}
+              />
+              <p className="game-view__hint">
+                <FormattedMessage id={selectedGameType.descriptionId} />
+              </p>
+            </div>
+            {session.round === 1 &&
+              session.phase === "strategy" &&
+              session.activeSide === session.firstSide &&
+              !session.finished && (
+                <div className="game-view__field game-view__field--small">
+                  <label htmlFor="first-turn">
+                    <FormattedMessage id="game.firstTurn" />
+                  </label>
+                  <Select
+                    id="first-turn"
+                    value={session.firstSide}
+                    options={[
+                      {
+                        id: "own",
+                        name_en: intl.formatMessage({ id: "game.you" }),
+                      },
+                      {
+                        id: "opponent",
+                        name_en: intl.formatMessage({ id: "game.opponent" }),
+                      },
+                    ]}
+                    onChange={handleFirstSideChange}
+                  />
+                </div>
+              )}
+          </div>
+          <p className="game-view__status">
+            {session.finished ? (
+              <FormattedMessage id="game.finished" />
+            ) : (
+              <>
+                <FormattedMessage
+                  id="game.roundOf"
+                  values={{
+                    round: session.round,
+                    rounds: gameType.rounds,
+                  }}
+                />{" "}
+                ·{" "}
+                <FormattedMessage
+                  id={
+                    session.activeSide === "own"
+                      ? "game.yourTurn"
+                      : "game.opponentTurn"
+                  }
+                />{" "}
+                ·{" "}
+                <FormattedMessage
+                  id="game.turnOf"
+                  values={{ turn: turnNumber, turns: totalTurns }}
+                />
+              </>
+            )}
+          </p>
+          <div
+            className="game-view__phases"
+            role="tablist"
+            aria-label={intl.formatMessage({ id: "game.phases" })}
+          >
+            {PHASES.map(({ id, labelId }) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={session.phase === id}
+                className={classNames(
+                  "game-view__phase-button",
+                  session.phase === id && "game-view__phase-button--active",
                 )}
-              </h2>
-            </header>
-            {getSection({ type: "characters" })}
-          </section>
-        )}
-
-        {list.core.length > 0 && (
-          <section className="game-view__section">
-            <header className="editor__header">
-              <h2>
-                <FormattedMessage id="editor.core" />{" "}
-                {showPoints && (
-                  <span className="game-view__points">
-                    [{corePoints} <FormattedMessage id="app.points" />]
-                  </span>
+                onClick={() => handlePhaseChange(id)}
+              >
+                <FormattedMessage id={labelId} />
+              </button>
+            ))}
+          </div>
+          <div className="game-view__turn-controls">
+            <Button
+              type="secondary"
+              icon="back"
+              disabled={
+                session.finished ||
+                (session.round === 1 &&
+                  session.activeSide === "own" &&
+                  session.phase === "strategy")
+              }
+              onClick={() => updateSession((current) => previousPhase(current))}
+            >
+              <FormattedMessage id="game.previousPhase" />
+            </Button>
+            <Button
+              type="secondary"
+              disabled={session.finished}
+              onClick={() => updateSession((current) => advancePhase(current))}
+            >
+              <FormattedMessage id="game.nextPhase" />
+            </Button>
+            {resetConfirm ? (
+              <span className="game-view__reset-confirm">
+                <FormattedMessage id="game.newGameConfirm" />
+                <Button type="secondary" size="small" onClick={startNewGame}>
+                  <FormattedMessage id="misc.confirm" />
+                </Button>
+                <Button
+                  type="text"
+                  color="dark"
+                  size="small"
+                  onClick={() => setResetConfirm(false)}
+                >
+                  <FormattedMessage id="misc.cancel" />
+                </Button>
+              </span>
+            ) : (
+              <Button
+                type="text"
+                color="dark"
+                icon="new-list"
+                className="game-view__reset"
+                onClick={() => setResetConfirm(true)}
+              >
+                <FormattedMessage id="game.newGame" />
+              </Button>
+            )}
+          </div>
+          <div className="game-view__reminders">
+            <h3>
+              <FormattedMessage id="game.phaseReminders" />
+            </h3>
+            <ol className="game-view__phase-steps">
+              {phaseData.stepIds.map((stepId) => (
+                <li key={stepId}>
+                  <FormattedMessage id={stepId} />
+                </li>
+              ))}
+            </ol>
+            {!activeList && (
+              <p className="game-view__hint">
+                <FormattedMessage id="game.reminder.noOpponentList" />
+              </p>
+            )}
+            {activeList && (
+              <div className="game-view__phase-notes">
+                {Object.entries(spellsByType).map(([spellType, spells]) => (
+                  <div className="game-view__reminder" key={spellType}>
+                    <p className="game-view__reminder-title">
+                      <FormattedMessage id={SPELL_TYPE_LABEL_IDS[spellType]} />
+                    </p>
+                    <p className="game-view__reminder-list">
+                      {spells.map((spell, index) => (
+                        <span key={`${spell.id}-${index}`}>
+                          <LocalizedRuleLink
+                            ruleName={spell.id}
+                            formattedMessageId={spell.messageId}
+                          />
+                          {index < spells.length - 1 && ", "}
+                        </span>
+                      ))}
+                    </p>
+                  </div>
+                ))}
+                {reminders.impetuous.length > 0 && (
+                  <div className="game-view__reminder">
+                    <p className="game-view__reminder-title">
+                      <FormattedMessage id="game.reminder.impetuous" />{" "}
+                      <RuleWithIcon
+                        name="impetuous"
+                        isDark
+                        className="game-view__rule-icon"
+                      />
+                    </p>
+                    <p className="game-view__reminder-list">
+                      {renderReminderNames(reminders.impetuous)}
+                    </p>
+                  </div>
                 )}
-              </h2>
-            </header>
-            {getSection({ type: "core" })}
-          </section>
-        )}
-
-        {list.special.length > 0 && (
-          <section className="game-view__section">
-            <header className="editor__header">
-              <h2>
-                <FormattedMessage id="editor.special" />{" "}
-                {showPoints && (
-                  <span className="game-view__points">
-                    [{specialPoints} <FormattedMessage id="app.points" />]
-                  </span>
+                {reminders.fleeing.length > 0 && (
+                  <div className="game-view__reminder">
+                    <p className="game-view__reminder-title">
+                      <FormattedMessage
+                        id={
+                          session.phase === "strategy"
+                            ? "game.reminder.rallyFleeing"
+                            : "game.reminder.fleeingCompulsory"
+                        }
+                      />
+                    </p>
+                    <p className="game-view__reminder-list">
+                      {renderReminderNames(reminders.fleeing)}
+                    </p>
+                  </div>
                 )}
-              </h2>
-            </header>
-            {getSection({ type: "special" })}
-          </section>
-        )}
-
-        {list.rare.length > 0 && (
-          <section className="game-view__section">
-            <header className="editor__header">
-              <h2>
-                <FormattedMessage id="editor.rare" />{" "}
-                {showPoints && (
-                  <span className="game-view__points">
-                    [{rarePoints} <FormattedMessage id="app.points" />]
-                  </span>
+                {reminders.missile.length > 0 && (
+                  <div className="game-view__reminder">
+                    <p className="game-view__reminder-title">
+                      <FormattedMessage id="game.reminder.shootingUnits" />
+                    </p>
+                    <p className="game-view__reminder-list">
+                      {renderReminderNames(reminders.missile)}
+                    </p>
+                  </div>
                 )}
-              </h2>
-            </header>
-            {getSection({ type: "rare" })}
-          </section>
-        )}
-
-        {list.allies.length > 0 && (
-          <section className="game-view__section">
-            <header className="editor__header">
-              <h2>
-                <FormattedMessage id="editor.allies" />{" "}
-                {showPoints && (
-                  <span className="game-view__points">
-                    [{alliesPoints} <FormattedMessage id="app.points" />]
-                  </span>
-                )}
-              </h2>
-            </header>
-            {getSection({ type: "allies" })}
-          </section>
-        )}
-
-        {list.mercenaries.length > 0 && (
-          <section className="game-view__section">
-            <header className="editor__header">
-              <h2>
-                <FormattedMessage id="editor.mercenaries" />{" "}
-                {showPoints && (
-                  <span className="game-view__points">
-                    [{mercenariesPoints} <FormattedMessage id="app.points" />]
-                  </span>
-                )}
-              </h2>
-            </header>
-            {getSection({ type: "mercenaries" })}
-          </section>
-        )}
+              </div>
+            )}
+          </div>
+        </section>
 
         {showVictoryPoints && (
-          <section className="game-view__section">
-            <header className="editor__header">
-              <h2>
-                <FormattedMessage id="misc.allVictoryPoints" />
-                {": "}
-              </h2>
-              <strong>
-                {getAllVictoryPoints()} <FormattedMessage id="app.points" />
-              </strong>
-            </header>
-            <div className="game-view__victory-points">
-              <label htmlFor="banners">
-                <FormattedMessage id="misc.banners" />
-              </label>
-              <NumberInput
-                id="banners"
-                min={0}
-                value={banners}
-                onChange={(event) => {
-                  setBanners(event.target.value);
-                }}
-              />
-              <label htmlFor="scenarioPoints">
-                <FormattedMessage id="misc.scenarioPoints" />
-              </label>
-              <NumberInput
-                id="scenarioPoints"
-                min={0}
-                value={scenarioPoints}
-                onChange={(event) => {
-                  setScenarioPoints(event.target.value);
-                }}
-              />
-              {generalDead && (
-                <p>
-                  <b>
-                    <i>
-                      <FormattedMessage id="misc.generalDead" />
-                      {": "}
-                    </i>
-                  </b>
-                  {list.compositionRule === "battle-march" ? 50 : 100}
-                </p>
-              )}
-              {BSBDead && (
-                <p>
-                  <b>
-                    <i>
-                      <FormattedMessage id="misc.bsbDead" />
-                      {": "}
-                    </i>
-                  </b>
-                  {list.compositionRule === "battle-march" ? 25 : 50}
-                </p>
-              )}
-              {Object.keys(victoryPoints).map((unitId) => {
-                const unit = allUnits.find((unit) => unit.id === unitId);
-                const unitVictoryPoints = getUnitVictoryPoints(unitId);
-
-                if (unitVictoryPoints) {
-                  return (
-                    <p key={unitId}>
-                      <b>
-                        <i>
-                          {getUnitName({ unit, language })}
-                          {": "}
-                        </i>
-                      </b>
-                      {unitVictoryPoints}
-                    </p>
-                  );
-                }
-                return null;
+          <section className="game-view__panel game-view__score">
+            <div className="game-view__score-grid">
+              {renderVictoryPointsCard({
+                side: "own",
+                titleId: "game.yourVictoryPoints",
+                summary: ownVictoryPoints,
+              })}
+              {renderVictoryPointsCard({
+                side: "opponent",
+                titleId: "game.opponentVictoryPoints",
+                summary: opponentVictoryPoints,
               })}
             </div>
           </section>
         )}
+
+        <section className="game-view__panel game-view__opponent">
+          <h3>
+            <FormattedMessage id="game.opponentList" />
+          </h3>
+          {opponentList ? (
+            <>
+              <p className="game-view__opponent-summary">
+                <strong>{opponentList.name || opponentArmyName}</strong>
+                {" · "}
+                {opponentArmyName}
+                {showPoints && (
+                  <>
+                    {" · "}
+                    {getAllPoints(opponentList)}{" "}
+                    <FormattedMessage id="app.points" />
+                  </>
+                )}
+              </p>
+              <div className="game-view__opponent-actions">
+                <label
+                  htmlFor="opponent-list"
+                  className="game-view__file-label"
+                >
+                  <FormattedMessage id="game.replaceOpponent" />
+                </label>
+                <input
+                  id="opponent-list"
+                  type="file"
+                  accept=".json, application/json"
+                  className="input"
+                  onChange={handleOpponentImport}
+                />
+                <Button
+                  type="text"
+                  color="dark"
+                  icon="delete"
+                  onClick={removeOpponentList}
+                >
+                  <FormattedMessage id="game.removeOpponent" />
+                </Button>
+              </div>
+            </>
+          ) : (
+            <>
+              <label htmlFor="opponent-list" className="game-view__file-label">
+                <FormattedMessage id="game.importOpponent" />
+              </label>
+              <p className="game-view__hint">
+                <FormattedMessage id="game.importOpponentHelp" />
+              </p>
+              <input
+                id="opponent-list"
+                type="file"
+                accept=".json, application/json"
+                className="input"
+                onChange={handleOpponentImport}
+              />
+            </>
+          )}
+          {importError && (
+            <p className="export__error">
+              <FormattedMessage id="game.importError" />
+            </p>
+          )}
+          {!showVictoryPoints && (
+            <p className="game-view__hint">
+              <FormattedMessage id="game.enableVictoryPoints" />
+            </p>
+          )}
+          {opponentList && (
+            <div className="game-view__opponent-sections">
+              {renderArmySections({
+                sourceList: opponentList,
+                listComposition: opponentArmyComposition,
+                side: "opponent",
+              })}
+            </div>
+          )}
+        </section>
+
+        <section className="game-view__panel game-view__own">
+          <h3>
+            <FormattedMessage id="game.yourArmy" />
+          </h3>
+          {renderArmySections({
+            sourceList: list,
+            listComposition: armyComposition,
+            side: "own",
+          })}
+        </section>
       </Main>
     </>
   );

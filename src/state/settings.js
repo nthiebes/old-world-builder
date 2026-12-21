@@ -7,7 +7,7 @@ export const settingsSlice = createSlice({
     showPoints: true,
     showSpecialRules: true,
     showPageNumbers: false,
-    showVictoryPoints: false,
+    showVictoryPoints: true,
     showCustomNotes: false,
     showGeneratedSpells: true,
     listSorting: "manual",
