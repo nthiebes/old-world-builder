@@ -10,7 +10,7 @@
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 3;
+  z-index: 4;
 }
 
 .column-header {
@@ -20,6 +20,7 @@
   padding: 0.5rem 0;
   align-items: center;
   position: relative;
+  z-index: 3;
   width: calc(100% + 2rem);
   margin: 0 -1rem 1rem -1rem;
   height: 69px;

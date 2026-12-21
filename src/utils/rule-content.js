@@ -67,6 +67,7 @@ const SAFE_CLASSES = new Set([
   "unit-profile__details--troop-type",
   "unit-profile__details__link",
   "table-wrapper",
+  "unit-profile-table",
   "detailed-link",
   "section-intro",
   "nowrap",

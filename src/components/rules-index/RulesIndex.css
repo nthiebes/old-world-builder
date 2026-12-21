@@ -180,6 +180,72 @@
   white-space: nowrap;
 }
 
+.rules-index__content table.unit-profile-table th:nth-child(2),
+.rules-index__content table.unit-profile-table td:nth-child(2) {
+  --stat-color: var(--color-stat-m);
+}
+
+.rules-index__content table.unit-profile-table th:nth-child(3),
+.rules-index__content table.unit-profile-table td:nth-child(3) {
+  --stat-color: var(--color-stat-ws);
+}
+
+.rules-index__content table.unit-profile-table th:nth-child(4),
+.rules-index__content table.unit-profile-table td:nth-child(4) {
+  --stat-color: var(--color-stat-bs);
+}
+
+.rules-index__content table.unit-profile-table th:nth-child(5),
+.rules-index__content table.unit-profile-table td:nth-child(5) {
+  --stat-color: var(--color-stat-s);
+}
+
+.rules-index__content table.unit-profile-table th:nth-child(6),
+.rules-index__content table.unit-profile-table td:nth-child(6) {
+  --stat-color: var(--color-stat-t);
+}
+
+.rules-index__content table.unit-profile-table th:nth-child(7),
+.rules-index__content table.unit-profile-table td:nth-child(7) {
+  --stat-color: var(--color-stat-w);
+}
+
+.rules-index__content table.unit-profile-table th:nth-child(8),
+.rules-index__content table.unit-profile-table td:nth-child(8) {
+  --stat-color: var(--color-stat-i);
+}
+
+.rules-index__content table.unit-profile-table th:nth-child(9),
+.rules-index__content table.unit-profile-table td:nth-child(9) {
+  --stat-color: var(--color-stat-a);
+}
+
+.rules-index__content table.unit-profile-table th:nth-child(10),
+.rules-index__content table.unit-profile-table td:nth-child(10) {
+  --stat-color: var(--color-stat-ld);
+}
+
+.rules-index__content table.unit-profile-table th:nth-child(n + 2) {
+  color: var(--stat-color);
+  background-color: color-mix(
+    in srgb,
+    var(--stat-color) 20%,
+    var(--color-list)
+  );
+  border-bottom: 2px solid var(--stat-color);
+}
+
+.rules-index__content table.unit-profile-table td:nth-child(n + 2) {
+  color: var(--stat-color);
+  font-weight: 700;
+  background-color: color-mix(
+    in srgb,
+    var(--stat-color) 14%,
+    var(--color-background)
+  );
+  text-align: center;
+}
+
 .rules-index__spinner {
   position: absolute;
   left: calc(50% - 11px);

@@ -40,3 +40,68 @@
   border: 1px solid var(--color-font);
   background-color: transparent;
 }
+
+.stats:not(.stats--print-page) th:nth-child(2),
+.stats:not(.stats--print-page) td:nth-child(2) {
+  --stat-color: var(--color-stat-m);
+}
+
+.stats:not(.stats--print-page) th:nth-child(3),
+.stats:not(.stats--print-page) td:nth-child(3) {
+  --stat-color: var(--color-stat-ws);
+}
+
+.stats:not(.stats--print-page) th:nth-child(4),
+.stats:not(.stats--print-page) td:nth-child(4) {
+  --stat-color: var(--color-stat-bs);
+}
+
+.stats:not(.stats--print-page) th:nth-child(5),
+.stats:not(.stats--print-page) td:nth-child(5) {
+  --stat-color: var(--color-stat-s);
+}
+
+.stats:not(.stats--print-page) th:nth-child(6),
+.stats:not(.stats--print-page) td:nth-child(6) {
+  --stat-color: var(--color-stat-t);
+}
+
+.stats:not(.stats--print-page) th:nth-child(7),
+.stats:not(.stats--print-page) td:nth-child(7) {
+  --stat-color: var(--color-stat-w);
+}
+
+.stats:not(.stats--print-page) th:nth-child(8),
+.stats:not(.stats--print-page) td:nth-child(8) {
+  --stat-color: var(--color-stat-i);
+}
+
+.stats:not(.stats--print-page) th:nth-child(9),
+.stats:not(.stats--print-page) td:nth-child(9) {
+  --stat-color: var(--color-stat-a);
+}
+
+.stats:not(.stats--print-page) th:nth-child(10),
+.stats:not(.stats--print-page) td:nth-child(10) {
+  --stat-color: var(--color-stat-ld);
+}
+
+.stats:not(.stats--print-page) th:nth-child(n + 2) {
+  color: var(--stat-color);
+  background-color: color-mix(
+    in srgb,
+    var(--stat-color) 20%,
+    var(--color-list)
+  );
+  border-bottom: 2px solid var(--stat-color);
+}
+
+.stats:not(.stats--print-page) td:nth-child(n + 2) {
+  color: var(--stat-color);
+  font-weight: 700;
+  background-color: color-mix(
+    in srgb,
+    var(--stat-color) 14%,
+    var(--color-list)
+  );
+}

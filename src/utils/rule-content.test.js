@@ -23,8 +23,10 @@ describe("resolveRuleHref", () => {
 describe("sanitizeClass", () => {
   test("keeps only whitelisted safe class names", () => {
     expect(
-      sanitizeClass("magic-item__header css-flqhol column table-wrapper"),
-    ).toBe("magic-item__header table-wrapper");
+      sanitizeClass(
+        "magic-item__header css-flqhol column table-wrapper unit-profile-table",
+      ),
+    ).toBe("magic-item__header table-wrapper unit-profile-table");
     expect(sanitizeClass('x" onclick="alert(1)')).toBe("");
   });
 });
