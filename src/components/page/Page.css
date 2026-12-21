@@ -6,6 +6,7 @@
   padding: 62px 1rem 1rem 1rem;
   min-height: 100vh;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .main--desktop {
@@ -24,7 +25,17 @@
   margin-top: 2rem;
 }
 
+.main--compact h3:not(:first-of-type) {
+  margin-top: 1.5rem;
+}
+
 .main--compact p {
+  margin-bottom: 1rem;
+}
+
+.main--compact > ul:not([class]) {
+  list-style: disc;
+  padding-left: 1.25rem;
   margin-bottom: 1rem;
 }
 

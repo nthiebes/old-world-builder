@@ -114,7 +114,10 @@ export const Add = ({ isMobile }) => {
         name={unit.name_en}
         armyComposition={army || list?.armyComposition}
         isDark
-        className="add__rules-icon"
+        className={classNames(
+          "add__rules-icon",
+          deleteButton && "add__rules-icon--delete",
+        )}
       />
       {deleteButton && (
         <Button

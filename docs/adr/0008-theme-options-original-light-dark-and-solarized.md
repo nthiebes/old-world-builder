@@ -23,3 +23,12 @@ ADR 0003 replaced the app's original parchment Light theme and original Dark the
 - Existing users on the `dark` setting get the original dark style back; the `light` setting gets the original parchment look.
 - Solarized Dark remains available in Settings and matches the PexegoUva News Digest.
 - New themes must update all three palette blocks and the matching `.dark`/`.solarized` component selectors.
+
+## Amendment (2026-12-21)
+
+- The app logo is now the colored Warhammer: The Old World List Builder artwork (`src/assets/owb-logo.png`, PWA/favicons in `public/`), so `.home__logo` is no longer inverted in Dark or Solarized; army icons keep their inversion.
+- Root palettes declare `color-scheme` (`light` for Light, `dark` for Dark and Solarized), and checkboxes/radios use `accent-color: var(--color-button)` with a light control scheme so unchecked controls stay visible on dark backgrounds.
+- `--color-font-muted` was added to all three palettes for secondary text and placeholders (the old `--color-font-medium` was unreadable on the Light background).
+- The `<meta name="theme-color">` value follows the active scheme at runtime (`#ffffff` for Light, `--color-header` for Dark and Solarized); the static HTML and manifest defaults remain unchanged.
+- Mobile `.main--mobile` uses `overflow-x: clip` instead of `hidden` so the sticky editor validation bar stays pinned under the header.
+- In four-column desktop view, editor CSS compacts the validation bar, section headers and review button label via `.main--desktop:has(...)` instead of container containment.

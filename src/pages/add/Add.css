@@ -38,12 +38,16 @@
   z-index: 1;
   height: auto;
   position: absolute;
-  right: 1.5rem;
-  padding: 1rem 0.7rem;
+  right: 0.25rem;
+  padding: 1rem 0.6rem;
+}
+
+.add__rules-icon--delete {
+  right: 4rem;
 }
 
 .list__inner--delete {
-  padding-right: 5.5rem;
+  padding-right: 7rem;
 }
 
 .add__search {
@@ -79,5 +83,5 @@
   margin: 1rem 0;
   text-align: center;
   font-style: italic;
-  color: var(--color-font-medium);
+  color: var(--color-font-muted);
 }

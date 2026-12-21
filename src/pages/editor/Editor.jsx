@@ -493,9 +493,12 @@ export const Editor = ({ isMobile }) => {
               type="text"
               color="dark"
               icon="preview"
+              label={intl.formatMessage({ id: "editor.reviewIssues" })}
               onClick={() => setValidationOpen(true)}
             >
-              <FormattedMessage id="editor.reviewIssues" />
+              <span className="editor__validation-button-label">
+                <FormattedMessage id="editor.reviewIssues" />
+              </span>
             </Button>
           )}
         </div>

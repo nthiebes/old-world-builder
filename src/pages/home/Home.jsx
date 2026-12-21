@@ -15,7 +15,7 @@ import { ErrorMessage } from "../../components/error-message";
 import { getAllPoints } from "../../utils/points";
 import { setArmy } from "../../state/army";
 import { setItems } from "../../state/items";
-import owb from "../../assets/owb.svg";
+import owb from "../../assets/owb-logo.png";
 import { swap } from "../../utils/collection";
 import {
   saveLocalLists,
@@ -191,7 +191,6 @@ export const Home = ({ isMobile }) => {
     }
   };
   const folders = lists.filter((list) => list.type === "folder");
-  const listsWithoutFolders = lists.filter((list) => list.type !== "folder");
   const moreButtonsFolder = [
     {
       name: intl.formatMessage({
@@ -539,7 +538,7 @@ export const Home = ({ isMobile }) => {
               <FormattedMessage id={message} />
             </ErrorMessage>
           ))}
-        {listsWithoutFolders.length > 0 && (
+        {lists.length > 0 && (
           <section className="column-header home__header">
             <Button
               type="text"
@@ -589,13 +588,13 @@ export const Home = ({ isMobile }) => {
 
         {lists.length > 0 ? <hr className="home__divider" /> : null}
 
-        {listsWithoutFolders.length === 0 && (
+        {lists.length === 0 && (
           <>
             <img
               src={owb}
               alt=""
-              width="100"
-              height="100"
+              width="140"
+              height="140"
               className="home__logo"
             />
             <i className="home__empty">
@@ -729,8 +728,8 @@ export const Home = ({ isMobile }) => {
                   <div
                     className={classNames(
                       "home__info",
-                      (settings.factionIcons === "owb" ||
-                        game !== "the-old-world") &&
+                      game === "the-old-world" &&
+                        settings.factionIcons === "owb" &&
                         "home__info--owb",
                     )}
                   >

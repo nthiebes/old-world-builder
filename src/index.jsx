@@ -86,6 +86,17 @@ if (!localStorageColorScheme) {
 }
 
 document.documentElement.classList.add(colorScheme);
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+if (themeColorMeta) {
+  themeColorMeta.setAttribute(
+    "content",
+    colorScheme === "light"
+      ? "#ffffff"
+      : getComputedStyle(document.documentElement)
+          .getPropertyValue("--color-header")
+          .trim(),
+  );
+}
 
 ReactDOM.render(
   <IntlProvider locale={locale} messages={messages}>

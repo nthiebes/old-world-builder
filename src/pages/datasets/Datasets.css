@@ -65,7 +65,20 @@
   min-width: 100%;
   max-width: 100%;
   margin-top: 1rem;
-  padding: 0.5rem;
+  padding: 0.75rem;
+  color: var(--color-font);
+  background-color: var(--color-white);
+  border: 2px solid var(--color-background);
+  border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.dark .datasets__output,
+.solarized .datasets__output {
+  border-color: var(--color-list);
+  background-color: var(--color-list-lighter);
 }
 
 .datasets__unit-type,

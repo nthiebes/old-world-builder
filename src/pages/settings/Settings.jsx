@@ -27,8 +27,7 @@ export const Settings = () => {
       const defaultColorScheme = window.matchMedia(
         "(prefers-color-scheme: dark)",
       ).matches;
-
-      document.documentElement.className =
+      const resolvedColorScheme =
         newSettings.colorScheme === "dark"
           ? "dark"
           : newSettings.colorScheme === "light"
@@ -38,6 +37,19 @@ export const Settings = () => {
           : defaultColorScheme
           ? "dark"
           : "light";
+
+      document.documentElement.className = resolvedColorScheme;
+      const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeColorMeta) {
+        themeColorMeta.setAttribute(
+          "content",
+          resolvedColorScheme === "light"
+            ? "#ffffff"
+            : getComputedStyle(document.documentElement)
+                .getPropertyValue("--color-header")
+                .trim(),
+        );
+      }
     }
   };
 

@@ -31,11 +31,7 @@
 .home__logo {
   display: block;
   margin: 2rem auto;
-}
-
-.dark .home__logo,
-.solarized .home__logo {
-  filter: invert(1);
+  border-radius: 18px;
 }
 
 .home__description {
