@@ -179,6 +179,13 @@ export const EditList = ({ isMobile }) => {
           selected={list.compositionRule || "open-war"}
           spaceBottom
         />
+        {
+          list.armyComposition && list.compositionRule !== "battle-march" && list.armyComposition.endsWith("-bm") &&
+          <p className="unit__notes army-composition__comp-mismatch">
+            <Icon symbol="error" className="unit__notes-icon" />
+            <FormattedMessage id="misc.error.battleMarchAoI" />
+          </p>
+        }
       </MainComponent>
     </>
   );

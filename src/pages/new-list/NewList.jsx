@@ -272,6 +272,13 @@ export const NewList = ({ isMobile }) => {
                 selected={army}
                 spaceBottom
               />
+              {
+                armyComposition && compositionRule !== "battle-march" && armyComposition.endsWith("-bm") &&
+                <p className="unit__notes army-composition__comp-mismatch">
+                  <Icon symbol="error" className="unit__notes-icon" />
+                  <FormattedMessage id="misc.error.battleMarchAoI" />
+                </p>
+              }
             </>
           ) : null}
           {version && defaultVersion !== version ? (

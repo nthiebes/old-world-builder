@@ -896,7 +896,7 @@ export const rules = {
       ],
     },
   },
-  "black-orc-brawlerz": {
+  "black-orc-brawlerz-bm": {
     characters: {
       maxPercent: 50,
       units: [
@@ -1241,7 +1241,7 @@ export const rules = {
       ],
     },
   },
-  "ruinous-cults": {
+  "ruinous-cults-bm": {
     characters: {
       maxPercent: 50,
       units: [
@@ -1486,7 +1486,7 @@ export const rules = {
       units: [],
     },
   },
-  "centigor-warherds": {
+  "centigor-warherds-bm": {
     characters: {
       maxPercent: 50,
       units: [
@@ -1850,7 +1850,7 @@ export const rules = {
       ],
     },
   },
-  "guardians-of-the-underway": {
+  "guardians-of-the-underway-bm": {
     characters: {
       maxPercent: 50,
       units: [
@@ -2443,7 +2443,7 @@ export const rules = {
       units: [],
     },
   },
-  "witchfinders-crusade": {
+  "witchfinders-crusade-bm": {
     characters: {
       maxPercent: 50,
       units: [
@@ -2761,7 +2761,7 @@ export const rules = {
       ],
     },
   },
-  "kinbands-of-fyr-darric": {
+  "kinbands-of-fyr-darric-bm": {
     characters: {
       maxPercent: 50,
       units: [

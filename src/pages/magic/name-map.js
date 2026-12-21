@@ -872,37 +872,37 @@ export const nameMap = {
     name_cn: "Hordes of Chaos",
     name_fr: "Hordes du Chaos",
   },
-  "guardians-of-the-underway": {
+  "guardians-of-the-underway-bm": {
     name_de: "Wächter des Tunnelwegenetzes",
     name_en: "Guardians of the Underway",
     name_cn: "Guardians of the Underway",
     name_fr: "Gardiens du Dédale",
   },
-  "witchfinders-crusade": {
+  "witchfinders-crusade-bm": {
     name_de: "Hexenjäger-Kreuzzug",
     name_en: "Witchfinders' Crusade",
     name_cn: "Witchfinders' Crusade",
     name_fr: "Croisade de Chasseurs de Sorcières",
   },
-  "kinbands-of-fyr-darric": {
+  "kinbands-of-fyr-darric-bm": {
     name_de: "Sippenscharen von Fyr Darric",
     name_en: "Kinbands of Fyr Darric",
     name_cn: "Kinbands of Fyr Darric",
     name_fr: "Bandes Claniques de Fyr Darric",
   },
-  "black-orc-brawlerz": {
+  "black-orc-brawlerz-bm": {
     name_de: "Schwarzork-Kloppa",
     name_en: "Black Orc Brawlerz",
     name_cn: "Black Orc Brawlerz",
     name_fr: "Kastagneurs Orques Noirs",
   },
-  "ruinous-cults": {
+  "ruinous-cults-bm": {
     name_de: "Kulte der Verderbnis",
     name_en: "Ruinous Cults",
     name_cn: "Ruinous Cults",
     name_fr: "Cultes de la Ruine",
   },
-  "centigor-warherds": {
+  "centigor-warherds-bm": {
     name_de: "Zentigor-Kriegsherden",
     name_en: "Centigor Warherds",
     name_cn: "Centigor Warherds",
