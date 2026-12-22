@@ -56,6 +56,12 @@ export const Changelog = () => {
               values={{ b: (msg) => <b>{msg}</b> }}
             />
           </li>
+          <li>
+            <FormattedMessage
+              id="changelog.change114"
+              values={{ b: (msg) => <b>{msg}</b> }}
+            />
+          </li>
         </ul>
 
         <h3>v2.12</h3>

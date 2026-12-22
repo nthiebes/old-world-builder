@@ -723,8 +723,25 @@ export const Home = ({ isMobile }) => {
                       ?.open === false
                   }
                   className={classNames(
+                    "home__list--playable",
                     listsInFolder.length > 0 && "home__list--dragging",
                   )}
+                  action={
+                    <Button
+                      type="secondary"
+                      icon="shield"
+                      className="home__play"
+                      to={`/game-view/${id}`}
+                      label={intl.formatMessage(
+                        { id: "home.playList" },
+                        { name },
+                      )}
+                    >
+                      <span className="home__play-label">
+                        <FormattedMessage id="home.play" />
+                      </span>
+                    </Button>
+                  }
                 >
                   {folder ? (
                     <Icon symbol="folder" className="home__folder-icon" />

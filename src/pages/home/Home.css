@@ -142,3 +142,40 @@
 .home__sort-icon {
   margin-left: 0.5rem;
 }
+
+.home__list--playable {
+  --home-play-width: 5.75rem;
+}
+
+.home__list--playable .list__inner {
+  padding-right: calc(1.5rem + var(--home-play-width));
+}
+
+.home__play {
+  position: absolute;
+  right: 0;
+  z-index: 1;
+  width: var(--home-play-width);
+  height: 44px;
+  padding: 0 0.5rem;
+  font-size: 0.9rem;
+}
+
+.home__play .icon {
+  width: 18px;
+  height: 18px;
+}
+
+@media (min-width: 1280px) {
+  .home__list--playable {
+    --home-play-width: 44px;
+  }
+
+  .home__play-label {
+    display: none;
+  }
+
+  .home__play .button__icon {
+    margin-right: 0;
+  }
+}

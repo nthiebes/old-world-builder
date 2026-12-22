@@ -7,7 +7,17 @@ import "./List.css";
 
 export const ListItem = forwardRef(
   (
-    { to, onClick, children, className, active, disabled, hide, ...attributes },
+    {
+      to,
+      onClick,
+      children,
+      className,
+      active,
+      disabled,
+      hide,
+      action,
+      ...attributes
+    },
     ref
   ) => {
     const Component = to ? Link : "button";
@@ -33,6 +43,7 @@ export const ListItem = forwardRef(
         >
           {children}
         </Component>
+        {action}
       </li>
     );
   }
@@ -46,4 +57,5 @@ ListItem.propTypes = {
   active: PropTypes.bool,
   disabled: PropTypes.bool,
   hide: PropTypes.bool,
+  action: PropTypes.node,
 };
