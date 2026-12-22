@@ -40,6 +40,11 @@
   padding: 2.5rem 1rem 1rem 1rem;
 }
 
+.dialog__content > .select,
+.dialog__content > .input {
+  margin-right: 0;
+}
+
 .dialog__content--no-close {
   padding-top: 1rem;
   text-align: center;

@@ -1,4 +1,11 @@
 .rule-icon {
+  position: relative;
   padding: 0;
   height: auto;
+}
+
+.rule-icon::after {
+  content: "";
+  position: absolute;
+  inset: -9px -8px;
 }

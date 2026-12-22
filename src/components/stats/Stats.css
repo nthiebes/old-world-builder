@@ -32,6 +32,31 @@
   padding: 3px 5px;
 }
 
+@media (max-width: 480px) {
+  .stats th:first-of-type,
+  .stats td:first-of-type {
+    width: auto;
+    white-space: normal;
+  }
+
+  .stats th:not(:first-of-type),
+  .stats td:not(:first-of-type) {
+    width: 25px;
+  }
+
+  .stats th:not(:first-of-type) {
+    font-size: 0.85rem;
+  }
+
+  .stats td:not(:first-of-type) {
+    padding: 3px 2px;
+  }
+
+  .stats td:first-of-type {
+    font-size: 0.9rem;
+  }
+}
+
 .stats--print-page {
   border-spacing: 2px;
 }

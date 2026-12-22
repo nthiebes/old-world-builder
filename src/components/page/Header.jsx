@@ -274,6 +274,9 @@ export const Header = ({
                           color="light"
                           className="header__cloud-icon"
                           disabled
+                          label={intl.formatMessage({
+                            id: "header.syncOff",
+                          })}
                           icon="cloud-off"
                         />
                       )}
@@ -320,6 +323,7 @@ export const Header = ({
                       color="light"
                       className="header__cloud-icon"
                       disabled
+                      label={intl.formatMessage({ id: "header.syncOff" })}
                       icon="cloud-off"
                     />
                   )}

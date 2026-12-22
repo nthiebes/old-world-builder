@@ -624,10 +624,16 @@
 }
 
 .game-view__dialog {
-  width: min(86vw, 32rem);
+  width: min(calc(90vw - 2rem - 4px), 32rem);
   max-height: 75vh;
+  overflow-x: hidden;
   overflow-y: auto;
   padding-right: 0.25rem;
+}
+
+.game-view__dialog .select,
+.game-view__dialog .input {
+  margin-right: 0;
 }
 
 .game-view__dialog > h2 {
@@ -982,12 +988,52 @@
 }
 
 @media (max-width: 500px) {
-  .game-view {
-    padding-bottom: 7.5rem;
+  .game-view__action-bar {
+    flex-wrap: nowrap;
+    gap: 0.4rem;
   }
 
   .game-view__action-bar .button {
+    flex: 0 0 auto;
+    padding: 0.25rem 0.75rem;
     font-size: 0.85rem;
+  }
+
+  .game-view__action-bar .game-view__next-button {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: auto;
+    line-height: 1.15;
+    white-space: normal;
+  }
+
+  .game-view__previous-button,
+  .game-view__history-button {
+    width: 48px;
+  }
+
+  .game-view__action-label {
+    display: none;
+  }
+
+  .game-view__previous-button .button__icon,
+  .game-view__history-button .button__icon {
+    margin-right: 0;
+  }
+
+  .game-view__turn-context {
+    flex-wrap: nowrap;
+  }
+
+  .game-view__turn-context > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .game-view__turn-context > .game-view__battlefield-meta {
+    display: none;
   }
 
   .game-view__score-field {

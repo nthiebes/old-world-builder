@@ -120,9 +120,7 @@
   flex: 1 1 9rem;
   min-width: 0;
   font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.2;
 }
 
 .editor__validation-bar > .icon {
@@ -140,6 +138,7 @@
 
 .editor__validation-bar .button {
   height: auto;
+  min-height: 36px;
   padding: 0.25rem 0.45rem;
   white-space: nowrap;
   flex-shrink: 0;

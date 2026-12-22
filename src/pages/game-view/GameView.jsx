@@ -1818,10 +1818,14 @@ export const GameView = () => {
             <Button
               type="secondary"
               icon="back"
+              className="game-view__previous-button"
+              label={intl.formatMessage({ id: "game.previousPhase" })}
               disabled={!canGoPrevious}
               onClick={handlePreviousPhase}
             >
-              <FormattedMessage id="game.previousPhase" />
+              <span className="game-view__action-label">
+                <FormattedMessage id="game.previousPhase" />
+              </span>
             </Button>
             <Button
               type="primary"
@@ -1855,9 +1859,13 @@ export const GameView = () => {
             <Button
               type="secondary"
               icon="more"
+              className="game-view__history-button"
+              label={intl.formatMessage({ id: "game.history" })}
               onClick={() => setHistoryOpen(true)}
             >
-              <FormattedMessage id="game.history" />
+              <span className="game-view__action-label">
+                <FormattedMessage id="game.history" />
+              </span>
             </Button>
           </div>
         </div>

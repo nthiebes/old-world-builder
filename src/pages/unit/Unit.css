@@ -182,6 +182,7 @@
   font-size: 1rem;
   font-family: var(--font-family);
   display: inline-block;
+  padding: 0.25rem 0;
   cursor: pointer;
   text-decoration: underline;
   color: var(--color-headline);
@@ -208,9 +209,16 @@
 }
 
 .unit__rules {
+  position: relative;
   padding: 0;
   margin-left: 0.5rem;
   height: auto;
+}
+
+.unit__rules::after {
+  content: "";
+  position: absolute;
+  inset: -9px -8px;
 }
 
 .unit__default-equipment {

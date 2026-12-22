@@ -142,8 +142,9 @@
   }
 }
 
-.header__more a {
+.header__more .button {
   width: 100%;
+  min-height: 44px;
   justify-content: flex-start;
 }
 
@@ -175,10 +176,17 @@
 }
 
 .header__cloud-icon {
+  position: relative;
   margin-left: 0.5rem;
   height: auto;
   padding: 0;
   z-index: 3;
+}
+
+.header__cloud-icon::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
 }
 
 .header__sync-conflict-buttons {
