@@ -529,6 +529,30 @@
         "name_es": "La Flecha de Kurnous, Evasivo, Disparar y Huir, Ignora Cobertura, Mover a Través de Cobertura, Grito de Guerra, Golpea Primero",
         "name_fr": "La Flèche de Kurnous, Esquiveur, Tir & Fuite, Ignore les Couverts, Mouvement à Couvert, Cri de Ralliement, Frappe En Premier",
         "name_pl": "Strzały Kurnous, Nieuchwytny, Strzał i Ucieczka, Ignorowanie Zasłon, Przechodzenie przez Zasłony, Okrzyk Bojowy, Pierwszeństwo Ataku"
+      },
+      "armyComposition": {
+        "wood-elf-realms": {
+          "category": "characters"
+        },
+        "orions-wild-hunt": {
+          "category": "characters"
+        },
+        "host-of-talsyn": {
+          "category": "characters"
+        },
+        "spirits-of-the-forest": {
+          "category": "characters"
+        },
+        "kinbands-of-fyr-darric-bm": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 Glade Captain per army",
+            "name_cn": "0-1 林地冠军 per army",
+            "name_de": "0-1 Lichtungshauptmann pro Armee",
+            "name_es": "0-1 Capitaine Sylvain per army",
+            "name_fr": "0-1 Capitán del Claro par armée"
+          }
+        }
       }
     },
     {
@@ -745,6 +769,16 @@
         },
         "spirits-of-the-forest": {
           "category": "characters"
+        },
+        "kinbands-of-fyr-darric-bm": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 Spellsinger per army",
+            "name_cn": "0-1 咒咏者 per army",
+            "name_de": "0-1 Zaubersänger pro Armee",
+            "name_es": "0-1 Cantor de los Árboles per army",
+            "name_fr": "0-1 Chanteur de Sorts par armée"
+          }
         }
       },
       "command": [
@@ -957,6 +991,20 @@
           "name_pl": "Czarodziej poziomu 1",
           "points": 35,
           "perModel": true
+        },
+        {
+          "name_en": "Reserve Move",
+          "name_cn": "预备移动",
+          "name_de": "Reservebewegung",
+          "name_fr": "Mouvement de Réserve",
+          "name_es": "Movimiento de Reserva",
+          "name_pl": "Ruch Rezerwowy",
+          "points": 10,
+          "perModel": true,
+          "armyComposition": "kinbands-of-fyr-darric-bm",
+          "notes": {
+            "name_en": "0-1 per army"
+          }
         }
       ],
       "mounts": [],
@@ -1002,6 +1050,24 @@
         },
         "host-of-talsyn": {
           "category": "characters"
+        },
+        "kinbands-of-fyr-darric-bm": {
+          "category": "characters",
+          "notes": {
+            "name_en": "1 per army",
+            "name_cn": "1 per army",
+            "name_de": "1 pro Armee",
+            "name_es": "1 per army",
+            "name_fr": "1 par armée"
+          },
+          "specialRules": {
+            "name_en": "Evasive, Furious Charge, Immune to Psychology, Loner, Move Through Cover, Strike First, Talismanic Tattoos, Troubadour of Loec, Dances of Loec",
+            "name_cn": "闪避, 狂怒冲锋, 心理免疫, 独行, 穿行掩体, 先攻, 护身纹身, 洛伊克赞颂者, 洛依克之舞",
+            "name_de": "Ausweichen, Rasender Angriff, Immun gegen Psychologie, Einzelgänger, Durch Deckung bewegen, Schlägt zuerst zu, Schützende Tätowierungen, Loecs Troubadour, Tänze des Loec",
+            "name_es": "Evasivo, Carga Devastadora, Inmune a Psicología, Solitario, Mover a Través de Cobertura, Golpea Primero, Tatuajes Talismánicos, Trovador de Loec, Danzas de Loec",
+            "name_fr": "Esquiveur, Charge Dévastatrice, Immunisé à la Psychologie, Solitaire, Mouvement à Couvert, Frappe En Premier, Tatouages Talismaniques, Troubadour de Loec, Danses de Loec",
+            "name_pl": "Nieuchwytny, Wściekła Szarża, Odporność na Psychologię, Samotnik, Przechodzenie przez Zasłony, Pierwszeństwo Ataku, Talizmanowe Tatuaże, Trubadurzy Loeca, Taniec Loeca"
+          }
         }
       }
     },
@@ -1187,12 +1253,12 @@
         "spirits-of-the-forest": {
           "category": "characters",
           "notes": {
-            "name_en": "0-1 Treeman Ancient o Gargantuan Treeman Ancient per 1,000 points",
-            "name_cn": "0-1 Treeman Ancient o Gargantuan Treeman Ancient per 1,000 points",
-            "name_de": "0-1 Treeman Ancient o Gargantuan Treeman Ancient per 1,000 points",
-            "name_es": "0-1 Treeman Ancient o Gargantuan Treeman Ancient per 1,000 points",
+            "name_en": "0-1 Treeman Ancient or Gargantuan Treeman Ancient per 1,000 points",
+            "name_cn": "0-1 Treeman Ancient or Gargantuan Treeman Ancient per 1,000 points",
+            "name_de": "0-1 Treeman Ancient or Gargantuan Treeman Ancient per 1,000 points",
+            "name_es": "0-1 Treeman Ancient or Gargantuan Treeman Ancient per 1,000 points",
             "name_fr": "0-1 Homme-arbre Vénérable ou Homme-arbre Vénérable Gargantuesque par tranche de 1000 points",
-            "name_pl": "0-1 Treeman Ancient o Gargantuan Treeman Ancient per 1,000 points"
+            "name_pl": "0-1 Treeman Ancient or Gargantuan Treeman Ancient per 1,000 points"
           }
         }
       },
@@ -1344,7 +1410,7 @@
           ]
         },
         "spirits-of-the-forest": {
-          "category":"characters"
+          "category": "characters"
         }
       },
       "command": [
@@ -2605,6 +2671,9 @@
         },
         "spirits-of-the-forest": {
           "category": "special"
+        },
+        "kinbands-of-fyr-darric-bm": {
+          "category": "core"
         }
       },
       "command": [
@@ -2738,7 +2807,8 @@
             "name_es": "0-1 unidad Jinetes del Bosque, Jinetes de Halcón o Manadas de Bestias por cada 1000 puntos",
             "name_it": "0-1 unit of Glade Riders, Warhawk Riders or Wood Elf Beast Packs per 1000 points"
           }
-        },{
+        },
+        {
           "name_en": "Arcane Bodkins",
           "name_cn": "奥术之锥",
           "name_de": "Arkane Dolchpfeile",
@@ -3172,7 +3242,8 @@
             "name_es": "0-1 por cada 1000 puntos",
             "name_fr": "0-1 par tranche de 1000 points"
           }
-        },{
+        },
+        {
           "name_en": "Arcane Bodkins",
           "name_cn": "奥术之锥",
           "name_de": "Arkane Dolchpfeile",
@@ -3319,6 +3390,9 @@
           "category": "special"
         },
         "spirits-of-the-forest": {
+          "category": "special"
+        },
+        "kinbands-of-fyr-darric-bm": {
           "category": "special"
         }
       },
@@ -3687,6 +3761,16 @@
         },
         "spirits-of-the-forest": {
           "category": "special"
+        },
+        "kinbands-of-fyr-darric-bm": {
+          "category": "core",
+          "notes": {
+            "name_en": "1+ per army",
+            "name_cn": "1+ per army",
+            "name_de": "1+ pro Armee",
+            "name_es": "1+ per army",
+            "name_fr": "1+ par armée"
+          }
         }
       },
       "command": [
@@ -3760,6 +3844,20 @@
           "name_pl": "Oszczep",
           "points": 0,
           "stackable": true
+        },
+        {
+          "name_en": "Reserve Move",
+          "name_cn": "预备移动",
+          "name_de": "Reservebewegung",
+          "name_fr": "Mouvement de Réserve",
+          "name_es": "Movimiento de Reserva",
+          "name_pl": "Ruch Rezerwowy",
+          "points": 1,
+          "perModel": true,
+          "armyComposition": "kinbands-of-fyr-darric-bm",
+          "notes": {
+            "name_en": "0-1 unit per army"
+          }
         }
       ],
       "mounts": [],
@@ -3784,6 +3882,20 @@
       "points": 22,
       "minimum": 4,
       "maximum": 0,
+      "armyComposition": {
+        "wood-elf-realms": {
+          "category": "special"
+        },
+        "orions-wild-hunt": {
+          "category": "rare"
+        },
+        "host-of-talsyn": {
+          "category": "special"
+        },
+        "spirits-of-the-forest": {
+          "category": "special"
+        }
+      },
       "command": [
         {
           "name_en": "Handmaiden of the Thorn",
@@ -3970,6 +4082,9 @@
           "category": "special"
         },
         "orions-wild-hunt": {
+          "category": "special"
+        },
+        "kinbands-of-fyr-darric-bm": {
           "category": "special"
         }
       },
@@ -4487,6 +4602,16 @@
         },
         "host-of-talsyn": {
           "category": "rare"
+        },
+        "kinbands-of-fyr-darric-bm": {
+          "category": "rare",
+          "notes": {
+            "name_en": "0-2 per army",
+            "name_cn": "0-2 per army",
+            "name_de": "0-2 pro Armee",
+            "name_es": "0-2 per army",
+            "name_fr": "0-2 par armée"
+          }
         }
       }
     },
@@ -4580,6 +4705,9 @@
           "category": "special"
         },
         "wood-elf-realms": {
+          "category": "rare"
+        },
+        "kinbands-of-fyr-darric-bm": {
           "category": "rare"
         }
       },
