@@ -58,10 +58,19 @@ import {
   withHistory,
 } from "../../utils/game-session";
 import { getBattleSummaryData } from "../../utils/game-summary";
+import { getGameMapsForType, resolveGameMap } from "../../utils/game-maps";
+import { BattlefieldInfo } from "./BattlefieldMap";
 
 import "./GameView.css";
 
 const GAME_SESSIONS_KEY = "owb.gameSessions";
+
+const NEW_GAME_FORMATS = [
+  "matched-play",
+  "old-world-federation",
+  "warhammer-battles",
+  "battle-march",
+];
 
 const UNIT_STATUS_OPTIONS = [
   { value: "", labelId: "game.status.alive", icon: "check" },
@@ -130,8 +139,9 @@ export const GameView = () => {
   const [collapsedSections, setCollapsedSections] = useState({});
   const [importError, setImportError] = useState(false);
   const [pendingImport, setPendingImport] = useState(null);
-  const [resetConfirm, setResetConfirm] = useState(false);
   const [setupOpen, setSetupOpen] = useState(false);
+  const [newGameOpen, setNewGameOpen] = useState(false);
+  const [newGameDraft, setNewGameDraft] = useState(null);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [scoreDetailsOpen, setScoreDetailsOpen] = useState(false);
   const [historyFilterRound, setHistoryFilterRound] = useState("all");
@@ -296,6 +306,13 @@ export const GameView = () => {
   const opponentArmyName = getArmyDisplayName(opponentList);
 
   const gameType = getGameType(session.gameType);
+  const selectedMap = resolveGameMap(session.mapId, session.gameType);
+  const draftGameType = newGameDraft
+    ? getGameType(newGameDraft.gameType)
+    : null;
+  const draftMap = newGameDraft
+    ? resolveGameMap(newGameDraft.mapId, newGameDraft.gameType)
+    : null;
   const totalTurns = getTotalTurns(session.gameType);
   const turnNumber = getTurnNumber({
     round: session.round,
@@ -669,26 +686,85 @@ export const GameView = () => {
   };
 
   const handleGameTypeChange = (gameTypeId) => {
-    if (gameTypeId === session.gameType) {
+    const nextGameType = getGameType(gameTypeId).id;
+    if (nextGameType === session.gameType) {
       return;
     }
     commitSession(
       (current) => ({
         ...current,
-        gameType: gameTypeId,
-        round: Math.min(current.round, getGameType(gameTypeId).rounds),
+        gameType: nextGameType,
+        mapId: resolveGameMap(current.mapId, nextGameType).id,
+        round: Math.min(current.round, getGameType(nextGameType).rounds),
         finished: false,
       }),
       {
         labelId: "game.action.gameType",
         labelValues: {
           type: intl.formatMessage({
-            id: getGameType(gameTypeId).labelId,
+            id: getGameType(nextGameType).labelId,
           }),
         },
       },
     );
     vibrate();
+  };
+
+  const handleMapChange = (mapId) => {
+    const nextMap = resolveGameMap(mapId, session.gameType);
+    if (nextMap.id === session.mapId) {
+      return;
+    }
+    commitSession(
+      (current) => ({
+        ...current,
+        mapId: resolveGameMap(nextMap.id, current.gameType).id,
+      }),
+      {
+        labelId: "game.action.map",
+        labelValues: {
+          map: intl.formatMessage({ id: nextMap.nameId }),
+        },
+      },
+    );
+    vibrate();
+  };
+
+  const openNewGame = () => {
+    setNewGameDraft({
+      gameType: session.gameType,
+      mapId: session.mapId,
+      firstSide: session.firstSide,
+    });
+    setSetupOpen(false);
+    setNewGameOpen(true);
+  };
+
+  const closeNewGame = () => {
+    setNewGameOpen(false);
+    setNewGameDraft(null);
+  };
+
+  const handleNewGameFormatChange = (gameTypeId) => {
+    setNewGameDraft((current) =>
+      current
+        ? {
+            ...current,
+            gameType: gameTypeId,
+            mapId: resolveGameMap(current.mapId, gameTypeId).id,
+          }
+        : current,
+    );
+  };
+
+  const handleNewGameMapChange = (mapId) => {
+    setNewGameDraft((current) => (current ? { ...current, mapId } : current));
+  };
+
+  const handleNewGameFirstSideChange = (firstSide) => {
+    setNewGameDraft((current) =>
+      current ? { ...current, firstSide } : current,
+    );
   };
 
   const handlePhaseChange = (phase) => {
@@ -789,12 +865,17 @@ export const GameView = () => {
   };
 
   const startNewGame = () => {
+    if (!newGameDraft) {
+      return;
+    }
+    const { gameType: nextGameType, mapId, firstSide } = newGameDraft;
     updateSession((current) => ({
-      ...createGameSession(list),
-      gameType: current.gameType,
+      ...createGameSession(list, { gameType: nextGameType, mapId }),
+      firstSide,
+      activeSide: firstSide,
       opponentList: current.opponentList,
     }));
-    setResetConfirm(false);
+    closeNewGame();
     setSetupOpen(false);
     setPendingImport(null);
     setHistoryOpen(false);
@@ -844,6 +925,9 @@ export const GameView = () => {
       `${intl.formatMessage({ id: "game.type" })}: ${intl.formatMessage({
         id: selectedGameType.labelId,
       })}`,
+      `${intl.formatMessage({ id: "game.map" })}: ${intl.formatMessage({
+        id: selectedMap.nameId,
+      })} (${selectedMap.table.width} × ${selectedMap.table.depth}″)`,
       `${intl.formatMessage({ id: "game.summary.yourScore" })}: ${
         battleSummary.own.total
       } ${intl.formatMessage({ id: "app.points" })}`,
@@ -1527,6 +1611,19 @@ export const GameView = () => {
                   }
                 />
               </span>
+              <span className="game-view__battlefield-meta">
+                <FormattedMessage id={selectedGameType.labelId} />
+                {" · "}
+                <FormattedMessage id={selectedMap.nameId} />
+                {" · "}
+                <FormattedMessage
+                  id="game.battlefield.tableSize"
+                  values={{
+                    width: selectedMap.table.width,
+                    depth: selectedMap.table.depth,
+                  }}
+                />
+              </span>
             </div>
             <ol
               className="game-view__stepper"
@@ -1667,6 +1764,28 @@ export const GameView = () => {
           </div>
         </div>
 
+        <section className="game-view__panel game-view__battlefield-panel">
+          <details className="game-view__map-details">
+            <summary>
+              <span className="game-view__map-summary-title">
+                <FormattedMessage id="game.battlefield" />
+              </span>
+              <span className="game-view__map-summary-meta">
+                <FormattedMessage id={selectedMap.nameId} />
+                {" · "}
+                <FormattedMessage
+                  id="game.battlefield.tableSize"
+                  values={{
+                    width: selectedMap.table.width,
+                    depth: selectedMap.table.depth,
+                  }}
+                />
+              </span>
+            </summary>
+            <BattlefieldInfo map={selectedMap} gameType={session.gameType} />
+          </details>
+        </section>
+
         <section className="game-view__panel game-view__phase-panel">
           <h2 className="game-view__phase-title">
             <span>
@@ -1763,6 +1882,19 @@ export const GameView = () => {
             </h2>
             <p className="game-view__summary-result">
               <strong>{getDifferenceText(battleSummary.difference)}</strong>
+            </p>
+            <p className="game-view__hint">
+              <FormattedMessage id={selectedGameType.labelId} />
+              {" · "}
+              <FormattedMessage id={selectedMap.nameId} />
+              {" · "}
+              <FormattedMessage
+                id="game.battlefield.tableSize"
+                values={{
+                  width: selectedMap.table.width,
+                  depth: selectedMap.table.depth,
+                }}
+              />
             </p>
             <div className="game-view__score-grid">
               <div className="game-view__score-card">
@@ -1907,7 +2039,6 @@ export const GameView = () => {
           setSetupOpen(false);
           setPendingImport(null);
           setImportError(false);
-          setResetConfirm(false);
         }}
       >
         <div className="game-view__dialog game-view__setup">
@@ -1952,32 +2083,36 @@ export const GameView = () => {
               onChange={handleFirstSideChange}
             />
             <div className="game-view__dialog-actions">
-              {resetConfirm ? (
-                <>
-                  <p>
-                    <FormattedMessage id="game.newGameConfirm" />
-                  </p>
-                  <Button type="secondary" onClick={startNewGame}>
-                    <FormattedMessage id="misc.confirm" />
-                  </Button>
-                  <Button
-                    type="text"
-                    color="dark"
-                    onClick={() => setResetConfirm(false)}
-                  >
-                    <FormattedMessage id="misc.cancel" />
-                  </Button>
-                </>
-              ) : (
-                <Button
-                  type="secondary"
-                  icon="new-list"
-                  onClick={() => setResetConfirm(true)}
-                >
-                  <FormattedMessage id="game.newGame" />
-                </Button>
-              )}
+              <Button type="secondary" icon="new-list" onClick={openNewGame}>
+                <FormattedMessage id="game.newGame" />
+              </Button>
             </div>
+          </section>
+
+          <section className="game-view__dialog-section">
+            <h3>
+              <FormattedMessage id="game.setup.battlefield" />
+            </h3>
+            <label htmlFor="game-map">
+              <FormattedMessage id="game.map" />
+            </label>
+            <Select
+              id="game-map"
+              value={selectedMap.id}
+              options={getGameMapsForType(session.gameType).map(
+                ({ id, nameId }) => ({
+                  id,
+                  name_en: intl.formatMessage({ id: nameId }),
+                }),
+              )}
+              onChange={handleMapChange}
+            />
+            <details className="game-view__map-details" open>
+              <summary>
+                <FormattedMessage id="game.battlefield.details" />
+              </summary>
+              <BattlefieldInfo map={selectedMap} gameType={session.gameType} />
+            </details>
           </section>
 
           <section className="game-view__dialog-section">
@@ -2133,6 +2268,118 @@ export const GameView = () => {
             </div>
           </section>
         </div>
+      </Dialog>
+
+      <Dialog open={newGameOpen} onClose={closeNewGame}>
+        {newGameDraft && (
+          <div className="game-view__dialog game-view__new-game">
+            <h2>
+              <FormattedMessage id="game.newGame" />
+            </h2>
+            <p className="game-view__hint">
+              <FormattedMessage id="game.newGameConfirm" />
+            </p>
+            <section className="game-view__dialog-section">
+              <h3>
+                <FormattedMessage id="game.type" />
+              </h3>
+              <div
+                className="game-view__format-options"
+                role="radiogroup"
+                aria-label={intl.formatMessage({ id: "game.type" })}
+              >
+                {NEW_GAME_FORMATS.map((id) => {
+                  const option = getGameType(id);
+                  const selected = newGameDraft.gameType === option.id;
+
+                  return (
+                    <label
+                      key={option.id}
+                      className={classNames(
+                        "game-view__format-option",
+                        selected && "game-view__format-option--selected",
+                      )}
+                    >
+                      <input
+                        type="radio"
+                        name="new-game-format"
+                        value={option.id}
+                        checked={selected}
+                        onChange={() => handleNewGameFormatChange(option.id)}
+                      />
+                      <span>
+                        <strong>
+                          <FormattedMessage id={option.labelId} />
+                        </strong>
+                        <span className="game-view__format-option-description">
+                          <FormattedMessage id={option.descriptionId} />
+                        </span>
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+            </section>
+            <section className="game-view__dialog-section">
+              <h3>
+                <FormattedMessage id="game.setup.battlefield" />
+              </h3>
+              <label htmlFor="new-game-map">
+                <FormattedMessage id="game.map" />
+              </label>
+              <Select
+                id="new-game-map"
+                value={draftMap.id}
+                options={getGameMapsForType(draftGameType.id).map(
+                  ({ id, nameId }) => ({
+                    id,
+                    name_en: intl.formatMessage({ id: nameId }),
+                  }),
+                )}
+                onChange={handleNewGameMapChange}
+              />
+              <details className="game-view__map-details" open>
+                <summary>
+                  <FormattedMessage id="game.battlefield.details" />
+                </summary>
+                <BattlefieldInfo map={draftMap} gameType={draftGameType.id} />
+              </details>
+            </section>
+            <section className="game-view__dialog-section">
+              <h3>
+                <FormattedMessage id="game.firstTurn" />
+              </h3>
+              <Select
+                id="new-game-first-turn"
+                value={newGameDraft.firstSide}
+                options={[
+                  {
+                    id: "own",
+                    name_en: intl.formatMessage({ id: "game.you" }),
+                  },
+                  {
+                    id: "opponent",
+                    name_en: intl.formatMessage({ id: "game.opponent" }),
+                  },
+                ]}
+                onChange={handleNewGameFirstSideChange}
+              />
+            </section>
+            {opponentList && (
+              <p className="game-view__hint">
+                <FormattedMessage id="game.newGameKeepsOpponent" />
+              </p>
+            )}
+            <div className="game-view__dialog-actions">
+              <Button type="primary" icon="new-list" onClick={startNewGame}>
+                <FormattedMessage id="game.newGameStart" />
+              </Button>
+              <Button type="text" color="dark" onClick={closeNewGame}>
+                <FormattedMessage id="misc.cancel" />
+              </Button>
+            </div>
+          </div>
+        )}
       </Dialog>
 
       <Dialog open={historyOpen} onClose={() => setHistoryOpen(false)}>

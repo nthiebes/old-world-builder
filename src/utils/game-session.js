@@ -1,4 +1,5 @@
 import { getUnitPoints } from "./points";
+import { resolveGameMap } from "./game-maps";
 import spellTypes from "./spell-types.json";
 
 export const UNIT_CATEGORIES = [
@@ -26,6 +27,15 @@ export const GAME_TYPES = [
     id: "matched-play",
     labelId: "game.type.matchedPlay",
     descriptionId: "game.typeDescription.matchedPlay",
+    rounds: 6,
+    generalBonus: 100,
+    bsbBonus: 50,
+    bannerBonus: 50,
+  },
+  {
+    id: "old-world-federation",
+    labelId: "game.type.oldWorldFederation",
+    descriptionId: "game.typeDescription.oldWorldFederation",
     rounds: 6,
     generalBonus: 100,
     bsbBonus: 50,
@@ -108,22 +118,29 @@ export const getListUnits = (list) =>
     (list?.[type] || []).map((unit) => ({ type, unit })),
   );
 
-export const createGameSession = (list) => ({
-  gameType:
-    list?.compositionRule === "battle-march"
-      ? "battle-march"
-      : "warhammer-battles",
-  round: 1,
-  activeSide: "own",
-  firstSide: "own",
-  phase: "strategy",
-  finished: false,
-  casualties: { own: {}, opponent: {} },
-  banners: { own: 0, opponent: 0 },
-  scenarioPoints: { own: 0, opponent: 0 },
-  opponentList: null,
-  history: [],
-});
+export const createGameSession = (list, options = {}) => {
+  const gameType = getGameType(
+    options.gameType ||
+      (list?.compositionRule === "battle-march"
+        ? "battle-march"
+        : "warhammer-battles"),
+  ).id;
+
+  return {
+    gameType,
+    mapId: resolveGameMap(options.mapId, gameType).id,
+    round: 1,
+    activeSide: "own",
+    firstSide: "own",
+    phase: "strategy",
+    finished: false,
+    casualties: { own: {}, opponent: {} },
+    banners: { own: 0, opponent: 0 },
+    scenarioPoints: { own: 0, opponent: 0 },
+    opponentList: null,
+    history: [],
+  };
+};
 
 export const MAX_HISTORY_ENTRIES = 50;
 
@@ -141,6 +158,7 @@ export const normalizeGameSession = (session, list) => {
     ...defaults,
     ...session,
     gameType,
+    mapId: resolveGameMap(session.mapId, gameType).id,
     round: clamp(Number(session.round) || 1, 1, rounds),
     activeSide: session.activeSide === "opponent" ? "opponent" : "own",
     firstSide: session.firstSide === "opponent" ? "opponent" : "own",
@@ -180,6 +198,7 @@ export const normalizeGameSession = (session, list) => {
 
 const cloneGameSnapshot = (session) => ({
   gameType: session.gameType,
+  mapId: session.mapId,
   round: session.round,
   activeSide: session.activeSide,
   firstSide: session.firstSide,

@@ -51,10 +51,27 @@ describe("game types and turn flow", () => {
     );
   });
 
+  test("assigns a compatible battlefield map to the selected format", () => {
+    expect(createGameSession({}).mapId).toBe("standard-open-field");
+    expect(
+      createGameSession({}, { gameType: "old-world-federation" }).mapId,
+    ).toBe("standard-open-field");
+    expect(createGameSession({}, { gameType: "battle-march" }).mapId).toBe(
+      "battle-march-field",
+    );
+    expect(
+      createGameSession(
+        {},
+        { gameType: "battle-march", mapId: "battle-march-broken-ridge" },
+      ).mapId,
+    ).toBe("battle-march-broken-ridge");
+  });
+
   test("normalizes partial or invalid sessions", () => {
     const session = normalizeGameSession(
       {
         gameType: "battle-march",
+        mapId: "standard-open-field",
         round: 99,
         phase: "unknown",
         casualties: { own: { a: { status: "dead" } } },
@@ -65,6 +82,7 @@ describe("game types and turn flow", () => {
     expect(session.round).toBe(5);
     expect(session.activeSide).toBe("own");
     expect(session.phase).toBe("strategy");
+    expect(session.mapId).toBe("battle-march-field");
     expect(session.casualties.own.a.status).toBe("dead");
     expect(session.casualties.opponent).toEqual({});
   });
@@ -493,6 +511,7 @@ describe("game history", () => {
       ...initial,
       round: 2,
       phase: "movement",
+      mapId: "standard-river-crossing",
       casualties: {
         ...initial.casualties,
         own: { a: { status: "dead", turn: 2 } },
@@ -516,6 +535,7 @@ describe("game history", () => {
     const undone = undoLastAction(withEntry);
     expect(undone.round).toBe(1);
     expect(undone.phase).toBe("strategy");
+    expect(undone.mapId).toBe("standard-open-field");
     expect(undone.casualties.own).toEqual({});
     expect(undone.history).toEqual([]);
     expect(undoLastAction(initial)).toBe(initial);

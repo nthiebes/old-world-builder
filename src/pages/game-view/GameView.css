@@ -678,6 +678,232 @@
   min-height: 44px;
 }
 
+.game-view__battlefield-meta {
+  color: var(--color-font-muted);
+}
+
+.game-view__battlefield-panel {
+  padding: 0.35rem 0.75rem;
+}
+
+.game-view__map-details > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.game-view__map-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.game-view__map-details > summary::after {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+  content: "";
+}
+
+.game-view__map-details[open] > summary::after {
+  transform: rotate(-135deg);
+}
+
+.game-view__map-summary-title {
+  font-weight: 700;
+}
+
+.game-view__map-summary-meta {
+  font-size: 0.85rem;
+  color: var(--color-font-muted);
+}
+
+.game-view__format-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.5rem;
+}
+
+.game-view__format-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem;
+  border: 2px solid var(--color-list);
+  border-radius: 4px;
+  background: var(--color-background);
+  cursor: pointer;
+}
+
+.game-view__format-option--selected {
+  border-color: var(--color-button);
+}
+
+.game-view__format-option input {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+  accent-color: var(--color-button);
+}
+
+.game-view__format-option strong {
+  display: block;
+}
+
+.game-view__format-option-description {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--color-font-muted);
+}
+
+.battlefield-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.battlefield-map {
+  flex: 0 1 12rem;
+  width: 100%;
+  min-width: 9rem;
+  max-width: 15rem;
+  margin: 0 auto;
+}
+
+.battlefield-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.battlefield-map__table {
+  fill: var(--color-background);
+  stroke: var(--color-list);
+  stroke-width: 0.6;
+}
+
+.battlefield-map__center-zone {
+  fill: none;
+  stroke: var(--color-font-muted);
+  stroke-width: 0.4;
+  stroke-dasharray: 1.6 1.6;
+  opacity: 0.8;
+}
+
+.battlefield-map__terrain {
+  stroke: var(--color-font);
+  stroke-width: 0.35;
+  fill-opacity: 0.82;
+}
+
+.battlefield-map__terrain--hill,
+.battlefield-info__swatch--hill {
+  fill: var(--color-terrain-hill);
+  background: var(--color-terrain-hill);
+}
+
+.battlefield-map__terrain--forest,
+.battlefield-info__swatch--forest {
+  fill: var(--color-terrain-forest);
+  background: var(--color-terrain-forest);
+}
+
+.battlefield-map__terrain--ruins,
+.battlefield-info__swatch--ruins {
+  fill: var(--color-terrain-ruins);
+  background: var(--color-terrain-ruins);
+}
+
+.battlefield-map__terrain--impassableLarge,
+.battlefield-info__swatch--impassableLarge,
+.battlefield-map__terrain--impassableSmall,
+.battlefield-info__swatch--impassableSmall {
+  fill: var(--color-terrain-impassable);
+  background: var(--color-terrain-impassable);
+}
+
+.battlefield-map__terrain--water,
+.battlefield-info__swatch--water {
+  fill: var(--color-terrain-water);
+  background: var(--color-terrain-water);
+}
+
+.battlefield-map__terrain--field,
+.battlefield-info__swatch--field {
+  fill: var(--color-terrain-field);
+  background: var(--color-terrain-field);
+}
+
+.battlefield-info__meta {
+  flex: 1 1 14rem;
+  min-width: 0;
+  font-size: 0.9rem;
+}
+
+.battlefield-info__meta h4 {
+  margin: 0.65rem 0 0.25rem;
+  font-size: 0.9rem;
+}
+
+.battlefield-info__table {
+  margin: 0;
+}
+
+.battlefield-info__legend,
+.battlefield-info__rules,
+.battlefield-info__references {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.battlefield-info__legend {
+  padding-left: 0;
+  list-style: none;
+}
+
+.battlefield-info__legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.15rem;
+}
+
+.battlefield-info__swatch {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border: 1px solid var(--color-font);
+  border-radius: 2px;
+}
+
+.battlefield-info__note {
+  margin-top: 0.5rem;
+  color: var(--color-font-muted);
+  font-size: 0.82rem;
+}
+
+.battlefield-info__references li {
+  margin-bottom: 0.15rem;
+}
+
+.battlefield-info__references a {
+  color: var(--color-button);
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 1279px) {
   .game-view {
     padding-bottom: 4.75rem;
