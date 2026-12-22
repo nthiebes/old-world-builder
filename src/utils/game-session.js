@@ -52,6 +52,69 @@ export const GAME_TYPES = [
   },
 ];
 
+export const OWF_TOURNAMENT_TABLES = {
+  "old-world-federation": [
+    { id: "draw", minDelta: 0, maxDelta: 300, winnerTP: 3, loserTP: 3 },
+    { id: "minor", minDelta: 301, maxDelta: 750, winnerTP: 4, loserTP: 2 },
+    {
+      id: "resounding",
+      minDelta: 751,
+      maxDelta: 1400,
+      winnerTP: 5,
+      loserTP: 1,
+    },
+    {
+      id: "crushing",
+      minDelta: 1401,
+      maxDelta: Infinity,
+      winnerTP: 6,
+      loserTP: 0,
+    },
+  ],
+  "battle-march": [
+    { id: "draw", minDelta: 0, maxDelta: 100, winnerTP: 3, loserTP: 3 },
+    { id: "minor", minDelta: 101, maxDelta: 300, winnerTP: 4, loserTP: 2 },
+    {
+      id: "resounding",
+      minDelta: 301,
+      maxDelta: 750,
+      winnerTP: 5,
+      loserTP: 1,
+    },
+    {
+      id: "crushing",
+      minDelta: 751,
+      maxDelta: Infinity,
+      winnerTP: 6,
+      loserTP: 0,
+    },
+  ],
+};
+
+export const getOwfTournamentResult = ({ gameType, difference = 0 }) => {
+  const table = OWF_TOURNAMENT_TABLES[gameType];
+  if (!table) {
+    return null;
+  }
+
+  const delta = Math.abs(Number(difference) || 0);
+  const band =
+    table.find(({ maxDelta }) => delta <= maxDelta) || table[table.length - 1];
+  const draw = band.id === "draw";
+  const ownWon = Number(difference) > 0;
+
+  return {
+    id: band.id,
+    labelId: `game.owf.result.${band.id}`,
+    delta,
+    winner: draw ? null : ownWon ? "own" : "opponent",
+    ownTP: draw ? band.winnerTP : ownWon ? band.winnerTP : band.loserTP,
+    opponentTP: draw ? band.loserTP : ownWon ? band.loserTP : band.winnerTP,
+    winnerTP: band.winnerTP,
+    loserTP: band.loserTP,
+  };
+};
+
 export const PHASES = [
   {
     id: "strategy",

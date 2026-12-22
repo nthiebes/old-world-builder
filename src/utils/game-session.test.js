@@ -7,6 +7,7 @@ import {
   createGameSession,
   getArmyCasualtySummary,
   getCasualtyPointsForRound,
+  getOwfTournamentResult,
   getPhaseReminders,
   getRoundFromTurn,
   getSectionStatusCounts,
@@ -365,6 +366,79 @@ describe("casualty points", () => {
     expect(summary.total).toBe(376);
     expect(summary.byTurn).toEqual({ 1: 200, 3: 176 });
     expect(summary.units).toEqual({ general: 200, infantry: 176 });
+  });
+});
+
+describe("OWF tournament scoring", () => {
+  test("uses the OWF delta VP bands for standard events", () => {
+    expect(
+      getOwfTournamentResult({
+        gameType: "old-world-federation",
+        difference: 0,
+      }),
+    ).toMatchObject({ id: "draw", ownTP: 3, opponentTP: 3, winner: null });
+    expect(
+      getOwfTournamentResult({
+        gameType: "old-world-federation",
+        difference: 300,
+      }),
+    ).toMatchObject({ id: "draw", ownTP: 3, opponentTP: 3 });
+    expect(
+      getOwfTournamentResult({
+        gameType: "old-world-federation",
+        difference: 301,
+      }),
+    ).toMatchObject({ id: "minor", ownTP: 4, opponentTP: 2, winner: "own" });
+    expect(
+      getOwfTournamentResult({
+        gameType: "old-world-federation",
+        difference: 750,
+      }),
+    ).toMatchObject({ id: "minor", ownTP: 4, opponentTP: 2 });
+    expect(
+      getOwfTournamentResult({
+        gameType: "old-world-federation",
+        difference: -751,
+      }),
+    ).toMatchObject({
+      id: "resounding",
+      ownTP: 1,
+      opponentTP: 5,
+      winner: "opponent",
+    });
+    expect(
+      getOwfTournamentResult({
+        gameType: "old-world-federation",
+        difference: 1401,
+      }),
+    ).toMatchObject({ id: "crushing", ownTP: 6, opponentTP: 0 });
+  });
+
+  test("uses the BattleMarch 150 delta VP bands", () => {
+    expect(
+      getOwfTournamentResult({ gameType: "battle-march", difference: 100 }),
+    ).toMatchObject({ id: "draw", ownTP: 3, opponentTP: 3 });
+    expect(
+      getOwfTournamentResult({ gameType: "battle-march", difference: 101 }),
+    ).toMatchObject({ id: "minor", ownTP: 4, opponentTP: 2 });
+    expect(
+      getOwfTournamentResult({ gameType: "battle-march", difference: 301 }),
+    ).toMatchObject({ id: "resounding", ownTP: 5, opponentTP: 1 });
+    expect(
+      getOwfTournamentResult({ gameType: "battle-march", difference: -751 }),
+    ).toMatchObject({ id: "crushing", ownTP: 0, opponentTP: 6 });
+  });
+
+  test("does not score other game types as OWF events", () => {
+    expect(
+      getOwfTournamentResult({ gameType: "matched-play", difference: 500 }),
+    ).toBeNull();
+    expect(
+      getOwfTournamentResult({
+        gameType: "warhammer-battles",
+        difference: 500,
+      }),
+    ).toBeNull();
   });
 });
 

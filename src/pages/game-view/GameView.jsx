@@ -33,6 +33,7 @@ import { updateSetting } from "../../state/settings";
 import { getGameSystems } from "../../utils/game-systems";
 import {
   GAME_TYPES,
+  OWF_TOURNAMENT_TABLES,
   PHASES,
   UNIT_CATEGORIES,
   advancePhase,
@@ -46,6 +47,7 @@ import {
   getSpellMessageId,
   getTotalTurns,
   getTurnNumber,
+  getOwfTournamentResult,
   getUnitRecordPoints,
   getVictoryPointsSummary,
   normalizeGameSession,
@@ -341,6 +343,11 @@ export const GameView = () => {
     scenarioPoints: session.scenarioPoints.opponent,
   });
   const difference = ownVictoryPoints.total - opponentVictoryPoints.total;
+  const owfResult = getOwfTournamentResult({
+    gameType: session.gameType,
+    difference,
+  });
+  const owfScale = OWF_TOURNAMENT_TABLES[session.gameType] || null;
   const ownRoundCasualties = getCasualtyPointsForRound(
     ownVictoryPoints.casualtyByTurn,
     session.round,
@@ -398,6 +405,24 @@ export const GameView = () => {
     return intl.formatMessage(
       { id: diff > 0 ? "game.score.ahead" : "game.score.behind" },
       { diff: Math.abs(diff) },
+    );
+  };
+
+  const getOwfResultText = (result) => {
+    if (!result) {
+      return "";
+    }
+    if (result.winner === null) {
+      return intl.formatMessage({ id: "game.owf.resultLine.draw" });
+    }
+    return intl.formatMessage(
+      {
+        id:
+          result.winner === "own"
+            ? "game.owf.resultLine.own"
+            : "game.owf.resultLine.opponent",
+      },
+      { result: intl.formatMessage({ id: result.labelId }) },
     );
   };
 
@@ -935,6 +960,18 @@ export const GameView = () => {
         battleSummary.opponent.total
       } ${intl.formatMessage({ id: "app.points" })}`,
       getDifferenceText(battleSummary.difference),
+      ...(owfResult
+        ? [
+            intl.formatMessage(
+              { id: "game.summary.owfResult" },
+              {
+                result: getOwfResultText(owfResult),
+                own: owfResult.ownTP,
+                opponent: owfResult.opponentTP,
+              },
+            ),
+          ]
+        : []),
       "",
       intl.formatMessage({ id: "game.summary.byRound" }),
       ...battleSummary.rounds.map(({ round, own, opponent }) =>
@@ -1691,6 +1728,19 @@ export const GameView = () => {
                         }}
                       />
                     </span>
+                    {owfResult && (
+                      <span className="game-view__scorebar-owf">
+                        {getOwfResultText(owfResult)}
+                        {" · "}
+                        <FormattedMessage
+                          id="game.owf.pointsLine"
+                          values={{
+                            own: owfResult.ownTP,
+                            opponent: owfResult.opponentTP,
+                          }}
+                        />
+                      </span>
+                    )}
                   </span>
                   <span className="game-view__scorebar-team">
                     <FormattedMessage id="game.opponent" />{" "}
@@ -1699,6 +1749,23 @@ export const GameView = () => {
                 </button>
                 {scoreDetailsOpen && (
                   <div className="game-view__score-details">
+                    {owfResult && (
+                      <div className="game-view__owf-result">
+                        <span className="game-view__owf-result-label">
+                          <FormattedMessage id="game.owf.tournamentResult" />
+                        </span>
+                        <strong>{getOwfResultText(owfResult)}</strong>
+                        <span>
+                          <FormattedMessage
+                            id="game.owf.pointsLine"
+                            values={{
+                              own: owfResult.ownTP,
+                              opponent: owfResult.opponentTP,
+                            }}
+                          />
+                        </span>
+                      </div>
+                    )}
                     <div className="game-view__score-grid">
                       {renderVictoryPointsCard({
                         side: "own",
@@ -1711,6 +1778,37 @@ export const GameView = () => {
                         summary: opponentVictoryPoints,
                       })}
                     </div>
+                    {owfScale && (
+                      <details className="game-view__owf-scale">
+                        <summary>
+                          <FormattedMessage id="game.owf.scale" />
+                        </summary>
+                        <ul>
+                          {owfScale.map(
+                            ({ id, minDelta, maxDelta, winnerTP, loserTP }) => (
+                              <li key={id}>
+                                <FormattedMessage
+                                  id={
+                                    Number.isFinite(maxDelta)
+                                      ? "game.owf.band"
+                                      : "game.owf.bandOpen"
+                                  }
+                                  values={{
+                                    result: intl.formatMessage({
+                                      id: `game.owf.result.${id}`,
+                                    }),
+                                    min: minDelta,
+                                    max: maxDelta,
+                                    winner: winnerTP,
+                                    loser: loserTP,
+                                  }}
+                                />
+                              </li>
+                            ),
+                          )}
+                        </ul>
+                      </details>
+                    )}
                   </div>
                 )}
               </>
@@ -1896,6 +1994,22 @@ export const GameView = () => {
                 }}
               />
             </p>
+            {owfResult && (
+              <p className="game-view__owf-summary">
+                <strong>
+                  <FormattedMessage id="game.owf.tournamentResult" />:
+                </strong>{" "}
+                {getOwfResultText(owfResult)}
+                {" · "}
+                <FormattedMessage
+                  id="game.owf.pointsLine"
+                  values={{
+                    own: owfResult.ownTP,
+                    opponent: owfResult.opponentTP,
+                  }}
+                />
+              </p>
+            )}
             <div className="game-view__score-grid">
               <div className="game-view__score-card">
                 <h3>

@@ -18,3 +18,4 @@ Fork decisions, following the same ADR style as the PexegoUva News Digest:
 - [ADR 0014 — Game view sessions, opponent lists and casualty tracking](0014-game-view-session-and-casualty-tracking.md)
 - [ADR 0015 — Game view hierarchy, undo and table mode](0015-game-view-hierarchy-undo-and-table-mode.md)
 - [ADR 0016 — Game formats and battlefield maps](0016-game-formats-and-battlefield-maps.md)
+- [ADR 0017 — Old World Federation tournament scoring](0017-old-world-federation-tournament-scoring.md)
