@@ -2052,6 +2052,16 @@
         },
         "hordes-of-chaos": {
           "category": "characters"
+        },
+        "ruinous-cults-bm": {
+          "category": "characters",
+          "notes": {
+            "name_en": "1 Exalted Sorcerer",
+            "name_cn": "1 至尊法师",
+            "name_de": "1 Erhabener Hexer",
+            "name_es": "1 Exalted Sorcerer",
+            "name_fr": "1 Sorcier Exalté"
+          }
         }
       },
       "command": [
@@ -2098,6 +2108,72 @@
           "points": 0,
           "active": true,
           "alwaysActive": true,
+          "armyComposition": ["warriors-of-chaos", "wolves-of-the-sea", "heralds-of-darkness", "hordes-of-chaos"],
+          "options": [
+            {
+              "name_en": "Mark of Chaos Undivided",
+              "name_cn": "混沌无分之印",
+              "name_de": "Mal des Ungeteilten Chaos",
+              "name_es": "Mark of Chaos Undivided",
+              "name_fr": "Marque du Chaos Universel",
+              "points": 0,
+              "active": true,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Nurgle",
+              "name_cn": "纳垢之印",
+              "name_de": "Mal des Nurgle",
+              "name_es": "Mark of Nurgle",
+              "name_fr": "Marque de Nurgle",
+              "points": 10,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Slaanesh",
+              "name_cn": "色孽之印",
+              "name_de": "Mal des Slaanesh",
+              "name_es": "Mark of Slaanesh",
+              "name_fr": "Marque de Slaanesh",
+              "points": 10,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Tzeentch",
+              "name_cn": "奸奇之印",
+              "name_de": "Mal des Tzeentch",
+              "name_es": "Mark of Tzeentch",
+              "name_fr": "Marque de Tzeentch",
+              "points": 10,
+              "perModel": true,
+              "exclusive": true
+            }
+          ]
+        },
+        {
+          "name_en": "Mark of Chaos",
+          "name_cn": "混沌之印",
+          "name_de": "Mal des Chaos",
+          "name_es": "Mark of Chaos",
+          "name_fr": "Marque du Chaos",
+          "name_it": "Mark of Chaos",
+          "name_pl": "Mark of Chaos",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "armyComposition": ["ruinous-cults-bm"],
+          "notes": {
+            "name_en": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_cn": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_de": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_es": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_fr": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_it": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_pl": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided."
+          },
           "options": [
             {
               "name_en": "Mark of Chaos Undivided",
@@ -2312,6 +2388,20 @@
       "name_fr": "Aspirant Champion",
       "id": "aspiring-champion",
       "points": 70,
+      "armyComposition": {
+        "warriors-of-chaos": {
+          "category": "characters"
+        },
+        "wolves-of-the-sea": {
+          "category": "characters"
+        },
+        "heralds-of-darkness": {
+          "category": "characters"
+        },
+        "hordes-of-chaos": {
+          "category": "characters"
+        }
+      },
       "command": [
         {
           "name_en": "General",
@@ -2748,6 +2838,16 @@
       "armyComposition": {
         "wolves-of-the-sea": {
           "category": "characters"
+        },
+        "ruinous-cults-bm": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-2 per army",
+            "name_cn": "0-2 per army",
+            "name_de": "0-2 per army",
+            "name_es": "0-2 per army",
+            "name_fr": "0-2 per army"
+          }
         }
       },
       "command": [
@@ -2884,6 +2984,82 @@
           "points": 0,
           "active": true,
           "alwaysActive": true,
+          "armyComposition": ["warriors-of-chaos", "wolves-of-the-sea", "heralds-of-darkness", "hordes-of-chaos"],
+          "options": [
+            {
+              "name_en": "Mark of Chaos Undivided",
+              "name_cn": "混沌无分之印",
+              "name_de": "Mal des Ungeteilten Chaos",
+              "name_es": "Mark of Chaos Undivided",
+              "name_fr": "Marque du Chaos Universel",
+              "points": 0,
+              "active": true,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Khorne",
+              "name_cn": "恐虐之印",
+              "name_de": "Mal des Khorne",
+              "name_es": "Mark of Khorne",
+              "name_fr": "Marque de Khorne",
+              "points": 10,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Nurgle",
+              "name_cn": "纳垢之印",
+              "name_de": "Mal des Nurgle",
+              "name_es": "Mark of Nurgle",
+              "name_fr": "Marque de Nurgle",
+              "points": 10,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Slaanesh",
+              "name_cn": "色孽之印",
+              "name_de": "Mal des Slaanesh",
+              "name_es": "Mark of Slaanesh",
+              "name_fr": "Marque de Slaanesh",
+              "points": 10,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Tzeentch",
+              "name_cn": "奸奇之印",
+              "name_de": "Mal des Tzeentch",
+              "name_es": "Mark of Tzeentch",
+              "name_fr": "Marque de Tzeentch",
+              "points": 10,
+              "perModel": true,
+              "exclusive": true
+            }
+          ]
+        },
+        {
+          "name_en": "Mark of Chaos",
+          "name_cn": "混沌之印",
+          "name_de": "Mal des Chaos",
+          "name_es": "Mark of Chaos",
+          "name_fr": "Marque du Chaos",
+          "name_it": "Mark of Chaos",
+          "name_pl": "Mark of Chaos",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "armyComposition": ["ruinous-cults-bm"],
+          "notes": {
+            "name_en": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_cn": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_de": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_es": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_fr": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_it": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_pl": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided."
+          },
           "options": [
             {
               "name_en": "Mark of Chaos Undivided",
@@ -4610,6 +4786,16 @@
         },
         "hordes-of-chaos": {
           "category": "core"
+        },
+        "ruinous-cults-bm": {
+          "category": "core",
+          "notes": {
+            "name_en": "1+ unit of Chaos Marauders",
+            "name_cn": "1+ unit of Chaos Marauders",
+            "name_de": "1+ Einheit Chaosbarbaren",
+            "name_es": "1+ unit of Chaos Marauders",
+            "name_fr": "1+ unité de Maraudeurs du Chaos"
+          }
         }
       },
       "command": [
@@ -4720,6 +4906,7 @@
           "points": 0,
           "active": true,
           "alwaysActive": true,
+          "armyComposition": ["warriors-of-chaos", "wolves-of-the-sea", "heralds-of-darkness", "hordes-of-chaos"],
           "options": [
             {
               "name_en": "None",
@@ -4768,6 +4955,70 @@
               "name_de": "Cult of the Fell Raptor",
               "name_es": "Cult of the Fell Raptor",
               "name_fr": "Le Culte du Rapace Néfaste",
+              "points": 1,
+              "perModel": true,
+              "exclusive": true
+            }
+          ]
+        },
+        {
+          "name_en": "Chaotic Cult",
+          "name_cn": "混沌教派",
+          "name_de": "Chaotic Cult",
+          "name_es": "Chaotic Cult",
+          "name_fr": "Culte Chaotique",
+          "name_it": "Chaotic Cult",
+          "name_pl": "Chaotic Cult",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "armyComposition": ["ruinous-cults-bm"],
+          "notes": {
+            "name_en": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_cn": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_de": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_es": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_fr": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_it": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_pl": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided."
+          },
+          "options": [
+            {
+              "name_en": "Cult of the Bloodied Hound (Khorne)",
+              "name_cn": "血犬教派 (Khorne)",
+              "name_de": "Cult of the Bloodied Hound (Khorne)",
+              "name_es": "Cult of the Bloodied Hound (Khorne)",
+              "name_fr": "Le Culte du Chien Sanguinaire (Khorne)",
+              "points": 1,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Cult of the Carrion Crow (Nurgle)",
+              "name_cn": "腐鸦教派 (Nurgle)",
+              "name_de": "Cult of the Carrion Crow (Nurgle)",
+              "name_es": "Cult of the Carrion Crow (Nurgle)",
+              "name_fr": "Le Culte de la Corneille Noire (Nurgle)",
+              "points": 1,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Cult of the Slithering Serpent (Slaanesh)",
+              "name_cn": "游蛇教派 (Slaanesh)",
+              "name_de": "Cult of the Slithering Serpent (Slaanesh)",
+              "name_es": "Cult of the Slithering Serpent (Slaanesh)",
+              "name_fr": "Le Culte du Serpent Sinueux (Slaanesh)",
+              "points": 1,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Cult of the Fell Raptor (Tzeentch)",
+              "name_cn": "邪鹰教派 (Tzeentch)",
+              "name_de": "Cult of the Fell Raptor (Tzeentch)",
+              "name_es": "Cult of the Fell Raptor (Tzeentch)",
+              "name_fr": "Le Culte du Rapace Néfaste (Tzeentch)",
               "points": 1,
               "perModel": true,
               "exclusive": true
@@ -4915,6 +5166,9 @@
         },
         "hordes-of-chaos": {
           "category": "special"
+        },
+        "ruinous-cults-bm": {
+          "category": "core"
         }
       },
       "command": [
@@ -5033,6 +5287,7 @@
           "points": 0,
           "active": true,
           "alwaysActive": true,
+          "armyComposition": ["warriors-of-chaos", "wolves-of-the-sea", "heralds-of-darkness", "hordes-of-chaos"],
           "options": [
             {
               "name_en": "None",
@@ -5081,6 +5336,70 @@
               "name_de": "Cult of the Fell Raptor",
               "name_es": "Cult of the Fell Raptor",
               "name_fr": "Le Culte du Rapace Néfaste",
+              "points": 1,
+              "perModel": true,
+              "exclusive": true
+            }
+          ]
+        },
+        {
+          "name_en": "Chaotic Cult",
+          "name_cn": "混沌教派",
+          "name_de": "Chaotic Cult",
+          "name_es": "Chaotic Cult",
+          "name_fr": "Culte Chaotique",
+          "name_it": "Chaotic Cult",
+          "name_pl": "Chaotic Cult",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "armyComposition": ["ruinous-cults-bm"],
+          "notes": {
+            "name_en": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_cn": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_de": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_es": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_fr": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_it": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_pl": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided."
+          },
+          "options": [
+            {
+              "name_en": "Cult of the Bloodied Hound (Khorne)",
+              "name_cn": "血犬教派 (Khorne)",
+              "name_de": "Cult of the Bloodied Hound (Khorne)",
+              "name_es": "Cult of the Bloodied Hound (Khorne)",
+              "name_fr": "Le Culte du Chien Sanguinaire (Khorne)",
+              "points": 1,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Cult of the Carrion Crow (Nurgle)",
+              "name_cn": "腐鸦教派 (Nurgle)",
+              "name_de": "Cult of the Carrion Crow (Nurgle)",
+              "name_es": "Cult of the Carrion Crow (Nurgle)",
+              "name_fr": "Le Culte de la Corneille Noire (Nurgle)",
+              "points": 1,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Cult of the Slithering Serpent (Slaanesh)",
+              "name_cn": "游蛇教派 (Slaanesh)",
+              "name_de": "Cult of the Slithering Serpent (Slaanesh)",
+              "name_es": "Cult of the Slithering Serpent (Slaanesh)",
+              "name_fr": "Le Culte du Serpent Sinueux (Slaanesh)",
+              "points": 1,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Cult of the Fell Raptor (Tzeentch)",
+              "name_cn": "邪鹰教派 (Tzeentch)",
+              "name_de": "Cult of the Fell Raptor (Tzeentch)",
+              "name_es": "Cult of the Fell Raptor (Tzeentch)",
+              "name_fr": "Le Culte du Rapace Néfaste (Tzeentch)",
               "points": 1,
               "perModel": true,
               "exclusive": true
@@ -5211,6 +5530,9 @@
           "category": "core"
         },
         "hordes-of-chaos": {
+          "category": "core"
+        },
+        "ruinous-cults-bm": {
           "category": "core"
         }
       },
@@ -5421,6 +5743,9 @@
       "armyComposition": {
         "wolves-of-the-sea": {
           "category": "core"
+        },
+        "ruinous-cults-bm": {
+          "category": "special"
         }
       },
       "command": [
@@ -5578,7 +5903,7 @@
       "name_de": "Chaos-Streitwagen",
       "name_es": "Chaos Chariot",
       "name_fr": "Char du Chaos",
-      "id": "chaos-chariot",
+      "id": "chaos-chariot-core",
       "points": 110,
       "command": [],
       "armyComposition": {
@@ -6699,6 +7024,20 @@
       "id": "chaos-chariot",
       "points": 110,
       "command": [],
+      "armyComposition": {
+        "warriors-of-chaos": {
+          "category": "special"
+        },
+        "wolves-of-the-sea": {
+          "category": "special"
+        },
+        "heralds-of-darkness": {
+          "category": "special"
+        },
+        "hordes-of-chaos": {
+          "category": "special"
+        }
+      },
       "equipment": [
         {
           "name_en": "Hand weapons, Halberds",
@@ -6801,6 +7140,9 @@
         },
         "wolves-of-the-sea": {
           "category": "rare"
+        },
+        "ruinous-cults-bm": {
+          "category": "rare"
         }
       },
       "command": [
@@ -6873,60 +7215,145 @@
       ],
       "options": [
         {
-          "name_en": "Mark of Chaos Undivided",
-          "name_cn": "混沌无分之印",
-          "name_de": "Mal des Ungeteilten Chaos",
-          "name_es": "Mark of Chaos Undivided",
-          "name_fr": "Marque du Chaos Universel",
+          "name_en": "Mark of Chaos",
+          "name_cn": "混沌之印",
+          "name_de": "Mal des Chaos",
+          "name_es": "Mark of Chaos",
+          "name_fr": "Marque du Chaos",
+          "name_it": "Mark of Chaos",
+          "name_pl": "Mark of Chaos",
           "points": 0,
           "active": true,
-          "minimum": 0,
-          "maximum": 0,
-          "perModel": true
+          "alwaysActive": true,
+          "armyComposition": ["warriors-of-chaos", "wolves-of-the-sea", "heralds-of-darkness", "hordes-of-chaos"],
+          "options": [
+            {
+              "name_en": "Mark of Chaos Undivided",
+              "name_cn": "混沌无分之印",
+              "name_de": "Mal des Ungeteilten Chaos",
+              "name_es": "Mark of Chaos Undivided",
+              "name_fr": "Marque du Chaos Universel",
+              "points": 0,
+              "active": true,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Khorne",
+              "name_cn": "恐虐之印",
+              "name_de": "Mal des Khorne",
+              "name_es": "Mark of Khorne",
+              "name_fr": "Marque de Khorne",
+              "points": 3,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Nurgle",
+              "name_cn": "纳垢之印",
+              "name_de": "Mal des Nurgle",
+              "name_es": "Mark of Nurgle",
+              "name_fr": "Marque de Nurgle",
+              "points": 3,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Slaanesh",
+              "name_cn": "色孽之印",
+              "name_de": "Mal des Slaanesh",
+              "name_es": "Mark of Slaanesh",
+              "name_fr": "Marque de Slaanesh",
+              "points": 3,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Tzeentch",
+              "name_cn": "奸奇之印",
+              "name_de": "Mal des Tzeentch",
+              "name_es": "Mark of Tzeentch",
+              "name_fr": "Marque de Tzeentch",
+              "points": 3,
+              "perModel": true,
+              "exclusive": true
+            }
+          ]
         },
         {
-          "name_en": "Mark of Khorne",
-          "name_cn": "恐虐之印",
-          "name_de": "Mal des Khorne",
-          "name_es": "Mark of Khorne",
-          "name_fr": "Marque de Khorne",
-          "points": 3,
-          "minimum": 0,
-          "maximum": 0,
-          "perModel": true
-        },
-        {
-          "name_en": "Mark of Nurgle",
-          "name_cn": "纳垢之印",
-          "name_de": "Mal des Nurgle",
-          "name_es": "Mark of Nurgle",
-          "name_fr": "Marque de Nurgle",
-          "points": 3,
-          "minimum": 0,
-          "maximum": 0,
-          "perModel": true
-        },
-        {
-          "name_en": "Mark of Slaanesh",
-          "name_cn": "色孽之印",
-          "name_de": "Mal des Slaanesh",
-          "name_es": "Mark of Slaanesh",
-          "name_fr": "Marque de Slaanesh",
-          "points": 3,
-          "minimum": 0,
-          "maximum": 0,
-          "perModel": true
-        },
-        {
-          "name_en": "Mark of Tzeentch",
-          "name_cn": "奸奇之印",
-          "name_de": "Mal des Tzeentch",
-          "name_es": "Mark of Tzeentch",
-          "name_fr": "Marque de Tzeentch",
-          "points": 3,
-          "minimum": 0,
-          "maximum": 0,
-          "perModel": true
+          "name_en": "Mark of Chaos",
+          "name_cn": "混沌之印",
+          "name_de": "Mal des Chaos",
+          "name_es": "Mark of Chaos",
+          "name_fr": "Marque du Chaos",
+          "name_it": "Mark of Chaos",
+          "name_pl": "Mark of Chaos",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "armyComposition": ["ruinous-cults-bm"],
+          "notes": {
+            "name_en": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_cn": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_de": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_es": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_fr": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_it": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided.",
+            "name_pl": "All units in a Ruinous Cult army able to have a Mark of Chaos or a Chaotic Cult must worship the same God, or have the Mark of Chaos Undivided."
+          },
+          "options": [
+            {
+              "name_en": "Mark of Chaos Undivided",
+              "name_cn": "混沌无分之印",
+              "name_de": "Mal des Ungeteilten Chaos",
+              "name_es": "Mark of Chaos Undivided",
+              "name_fr": "Marque du Chaos Universel",
+              "points": 0,
+              "active": true,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Khorne",
+              "name_cn": "恐虐之印",
+              "name_de": "Mal des Khorne",
+              "name_es": "Mark of Khorne",
+              "name_fr": "Marque de Khorne",
+              "points": 3,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Nurgle",
+              "name_cn": "纳垢之印",
+              "name_de": "Mal des Nurgle",
+              "name_es": "Mark of Nurgle",
+              "name_fr": "Marque de Nurgle",
+              "points": 3,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Slaanesh",
+              "name_cn": "色孽之印",
+              "name_de": "Mal des Slaanesh",
+              "name_es": "Mark of Slaanesh",
+              "name_fr": "Marque de Slaanesh",
+              "points": 3,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Tzeentch",
+              "name_cn": "奸奇之印",
+              "name_de": "Mal des Tzeentch",
+              "name_es": "Mark of Tzeentch",
+              "name_fr": "Marque de Tzeentch",
+              "points": 3,
+              "perModel": true,
+              "exclusive": true
+            }
+          ]
         }
       ],
       "mounts": [],
@@ -6956,6 +7383,16 @@
         },
         "wolves-of-the-sea": {
           "category": "rare"
+        },
+        "ruinous-cults-bm": {
+          "category": "special",
+          "notes": {
+            "name_en": "0-1 unit of Chaos Trolls",
+            "name_cn": "0-1 unit of Chaos Trolls",
+            "name_de": "0-1 Einheit Chaostrolle",
+            "name_es": "0-1 unit of Chaos Trolls",
+            "name_fr": "0-1 unité de Trolls du Chaos"
+          }
         }
       },
       "command": [],
@@ -7037,6 +7474,9 @@
           "category": "special"
         },
         "hordes-of-chaos": {
+          "category": "rare"
+        },
+        "ruinous-cults-bm": {
           "category": "rare"
         }
       },
@@ -7795,6 +8235,20 @@
       "id": "chaos-giant",
       "points": 200,
       "command": [],
+      "armyComposition": {
+        "warriors-of-chaos": {
+          "category": "rare"
+        },
+        "wolves-of-the-sea": {
+          "category": "rare"
+        },
+        "heralds-of-darkness": {
+          "category": "rare"
+        },
+        "hordes-of-chaos": {
+          "category": "rare"
+        }
+      },
       "equipment": [
         {
           "name_en": "Giant's club",

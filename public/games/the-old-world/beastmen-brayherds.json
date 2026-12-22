@@ -252,6 +252,17 @@
       "name_fr": "Wargor",
       "id": "wargor",
       "points": 55,
+      "armyComposition": {
+        "beastmen-brayherds": {
+          "category": "characters"
+        },
+        "minotaur-blood-herd": {
+          "category": "characters"
+        },
+        "wild-herd": {
+          "category": "characters"
+        }
+      },
       "command": [
         {
           "name_en": "General",
@@ -726,6 +737,15 @@
         "wild-herd": {
           "category": "characters",
           "lores": ["daemonology", "dark-magic", "elementalism", "primal-magic"]
+        },
+        "centigor-warherds-bm": {
+          "category": "characters",
+          "lores": ["daemonology", "dark-magic", "elementalism", "primal-magic"],
+          "notes": {
+            "name_en": "0-1 Bray-Shaman per army",
+            "name_de": "0-1 Schamane pro armee",
+            "name_fr": "0-1 Braillechamane par armée"
+          }
         }
       },
       "command": [
@@ -736,7 +756,7 @@
           "name_fr": "Général",
           "name_es": "General",
           "points": 0,
-          "armyComposition": ["beastmen-brayherds", "wild-herd"]
+          "armyComposition": ["beastmen-brayherds", "wild-herd", "centigor-warherds-bm"]
         }
       ],
       "equipment": [
@@ -867,7 +887,7 @@
           ],
           "selected": [],
           "maxPoints": 50,
-          "armyComposition": ["beastmen-brayherds", "minotaur-blood-herd"]
+          "armyComposition": ["beastmen-brayherds", "minotaur-blood-herd", "centigor-warherds-bm"]
         },
         {
           "name_en": "Magic Items",
@@ -895,7 +915,7 @@
           "types": ["chaos-mutation"],
           "selected": [],
           "maxPoints": 50,
-          "armyComposition": ["beastmen-brayherds", "minotaur-blood-herd"]
+          "armyComposition": ["beastmen-brayherds", "minotaur-blood-herd", "centigor-warherds-bm"]
         },
         {
           "name_en": "Chaos Mutations",
@@ -1319,6 +1339,25 @@
       "id": "warhoof",
       "points": 75,
       "magicItemsArmy": "beastmen-brayherds",
+      "armyComposition": {
+        "beastmen-brayherds": {
+          "category": "characters"
+        },
+        "minotaur-blood-herd": {
+          "category": "characters"
+        },
+        "wild-herd": {
+          "category": "characters"
+        },
+        "centigor-warherds-bm": {
+          "category":"characters",
+          "notes": {
+            "name_en": "1+ Warhoof",
+            "name_de": "1+ Kriegshuf",
+            "name_fr": "1+ Sabot-guerrier"
+          }
+        }
+      },
       "command": [
         {
           "name_en": "General",
@@ -1327,7 +1366,19 @@
           "name_fr": "Général",
           "name_es": "General",
           "points": 0,
-          "armyComposition": ["beastmen-brayherds", "wild-herd"]
+          "armyComposition": ["beastmen-brayherds", "wild-herd", "centigor-warherds-bm"]
+        },
+        {
+          "name_en": "Battle Standard Bearer",
+          "name_cn": "战旗手",
+          "name_de": "Armeestandartenträger",
+          "name_fr": "Porteur de la Grande Bannière",
+          "points": 25,
+          "armyComposition": "centigor-warherds-bm",
+          "magic": {
+            "types": ["banner"],
+            "maxPoints": 0
+          }
         }
       ],
       "equipment": [
@@ -1434,6 +1485,37 @@
           "maximum": 0,
           "name_fr": "Embusqueurs",
           "armyComposition": "wild-herd"
+        },
+        {
+          "name_en": "Furious Charge, Impetuous",
+          "name_cn": "Furious Charge, Impetuous",
+          "name_de": "Furious Charge, Impetuous",
+          "name_fr": "Furious Charge, Impetuous",
+          "points": 0,
+          "armyComposition": "centigor-warherds-bm",
+          "notes": {
+            "name_en": "Replaces Drunken",
+            "name_cn": "Replaces Drunken",
+            "name_de": "Replaces Drunken",
+            "name_es": "Replaces Drunken",
+            "name_fr": "Replaces Drunken"
+          },
+          "options": [
+            {
+              "name_en": "Hatred (all enemies)",
+              "name_cn": "Hatred (all enemies)",
+              "name_de": "Hatred (all enemies)",
+              "name_fr": "Hatred (all enemies)",
+              "points": 0,
+              "notes": {
+                "name_en": "0-1 per army",
+                "name_cn": "0-1 per army",
+                "name_de": "0-1 per army",
+                "name_es": "0-1 per army",
+                "name_fr": "0-1 per army"
+              }
+            }
+          ]
         }
       ],
       "mounts": [],
@@ -1446,7 +1528,7 @@
           "types": ["enchanted-item", "talisman", "armor", "weapon"],
           "selected": [],
           "maxPoints": 50,
-          "armyComposition": ["beastmen-brayherds", "minotaur-blood-herd"]
+          "armyComposition": ["beastmen-brayherds", "minotaur-blood-herd", "centigor-warherds-bm"]
         },
         {
           "name_en": "Magic Items",
@@ -1466,7 +1548,7 @@
           "types": ["chaos-mutation"],
           "selected": [],
           "maxPoints": 50,
-          "armyComposition": ["beastmen-brayherds", "minotaur-blood-herd"]
+          "armyComposition": ["beastmen-brayherds", "minotaur-blood-herd", "centigor-warherds-bm"]
         },
         {
           "name_en": "Chaos Mutations",
@@ -1567,7 +1649,7 @@
           "name_fr": "Général",
           "name_es": "General",
           "points": 0,
-          "armyComposition": ["beastmen-brayherds", "wild-herd"]
+          "armyComposition": ["beastmen-brayherds", "wild-herd", "centigor-warherds-bm"]
         }
       ],
       "equipment": [
@@ -1609,7 +1691,7 @@
           "name_fr": "Général",
           "name_es": "General",
           "points": 0,
-          "armyComposition": ["beastmen-brayherds", "wild-herd"]
+          "armyComposition": ["beastmen-brayherds", "wild-herd", "centigor-warherds-bm"]
         }
       ],
       "equipment": [
@@ -1720,7 +1802,7 @@
           "types": ["enchanted-item", "talisman", "armor", "weapon"],
           "selected": [],
           "maxPoints": 100,
-          "armyComposition": ["beastmen-brayherds", "minotaur-blood-herd"]
+          "armyComposition": ["beastmen-brayherds", "minotaur-blood-herd", "centigor-warherds-bm"]
         },
         {
           "name_en": "Magic Items",
@@ -1742,7 +1824,7 @@
           "types": ["chaos-mutation", "gift-of-chaos"],
           "selected": [],
           "maxPoints": 50,
-          "armyComposition": ["beastmen-brayherds", "minotaur-blood-herd"]
+          "armyComposition": ["beastmen-brayherds", "minotaur-blood-herd", "centigor-warherds-bm"]
         },
         {
           "name_en": "Chaos Mutations, Gifts of Chaos",
@@ -2329,6 +2411,17 @@
       "points": 5,
       "minimum": 10,
       "maximum": 0,
+      "armyComposition": {
+        "beastmen-brayherds": {
+          "category": "core"
+        },
+        "minotaur-blood-herd": {
+          "category": "core"
+        },
+        "wild-herd": {
+          "category": "core"
+        }
+      },
       "command": [
         {
           "name_en": "Half-horn (champion)",
@@ -2607,6 +2700,9 @@
         },
         "wild-herd": {
           "category": "core"
+        },
+        "centigor-warherds-bm": {
+          "category": "special"
         }
       },
       "equipment": [
@@ -2842,6 +2938,9 @@
             "name_de": "0-1 Tuskgor-Streitwagen pro 1.000 Punkte",
             "name_fr": "0-1 Char à Sangleboucs par tranche de 1000 points"
           }
+        },
+        "centigor-warherds-bm": {
+          "category": "special"
         }
       },
       "command": [],
@@ -3168,6 +3267,17 @@
       "minimum": 5,
       "maximum": 0,
       "command": [],
+      "armyComposition": {
+        "beastmen-brayherds": {
+          "category": "special"
+        },
+        "minotaur-blood-herd": {
+          "category": "special"
+        },
+        "wild-herd": {
+          "category": "special"
+        }
+      },
       "equipment": [
         {
           "name_en": "Hand weapons (claws)",
@@ -3351,6 +3461,14 @@
             "name_de": "0-1 Cockatrice oder Preyton pro 1.000 Punkte",
             "name_fr": "0-1 Cockatrice ou Preyton par tranche de 1000 points"
           }
+        },
+        "centigor-warherds-bm": {
+          "category": "special",
+          "notes": {
+            "name_en": "0-1 Cockatrice or Preyton",
+            "name_de": "0-1 Cockatrice oder Preyton",
+            "name_fr": "0-1 Cockatrice ou Preyton"
+          }
         }
       },
       "command": [],
@@ -3408,14 +3526,28 @@
     {
       "name_en": "Centigor Herd",
       "name_cn": "人马兽群",
-      "name_de": "Centigor Herd",
-      "name_es": "Zentigor-Herde",
+      "name_de": "Zentigor-Herde",
+      "name_es": "Centigor Herd",
       "name_fr": "Harde de Centigor",
       "id": "centigor-herds",
       "points": 17,
       "minimum": 5,
       "maximum": 0,
       "magicItemsArmy": "beastmen-brayherds",
+      "armyComposition": {
+        "beastmen-brayherds": {
+          "category": "special"
+        },
+        "minotaur-blood-herd": {
+          "category": "special"
+        },
+        "wild-herd": {
+          "category": "special"
+        },
+        "centigor-warherds-bm": {
+          "category": "core"
+        }
+      },
       "command": [
         {
           "name_en": "Gorehoof (champion)",
@@ -3563,6 +3695,37 @@
           },
           "name_fr": "Les Fils de Ghorros",
           "name_de": "Die Söhne des Ghorros"
+        },
+        {
+          "name_en": "Furious Charge, Impetuous",
+          "name_cn": "Furious Charge, Impetuous",
+          "name_de": "Furious Charge, Impetuous",
+          "name_fr": "Furious Charge, Impetuous",
+          "points": 0,
+          "armyComposition": "centigor-warherds-bm",
+          "notes": {
+            "name_en": "Replaces Drunken",
+            "name_cn": "Replaces Drunken",
+            "name_de": "Replaces Drunken",
+            "name_es": "Replaces Drunken",
+            "name_fr": "Replaces Drunken"
+          },
+          "options": [
+            {
+              "name_en": "Hatred (all enemies)",
+              "name_cn": "Hatred (all enemies)",
+              "name_de": "Hatred (all enemies)",
+              "name_fr": "Hatred (all enemies)",
+              "points": 0,
+              "notes": {
+                "name_en": "0-1 per army",
+                "name_cn": "0-1 per army",
+                "name_de": "0-1 per army",
+                "name_es": "0-1 per army",
+                "name_fr": "0-1 per army"
+              }
+            }
+          ]
         }
       ],
       "mounts": [],
@@ -4113,6 +4276,14 @@
             "name_de": "0-1 Cockatrice oder Preyton pro 1.000 Punkte",
             "name_fr": "0-1 Cockatrice ou Preyton par tranche de 1000 points"
           }
+        },
+        "centigor-warherds-bm": {
+          "category": "special",
+          "notes": {
+            "name_en": "0-1 Cockatrice or Preyton",
+            "name_de": "0-1 Cockatrice oder Preyton",
+            "name_fr": "0-1 Cockatrice ou Preyton"
+          }
         }
       },
       "equipment": [
@@ -4500,9 +4671,20 @@
       "name_de": "Chaosriese",
       "name_es": "Chaos Giant",
       "name_fr": "Géant du Chaos",
-      "id": "chaos-giant-",
+      "id": "chaos-giant",
       "points": 200,
       "command": [],
+      "armyComposition": {
+        "beastmen-brayherds": {
+          "category": "rare"
+        },
+        "minotaur-blood-herd": {
+          "category": "rare"
+        },
+        "wild-herd": {
+          "category": "rare"
+        }
+      },
       "equipment": [
         {
           "name_en": "Giant's club",
@@ -4687,6 +4869,9 @@
           "category": "rare"
         },
         "wild-herd": {
+          "category": "rare"
+        },
+        "centigor-warherds-bm": {
           "category": "rare"
         }
       },

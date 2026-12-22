@@ -56,7 +56,8 @@
         "knightly-order-white-wolf",
         "knightly-order-blazing-sun",
         "knightly-order-morr",
-        "knightly-order-fiery-heart"
+        "knightly-order-fiery-heart",
+        "witchfinders-crusade-bm"
       ],
       "allies": [
         {
@@ -97,6 +98,10 @@
         {
           "army": "empire-of-man",
           "armyComposition": "knightly-order-fiery-heart"
+        },
+        {
+          "army": "empire-of-man",
+          "armyComposition": "witchfinders-crusade-bm"
         }
       ],
       "mercenaries": {
@@ -140,6 +145,16 @@
               "inner-circle-knights-white-wolf"
             ]
           }
+        ],
+        "witchfinders-crusade-bm": [
+          {
+            "army": "empire-of-man",
+            "units": ["imperial-ogres"]
+          },
+          {
+            "army": "dwarfen-mountain-holds",
+            "units": ["prince-ulther's-dragon-company"]
+          }
         ]
       }
     },
@@ -155,7 +170,8 @@
       "armyComposition": [
         "orc-and-goblin-tribes",
         "nomadic-waaagh",
-        "troll-horde"
+        "troll-horde",
+        "black-orc-brawlerz-bm"
       ],
       "allies": [
         {
@@ -165,6 +181,10 @@
         {
           "army": "orc-and-goblin-tribes",
           "armyComposition": "troll-horde"
+        },
+        {
+          "army": "orc-and-goblin-tribes",
+          "armyComposition": "black-orc-brawlerz-bm"
         },
         {
           "army": "warriors-of-chaos"
@@ -199,6 +219,12 @@
             "army": "orc-and-goblin-tribes",
             "units": ["badland-ogre-bulls", "bonegrinder-giant"]
           }
+        ],
+        "black-orc-brawlerz-bm": [
+          {
+            "army": "orc-and-goblin-tribes",
+            "units": ["badland-ogre-bulls"]
+          }
         ]
       }
     },
@@ -215,7 +241,8 @@
         "dwarfen-mountain-holds",
         "royal-clan",
         "expeditionary-force",
-        "slayer-host"
+        "slayer-host",
+        "guardians-of-the-underway-bm"
       ],
       "allies": [
         {
@@ -241,6 +268,10 @@
         {
           "army": "dwarfen-mountain-holds",
           "armyComposition": "slayer-host"
+        },
+        {
+          "army": "dwarfen-mountain-holds",
+          "armyComposition": "guardians-of-the-underway-bm"
         }
       ],
       "mercenaries": {
@@ -311,7 +342,8 @@
         "warriors-of-chaos",
         "wolves-of-the-sea",
         "heralds-of-darkness",
-        "hordes-of-chaos"
+        "hordes-of-chaos",
+        "ruinous-cults-bm"
       ],
       "allies": [
         {
@@ -334,6 +366,10 @@
         {
           "army": "warriors-of-chaos",
           "armyComposition": "hordes-of-chaos"
+        },
+        {
+          "army": "warriors-of-chaos",
+          "armyComposition": "ruinous-cults-bm"
         },
         {
           "army": "chaos-dwarfs",
@@ -453,7 +489,8 @@
       "armyComposition": [
         "beastmen-brayherds",
         "minotaur-blood-herd",
-        "wild-herd"
+        "wild-herd",
+        "centigor-warherds-bm"
       ],
       "allies": [
         {
@@ -472,6 +509,10 @@
         {
           "army": "beastmen-brayherds",
           "armyComposition": "wild-herd"
+        },
+        {
+          "army": "beastmen-brayherds",
+          "armyComposition": "centigor-warherds-bm"
         }
       ],
       "mercenaries": {
@@ -502,7 +543,8 @@
         "wood-elf-realms",
         "orions-wild-hunt",
         "host-of-talsyn",
-        "spirits-of-the-forest"
+        "spirits-of-the-forest",
+        "kinbands-of-fyr-darric-bm"
       ],
       "allies": [
         {
@@ -528,6 +570,10 @@
         {
           "army": "wood-elf-realms",
           "armyComposition": "spirits-of-the-forest"
+        },
+        {
+          "army": "wood-elf-realms",
+          "armyComposition": "kinbands-of-fyr-darric-bm"
         }
       ],
       "mercenaries": {

@@ -896,6 +896,47 @@ export const rules = {
       ],
     },
   },
+  "black-orc-brawlerz-bm": {
+    characters: {
+      maxPercent: 50,
+      units: [
+        {
+          ids: ["black-orc-bigboss"],
+          min: 1,
+          max: 1,
+        },
+        {
+          ids: ["orc-weirdboy"],
+          min: 0,
+          max: 1,
+        },
+        {
+          ids: ["orc-bigboss"],
+          min: 0,
+          max: 1,
+        },
+      ],
+    },
+    core: {
+      minPercent: 25,
+      units: [
+        {
+          ids: ["black-orc-mob"],
+          min: 1,
+          max: 1,
+        },
+      ],
+    },
+    special: {
+      maxPercent: 50,
+    },
+    rare: {
+      maxPercent: 25,
+    },
+    mercenaries: {
+      maxPercent: 20,
+    },
+  },
   "warriors-of-chaos": {
     characters: {
       maxPercent: 50,
@@ -1075,7 +1116,7 @@ export const rules = {
           min: 1,
         },
         {
-          ids: ["chaos-chariot"],
+          ids: ["chaos-chariot-core"],
           min: 0,
           max: 1,
         },
@@ -1198,6 +1239,45 @@ export const rules = {
           max: 1,
         },
       ],
+    },
+  },
+  "ruinous-cults-bm": {
+    characters: {
+      maxPercent: 50,
+      units: [
+        {
+          ids: ["exalted-sorcerer"],
+          min: 1,
+          max: 1,
+        },
+        {
+          ids: ["marauder-tribe-chieftain"],
+          min: 0,
+          max: 2,
+        },
+      ],
+    },
+    core: {
+      minPercent: 25,
+      units: [
+        {
+          ids: ["chaos-marauders"],
+          min: 1
+        }
+      ],
+    },
+    special: {
+      maxPercent: 50,
+      units: [
+        {
+          ids: ["chaos-trolls"],
+          min: 0,
+          max: 1,
+        },
+      ],
+    },
+    rare: {
+      maxPercent: 25,
     },
   },
   "beastmen-brayherds": {
@@ -1404,6 +1484,44 @@ export const rules = {
     rare: {
       maxPercent: 33,
       units: [],
+    },
+  },
+  "centigor-warherds-bm": {
+    characters: {
+      maxPercent: 50,
+      units: [
+        {
+          ids: ["warhoof", "ghorros"],
+          min: 1,
+        },
+        {
+          ids: ["bray-shaman"],
+          min: 0,
+          max: 1,
+        },
+      ],
+    },
+    core: {
+      minPercent: 25,
+      units: [
+        {
+          ids: ["centigor-herds"],
+          min: 1,
+        },
+      ],
+    },
+    special: {
+      maxPercent: 50,
+      units: [
+        {
+          ids: ["cockatrice", "preyton"],
+          min: 0,
+          max: 1,
+        },
+      ],
+    },
+    rare: {
+      maxPercent: 25,
     },
   },
   "dwarfen-mountain-holds": {
@@ -1718,6 +1836,66 @@ export const rules = {
           max: 1,
           requiresType: "characters",
           requires: ["ungrim-ironfist"],
+        },
+      ],
+    },
+    mercenaries: {
+      maxPercent: 20,
+      units: [
+        {
+          ids: ["rangers"],
+          min: 0,
+          max: 1,
+        },
+      ],
+    },
+  },
+  "guardians-of-the-underway-bm": {
+    characters: {
+      maxPercent: 50,
+      units: [
+        {
+          ids: ["thane"],
+          min: 1,
+        },
+        {
+          ids: ["runesmith"],
+          min: 0,
+          max: 1,
+        },
+        {
+          ids: ["dragon-slayer"],
+          min: 0,
+          max: 1,
+        },
+      ],
+    },
+    core: {
+      minPercent: 20,
+      units: [
+        {
+          "ids": ["ironbreakers"],
+          min: 1,
+        }
+      ],
+    },
+    special: {
+      maxPercent: 50,
+      units: [
+        {
+          ids: ["dwarf-cart"],
+          min: 0,
+          max: 1,
+        },
+      ],
+    },
+    rare: {
+      maxPercent: 25,
+      units: [
+        {
+          ids: ["flame-cannon", "organ-gun"],
+          min: 0,
+          max: 1,
         },
       ],
     },
@@ -2265,6 +2443,58 @@ export const rules = {
       units: [],
     },
   },
+  "witchfinders-crusade-bm": {
+    characters: {
+      maxPercent: 50,
+      units: [
+        {
+          ids: ["witch-hunter"],
+          min: 1,
+        },
+        {
+          ids: ["priest-of-sigmar"],
+          min: 1,
+        },
+      ],
+    },
+    core: {
+      minPercent: 25,
+      units: [
+        {
+          ids: ["free-company-militia"],
+          min: 1,
+        },
+      ],
+    },
+    special: {
+      maxPercent: 50,
+      units: [
+        {
+          ids: ["flagellants"],
+          min: 0,
+          max: 1,
+        },
+      ],
+    },
+    rare: {
+      maxPercent: 25,
+      units: [
+        {
+          ids: ["empire-road-wardens"],
+          min: 0,
+          max: 1,
+        },
+      ],
+    },
+    mercenaries: {
+      maxPercent: 50,
+      units: [
+        {
+          ids: ["imperial-ogres"],
+        },
+      ],
+    },
+  },
   "wood-elf-realms": {
     characters: {
       maxPercent: 50,
@@ -2527,6 +2757,49 @@ export const rules = {
           min: 0,
           max: 1,
           points: 1000,
+        },
+      ],
+    },
+  },
+  "kinbands-of-fyr-darric-bm": {
+    characters: {
+      maxPercent: 50,
+      units: [
+        {
+          ids: ["shadowdancer"],
+          min: 1,
+        },
+        {
+          ids: ["spellsinger"],
+          min: 0,
+          max: 1,
+        },
+        {
+          ids: ["glade-captain"],
+          min: 0,
+          max: 1,
+        },
+      ],
+    },
+    core: {
+      minPercent: 25,
+      units: [
+        {
+          ids: ["wardancers"],
+          min: 1,
+        },
+      ],
+    },
+    special: {
+      maxPercent: 50,
+    },
+    rare: {
+      maxPercent: 25,
+      units: [
+        {
+          ids: ["giant-eagle"],
+          min: 0,
+          max: 2,
         },
       ],
     },

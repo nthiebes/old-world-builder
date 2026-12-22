@@ -174,7 +174,7 @@ export const getAllOptions = (
       ({
         active,
         alwaysActive,
-        armyComposition: unitArmyComposition,
+        armyComposition: optionArmyComposition,
         name_en,
         options: subOptions,
         stackableCount,
@@ -182,11 +182,13 @@ export const getAllOptions = (
         ...entry
       }) => {
         if (
-          (alwaysActive && unitArmyComposition === armyComposition) ||
-          (active && !requiredMagicItem) ||
-          (active &&
-            requiredMagicItem &&
-            unitHasItem({ items }, requiredMagicItem))
+          (
+            alwaysActive ||
+            (active && !requiredMagicItem) ||
+            (active && requiredMagicItem && unitHasItem({ items }, requiredMagicItem))
+          ) && (
+            optionIsAvailable({armyComposition: optionArmyComposition, ...entry}, armyComposition, compositionRule)
+          )
         ) {
           let optionEntry = entry[`name_${language}`] || name_en;
           const selectedOptions = [];

@@ -1556,6 +1556,9 @@
         },
         "knightly-order-fiery-heart": {
           "category": "characters"
+        },
+        "witchfinders-crusade-bm": {
+          "category": "characters"
         }
       },
       "command": [
@@ -1566,7 +1569,20 @@
           "name_fr": "Général",
           "name_es": "General",
           "points": 0,
-          "armyComposition": ["empire-of-man", "city-state-of-nuln"]
+          "armyComposition": ["empire-of-man", "city-state-of-nuln", "witchfinders-crusade-bm"]
+        },
+        {
+          "name_en": "Battle Standard Bearer",
+          "name_cn": "战旗手",
+          "name_de": "Armeestandartenträger",
+          "name_fr": "Porteur de la Grande Bannière",
+          "name_es": "Portaestandarte de Batalla",
+          "points": 25,
+          "magic": {
+            "types": ["banner"],
+            "maxPoints": 0
+          },
+          "armyComposition": "witchfinders-crusade-bm"
         }
       ],
       "equipment": [
@@ -1956,6 +1972,9 @@
         },
         "knightly-order-fiery-heart": {
           "category": "characters"
+        },
+        "witchfinders-crusade-bm": {
+          "category": "characters"
         }
       },
       "command": [
@@ -1966,7 +1985,7 @@
           "name_fr": "Général",
           "name_es": "General",
           "points": 0,
-          "armyComposition": ["empire-of-man", "city-state-of-nuln"]
+          "armyComposition": ["empire-of-man", "city-state-of-nuln", "witchfinders-crusade-bm"]
         }
       ],
       "equipment": [
@@ -2569,6 +2588,9 @@
           "category": "characters"
         },
         "knightly-order-fiery-heart": {
+          "category": "characters"
+        },
+        "witchfinders-crusade-bm": {
           "category": "characters"
         }
       },
@@ -4366,6 +4388,23 @@
             "name_fr": "0-1 unité de Milice des Franches Compagnies par tranche de 1000 points peut être prise comme choix d’Unité de Base",
             "name_es": "0-1 unidades de Milicia de Compañías Libres pueden ser elegidas como Unidad Básica por cada 1.000 puntos"
           }
+        },
+        "witchfinders-crusade-bm": {
+          "category": "core",
+          "notes": {
+            "name_en": "1+ unit of Free Company Militia",
+            "name_cn": "1+ unit of Company Militia",
+            "name_de": "1+ Einheit Freischärler",
+            "name_fr": "1+ unité de Milice des Franches Compagnies",
+            "name_es": "1+ unidades de Milicia de Compañías Libres"
+          },
+          "specialRules": {
+            "name_en": "Detachment, Horde, Impetuous, Levies, Open Order, Warband, Furious Charge, Hatred (all enemies), Magic Resistance (-1)",
+            "name_cn": "分遣队, 部群, 鲁莽, 炮灰, 开放阵型, 战帮, Furious Charge, Hatred (all enemies), Magic Resistance (-1)",
+            "name_de": "Abteilung, Horde, Ungestüm, Gesindel, Offene Ränge, Kriegerschar, Furious Charge, Hatred (all enemies), Magic Resistance (-1)",
+            "name_fr": "Détachement, Horde, Impétueux, Conscrits, Ordre Dispersé, Bande de Guerre, Furious Charge, Hatred (all enemies), Magic Resistance (-1)",
+            "name_es": "Destacamento, Horda, Impetuoso, Levas, Formación Abierta, Partida de Guerra, Furious Charge, Hatred (all enemies), Magic Resistance (-1)"
+          }
         }
       },
       "minimum": 10,
@@ -4486,6 +4525,16 @@
           "name_fr": "Détachement",
           "name_es": "Destacamento",
           "points": 0
+        },
+        {
+          "name_en": "Flaming Attacks",
+          "name_cn": "Flaming Attacks",
+          "name_de": "Flammenattacken",
+          "name_fr": "Attaques Enflammées",
+          "name_es": "Flaming Attacks",
+          "points": 0.5,
+          "perModel": true,
+          "armyComposition": "witchfinders-crusade-bm"
         }
       ],
       "mounts": [],
@@ -6027,6 +6076,9 @@
           "category": "special"
         },
         "city-state-of-nuln": {
+          "category": "special"
+        },
+        "witchfinders-crusade-bm": {
           "category": "special"
         }
       },
@@ -7868,7 +7920,7 @@
           "category": "special",
           "notes": {
             "name_en": "0-1 unit per 1000 points",
-            "name_cn": "每1000分0-1 单位",
+            "name_cn": "0-1个单位的",
             "name_de": "0-1 Einheit pro 1.000 Punkte",
             "name_fr": "0-1 unité par tranche de 1000 points",
             "name_es": "0-1 unidades por cada 1.000 puntos"
@@ -7876,6 +7928,23 @@
         },
         "city-state-of-nuln": {
           "category": "rare"
+        },
+        "witchfinders-crusade-bm": {
+          "category": "rare",
+          "notes": {
+            "name_en": "0-1 unit",
+            "name_cn": "每1000分0-1 单位",
+            "name_de": "0-1 Einheit",
+            "name_fr": "0-1 unité",
+            "name_es": "0-1 unidades"
+          },
+          "specialRules": {
+            "name_en": "Fast Cavalry, Fire & Flee, Open Order, Skirmishers, Swiftstride, Hatred (all enemies), Magic Resistance (-1)",
+            "name_cn": "快速骑兵, 游击, 开放阵型, 散兵, 快速行进, Hatred (all enemies), Magic Resistance (-1)",
+            "name_de": "Wendige Kavallerie, Schießen und Verschwinden, Offene Ränge, Plänkler, Schnelle Bewegung, Hatred (all enemies), Magic Resistance (-1)",
+            "name_fr": "Cavalerie Rapide, Tir & Fuite, Ordre Dispersé, Tirailleurs, Rapide, Hatred (all enemies), Magic Resistance (-1)",
+            "name_es": "Caballería Rápida, Disparar y Huir, Formación Abierta, Hostigadores, Zancada Velóz, Hatred (all enemies), Magic Resistance (-1)"
+          }
         }
       },
       "minimum": 4,
@@ -8135,6 +8204,16 @@
         },
         "knightly-order-fiery-heart": {
           "category": "rare"
+        },
+        "witchfinders-crusade-bm": {
+          "category": "special",
+          "notes": {
+            "name_en": "0-1 unit of Flagellants",
+            "name_cn": "0-1个单位的鞭笞僧",
+            "name_de": "0-1 Einheit Flagellanten",
+            "name_fr": "0-1 unité de Flagellants",
+            "name_es": "0-1 unidades de Flagelantes"
+          }
         }
       },
       "minimum": 5,

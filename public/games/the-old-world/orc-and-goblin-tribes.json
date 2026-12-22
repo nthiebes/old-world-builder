@@ -284,6 +284,16 @@
             "name_es": "0-1 Black Orc Warboss or Black Orc Bigboss per Black Orc Boar Chariot",
             "name_fr": "0-1 Chef de Guerre Orque Noir ou Grand Chef Orque Noir par Char à Sangliers Orque Noir"
           }
+        },
+        "black-orc-brawlerz-bm": {
+          "category": "characters",
+          "notes": {
+            "name_en": "1 Black Orc Bigboss per army",
+            "name_cn": "1 Black Orc Bigboss per army",
+            "name_de": "1 Schwarzork-Gargboss pro Armee",
+            "name_es": "1 Black Orc Bigboss per army",
+            "name_fr": "1 Grand Chef Orque Noir par armée"
+          }
         }
       },
       "command": [
@@ -305,7 +315,8 @@
           "magic": {
             "types": ["banner"],
             "maxPoints": 0
-          }
+          },
+          "armyComposition": ["orc-and-goblin-tribes", "nomadic-waaagh"]
         }
       ],
       "equipment": [
@@ -799,6 +810,27 @@
       "name_fr": "Grand Chef Orque",
       "id": "orc-bigboss",
       "points": 55,
+      "armyComposition": {
+        "orc-and-goblin-tribes": {
+          "category": "characters"
+        },
+        "nomadic-waaagh": {
+          "category": "characters"
+        },
+        "troll-horde": {
+          "category": "characters"
+        },
+        "black-orc-brawlerz-bm": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 per army",
+            "name_cn": "0-1 per army",
+            "name_de": "0-1 pro Armee",
+            "name_es": "0-1 per army",
+            "name_fr": "0-1 par armée"
+          }
+        }
+      },
       "command": [
         {
           "name_en": "General",
@@ -1226,6 +1258,27 @@
           "points": 0
         }
       ],
+      "armyComposition": {
+        "orc-and-goblin-tribes": {
+          "category": "characters"
+        },
+        "nomadic-waaagh": {
+          "category": "characters"
+        },
+        "troll-horde": {
+          "category": "characters"
+        },
+        "black-orc-brawlerz-bm": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 per army",
+            "name_cn": "0-1 per army",
+            "name_de": "0-1 pro Armee",
+            "name_es": "0-1 per army",
+            "name_fr": "0-1 par armée"
+          }
+        }
+      },
       "equipment": [
         {
           "name_en": "Hand weapon",
@@ -1351,6 +1404,17 @@
       "name_fr": "Chef de Guerre Gobelin",
       "id": "goblin-warboss",
       "points": 60,
+      "armyComposition": {
+        "orc-and-goblin-tribes": {
+          "category": "characters"
+        },
+        "nomadic-waaagh": {
+          "category": "characters"
+        },
+        "troll-horde": {
+          "category": "characters"
+        }
+      },
       "command": [
         {
           "name_en": "General",
@@ -1520,6 +1584,17 @@
       "name_fr": "Grand Chef Gobelin",
       "id": "goblin-bigboss",
       "points": 35,
+      "armyComposition": {
+        "orc-and-goblin-tribes": {
+          "category": "characters"
+        },
+        "nomadic-waaagh": {
+          "category": "characters"
+        },
+        "troll-horde": {
+          "category": "characters"
+        }
+      },
       "command": [
         {
           "name_en": "General",
@@ -1701,6 +1776,17 @@
       "name_fr": "Zarbnob Gobelin",
       "id": "goblin-oddnob",
       "points": 135,
+      "armyComposition": {
+        "orc-and-goblin-tribes": {
+          "category": "characters"
+        },
+        "nomadic-waaagh": {
+          "category": "characters"
+        },
+        "troll-horde": {
+          "category": "characters"
+        }
+      },
       "command": [
         {
           "name_en": "General",
@@ -1861,6 +1947,17 @@
       "name_fr": "Zarbzig Gobelin",
       "id": "goblin-oddgit",
       "points": 60,
+      "armyComposition": {
+        "orc-and-goblin-tribes": {
+          "category": "characters"
+        },
+        "nomadic-waaagh": {
+          "category": "characters"
+        },
+        "troll-horde": {
+          "category": "characters"
+        }
+      },
       "command": [
         {
           "name_en": "General",
@@ -2479,6 +2576,17 @@
       "id": "kiknik-toofsnatcha",
       "points": 105,
       "named": true,
+      "armyComposition": {
+        "orc-and-goblin-tribes": {
+          "category": "characters"
+        },
+        "nomadic-waaagh": {
+          "category": "characters"
+        },
+        "troll-horde": {
+          "category": "characters"
+        }
+      },
       "command": [
         {
           "name_en": "General",
@@ -2992,6 +3100,9 @@
           "category": "core"
         },
         "troll-horde": {
+          "category": "core"
+        },
+        "black-orc-brawlerz-bm": {
           "category": "core"
         }
       },
@@ -3755,6 +3866,17 @@
       "points": 10,
       "minimum": 5,
       "maximum": 0,
+      "armyComposition": {
+        "orc-and-goblin-tribes": {
+          "category": "core"
+        },
+        "nomadic-waaagh": {
+          "category": "core"
+        },
+        "troll-horde": {
+          "category": "core"
+        }
+      },
       "command": [
         {
           "name_en": "Boss (champion)",
@@ -4242,6 +4364,16 @@
       "armyComposition": {
         "orc-and-goblin-tribes": {
           "category": "special"
+        },
+        "black-orc-brawlerz-bm": {
+          "category": "core",
+          "notes": {
+            "name_en": "1 per army",
+            "name_cn": "1 per army",
+            "name_de": "1 pro Armee",
+            "name_es": "1 per army",
+            "name_fr": "1 par armée"
+          }
         }
       },
       "command": [
@@ -4385,6 +4517,9 @@
           }
         },
         "nomadic-waaagh": {
+          "category": "special"
+        },
+        "black-orc-brawlerz-bm": {
           "category": "special"
         }
       },
@@ -4645,6 +4780,9 @@
         },
         "nomadic-waaagh": {
           "category": "special"
+        },
+        "black-orc-brawlerz-bm": {
+          "category": "special"
         }
       },
       "command": [],
@@ -4758,6 +4896,9 @@
         },
         "troll-horde": {
           "category": "special"
+        },
+        "black-orc-brawlerz-bm": {
+          "category": "rare"
         }
       },
       "command": [],
@@ -4834,6 +4975,9 @@
         },
         "troll-horde": {
           "category": "special"
+        },
+        "black-orc-brawlerz-bm": {
+          "category": "rare"
         }
       },
       "command": [],
@@ -4910,6 +5054,9 @@
         },
         "troll-horde": {
           "category": "special"
+        },
+        "black-orc-brawlerz-bm": {
+          "category": "rare"
         }
       },
       "command": [],
@@ -5149,6 +5296,17 @@
       "id": "giant",
       "points": 200,
       "command": [],
+      "armyComposition": {
+        "orc-and-goblin-tribes": {
+          "category": "rare"
+        },
+        "nomadic-waaagh": {
+          "category": "rare"
+        },
+        "troll-horde": {
+          "category": "rare"
+        }
+      },
       "equipment": [
         {
           "name_en": "Giant's club",
