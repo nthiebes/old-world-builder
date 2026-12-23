@@ -593,7 +593,11 @@
               "maxPoints": 75
             }
           },
-          "armyComposition": ["tomb-kings-of-khemri", "mortuary-cults", "barrow-kingdoms"]
+          "armyComposition": [
+            "tomb-kings-of-khemri",
+            "mortuary-cults",
+            "barrow-kingdoms"
+          ]
         },
         {
           "name_en": "Magic Items",
@@ -1994,9 +1998,7 @@
           "name_en": "Khemrian Spearmen",
           "points": 1,
           "perModel": true,
-          "dynasty": [
-            "khemri"
-          ],
+          "dynasty": ["khemri"],
           "notes": {
             "name_en": "Must have thrusting spears and light armour",
             "name_de": "Muss Speere und leichte Rüstung haben"
@@ -2127,9 +2129,7 @@
           "name_en": "Royal Archers",
           "points": 3,
           "perModel": true,
-          "dynasty": [
-            "lybaras"
-          ],
+          "dynasty": ["lybaras"],
           "notes": {
             "name_en": "0-1 per army, cannot be the largest unit of Skeleton Archers",
             "name_de": "0-1 pro Armee, darf nicht die größte Einheit Skelettbogenschützen sein"
@@ -2309,9 +2309,8 @@
           "id": "royal-honour-guard",
           "name_en": "Royal Honour Guard",
           "points": 2,
-          "dynasty": [
-            "rasetra"
-          ]
+          "perModel": true,
+          "dynasty": ["rasetra"]
         }
       ],
       "mounts": [],
@@ -2684,9 +2683,7 @@
           "name_en": "Zandrian Charioteers",
           "points": 3,
           "perModel": true,
-          "dynasty": [
-            "zandri"
-          ]
+          "dynasty": ["zandri"]
         }
       ],
       "mounts": [],
@@ -2936,9 +2933,7 @@
           "name_en": "Bhagaran Cavalry",
           "points": 2,
           "perModel": true,
-          "dynasty": [
-            "bhagar"
-          ],
+          "dynasty": ["bhagar"],
           "notes": {
             "name_en": "0-1 unit per 1000 points",
             "name_de": "0-1 Einheit pro 1000 Punkte"
@@ -3074,9 +3069,7 @@
           "name_en": "Bhagaran Horse Archers",
           "points": 2,
           "perModel": true,
-          "dynasty": [
-            "bhagar"
-          ],
+          "dynasty": ["bhagar"],
           "notes": {
             "name_en": "0-1 unit per 1000 points",
             "name_de": "0-1 Einheit pro 1000 Punkte"
@@ -3515,9 +3508,7 @@
           "name_en": "Zandrian Charioteers",
           "points": 3,
           "perModel": true,
-          "dynasty": [
-            "zandri"
-          ]
+          "dynasty": ["zandri"]
         }
       ],
       "mounts": [],
@@ -3605,9 +3596,7 @@
           "name_en": "Alabaster Sentinels",
           "points": 2,
           "perModel": true,
-          "dynasty": [
-            "quatar"
-          ]
+          "dynasty": ["quatar"]
         }
       ],
       "mounts": [],
@@ -3635,9 +3624,7 @@
         },
         "tomb-kings-of-khemri": {
           "category": "core",
-          "dynasty": [
-            "quatar"
-          ],
+          "dynasty": ["quatar"],
           "notes": {
             "name_en": "0-1 unit of Ushabti may be taken as a Core choice",
             "name_de": "0-1 Einheit Ushabti darf als Kernauswahl gewählt werden"
@@ -3645,9 +3632,7 @@
         },
         "nehekharan-royal-hosts": {
           "category": "core",
-          "dynasty": [
-            "quatar"
-          ],
+          "dynasty": ["quatar"],
           "notes": {
             "name_en": "0-1 unit of Ushabti may be taken as a Core choice",
             "name_de": "0-1 Einheit Ushabti darf als Kernauswahl gewählt werden"
@@ -3717,9 +3702,7 @@
           "name_en": "Alabaster Sentinels",
           "points": 2,
           "perModel": true,
-          "dynasty": [
-            "quatar"
-          ]
+          "dynasty": ["quatar"]
         }
       ],
       "mounts": [],
@@ -3813,9 +3796,7 @@
           "name_en": "Alabaster Sentinels",
           "points": 2,
           "perModel": true,
-          "dynasty": [
-            "quatar"
-          ]
+          "dynasty": ["quatar"]
         }
       ],
       "mounts": [],
@@ -3835,9 +3816,7 @@
         },
         "tomb-kings-of-khemri": {
           "category": "rare",
-          "dynasty": [
-            "quatar"
-          ],
+          "dynasty": ["quatar"],
           "notes": {
             "name_en": "0-1 unit per 1000 points",
             "name_de": "0-1 Einheit pro 1000 Punkte"
@@ -3845,9 +3824,7 @@
         },
         "nehekharan-royal-hosts": {
           "category": "rare",
-          "dynasty": [
-            "quatar"
-          ],
+          "dynasty": ["quatar"],
           "notes": {
             "name_en": "0-1 unit per 1000 points",
             "name_de": "0-1 Einheit pro 1000 Punkte"
@@ -4215,9 +4192,8 @@
           "id": "royal-honour-guard",
           "name_en": "Royal Honour Guard",
           "points": 2,
-          "dynasty": [
-            "rasetra"
-          ]
+          "perModel": true,
+          "dynasty": ["rasetra"]
         }
       ],
       "mounts": [],
@@ -4318,17 +4294,11 @@
         },
         "tomb-kings-of-khemri": {
           "category": "special",
-          "dynasty": [
-            "lybaras",
-            "quatar"
-          ]
+          "dynasty": ["lybaras", "quatar"]
         },
         "nehekharan-royal-hosts": {
           "category": "special",
-          "dynasty": [
-            "lybaras",
-            "quatar"
-          ]
+          "dynasty": ["lybaras", "quatar"]
         }
       }
     },
@@ -4825,9 +4795,7 @@
           "name_en": "Zandrian Charioteers",
           "points": 3,
           "perModel": true,
-          "dynasty": [
-            "zandri"
-          ]
+          "dynasty": ["zandri"]
         }
       ],
       "mounts": [],
@@ -4847,9 +4815,7 @@
         },
         "tomb-kings-of-khemri": {
           "category": "special",
-          "dynasty": [
-            "rasetra"
-          ],
+          "dynasty": ["rasetra"],
           "notes": {
             "name_en": "0-1 unit",
             "name_de": "0-1 Einheit"
