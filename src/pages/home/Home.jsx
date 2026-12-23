@@ -181,7 +181,10 @@ export const Home = ({ isMobile }) => {
         saveLocalLists(newLists);
         dispatch(setLists(newLists));
 
-        const newSettings = { ...settings, lastChanged: new Date().toString() };
+        const newSettings = {
+          ...settings,
+          lastChanged: new Date().toISOString(),
+        };
         dispatch(updateSetting({ lastChanged: newSettings.lastChanged }));
         localStorage.setItem("owb.settings", JSON.stringify(newSettings));
       }
@@ -193,7 +196,10 @@ export const Home = ({ isMobile }) => {
       saveLocalLists(newLists);
       dispatch(setLists(newLists));
 
-      const newSettings = { ...settings, lastChanged: new Date().toString() };
+      const newSettings = {
+        ...settings,
+        lastChanged: new Date().toISOString(),
+      };
       dispatch(updateSetting({ lastChanged: newSettings.lastChanged }));
       localStorage.setItem("owb.settings", JSON.stringify(newSettings));
     }
@@ -238,7 +244,7 @@ export const Home = ({ isMobile }) => {
         dispatch(
           updateSetting({
             listSorting: "manual",
-            lastChanged: new Date().toString(),
+            lastChanged: new Date().toISOString(),
           }),
         );
       },
@@ -257,7 +263,7 @@ export const Home = ({ isMobile }) => {
         dispatch(
           updateSetting({
             listSorting: "faction",
-            lastChanged: new Date().toString(),
+            lastChanged: new Date().toISOString(),
           }),
         );
       },
@@ -276,7 +282,7 @@ export const Home = ({ isMobile }) => {
         dispatch(
           updateSetting({
             listSorting: "nameAsc",
-            lastChanged: new Date().toString(),
+            lastChanged: new Date().toISOString(),
           }),
         );
       },
@@ -295,7 +301,7 @@ export const Home = ({ isMobile }) => {
         dispatch(
           updateSetting({
             listSorting: "nameDesc",
-            lastChanged: new Date().toString(),
+            lastChanged: new Date().toISOString(),
           }),
         );
       },
@@ -323,7 +329,10 @@ export const Home = ({ isMobile }) => {
     dispatch(setLists(newLists));
     saveLocalLists(newLists);
 
-    const newSettings = { ...settings, lastChanged: new Date().toString() };
+    const newSettings = {
+      ...settings,
+      lastChanged: new Date().toISOString(),
+    };
     dispatch(updateSetting({ lastChanged: newSettings.lastChanged }));
     localStorage.setItem("owb.settings", JSON.stringify(newSettings));
   };
@@ -338,7 +347,10 @@ export const Home = ({ isMobile }) => {
       name: folderName,
     });
 
-    const newSettings = { ...settings, lastChanged: new Date().toString() };
+    const newSettings = {
+      ...settings,
+      lastChanged: new Date().toISOString(),
+    };
     dispatch(updateSetting({ lastChanged: newSettings.lastChanged }));
     localStorage.setItem("owb.settings", JSON.stringify(newSettings));
   };
@@ -356,7 +368,10 @@ export const Home = ({ isMobile }) => {
     saveLocalLists(newLists);
     dispatch(setLists(newLists));
 
-    const newSettings = { ...settings, lastChanged: new Date().toString() };
+    const newSettings = {
+      ...settings,
+      lastChanged: new Date().toISOString(),
+    };
     dispatch(updateSetting({ lastChanged: newSettings.lastChanged }));
     localStorage.setItem("owb.settings", JSON.stringify(newSettings));
 

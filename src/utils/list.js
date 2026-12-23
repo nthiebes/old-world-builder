@@ -2,6 +2,7 @@ import * as Sentry from "@sentry/react";
 
 import store from "../store";
 import { addError, removeError } from "../state/errors";
+import { updateSetting } from "../state/settings";
 import { clearRuleDescriptionCache } from "./rule-descriptions";
 
 const STORAGE_FULL_ERROR = "misc.storageFull";
@@ -72,6 +73,18 @@ export const saveLocalLists = (lists) => {
   }
 };
 
+// Marks the lists as changed, so that the next Dropbox sync uploads them. Only
+// call this after the lists were saved, otherwise outdated lists get uploaded.
+export const markListsChanged = () => {
+  const lastChanged = new Date().toISOString();
+
+  localStorage.setItem(
+    "owb.settings",
+    JSON.stringify({ ...store.getState().settings, lastChanged }),
+  );
+  store.dispatch(updateSetting({ lastChanged }));
+};
+
 export const updateLocalList = (updatedList) => {
   const localLists = JSON.parse(localStorage.getItem("owb.lists"));
 
@@ -87,7 +100,7 @@ export const updateLocalList = (updatedList) => {
 export const removeFromLocalList = (listId) => {
   const localLists = JSON.parse(localStorage.getItem("owb.lists"));
 
-  saveLocalLists(localLists.filter(({ id }) => listId !== id));
+  return saveLocalLists(localLists.filter(({ id }) => listId !== id));
 };
 
 export const updateListsFolder = (lists) => {

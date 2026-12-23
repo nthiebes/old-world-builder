@@ -8,7 +8,7 @@ import { Button } from "../../components/button";
 import { Header, Main } from "../../components/page";
 import { NumberInput } from "../../components/number-input";
 import { getRandomId } from "../../utils/id";
-import { saveLocalLists } from "../../utils/list";
+import { markListsChanged, saveLocalLists } from "../../utils/list";
 import { setLists } from "../../state/lists";
 
 import "./DuplicateList.css";
@@ -52,7 +52,9 @@ export const DuplicateList = ({ isMobile }) => {
 
     event.preventDefault();
 
-    saveLocalLists(newLists);
+    if (saveLocalLists(newLists)) {
+      markListsChanged();
+    }
     dispatch(setLists(newLists));
 
     setRedirect(newId);
