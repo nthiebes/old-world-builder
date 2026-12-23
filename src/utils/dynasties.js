@@ -108,6 +108,12 @@ export const getDynastyName = ({ army, dynasty, language }) => {
 };
 
 /**
+ * Gets the name of the dynasty in the rules index
+ */
+export const getDynastyRuleName = (army, dynasty) =>
+  army?.dynasties?.find(({ id }) => id === dynasty)?.name_en;
+
+/**
  * Deselects unit options that belong to another dynasty, because active
  * options cost points even if they are not shown.
  */

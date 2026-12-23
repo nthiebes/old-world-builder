@@ -2,6 +2,10 @@ import { describe, expect, test } from "vitest";
 
 import dataset from "../../public/games/the-old-world/tomb-kings-of-khemri.json";
 import gameSystem from "../assets/the-old-world.json";
+import {
+  getArmyCompositionRuleName,
+  getRuleData,
+} from "../components/rules-index";
 import en from "../i18n/en.json";
 import listsReducer, { addUnit, updateList } from "../state/lists";
 
@@ -9,6 +13,7 @@ import { getArmyData } from "./army";
 import {
   dynastyRules,
   getDynasties,
+  getDynastyRuleName,
   deselectDynastyOptions,
 } from "./dynasties";
 import { getUnitPoints } from "./points";
@@ -564,5 +569,31 @@ describe("dynasty special rules", () => {
         upgrade: "bhagaran-horse-archers",
       }),
     ).toContain("Vanguard");
+  });
+});
+
+describe("rules index", () => {
+  test("every army composition and dynasty has a rules page", () => {
+    gameSystem.armies.forEach((army) => {
+      army.armyComposition.forEach((composition) => {
+        const url = getRuleData(getArmyCompositionRuleName(composition))?.url;
+
+        expect(url, composition).toContain(
+          composition.endsWith("-renegade")
+            ? "https://renegade-rules.old-world-builder.com/army/"
+            : "https://tow.whfb.app/warhammer-armies/",
+        );
+      });
+    });
+    Object.keys(dynastyRules).forEach((dynasty) => {
+      expect(
+        getRuleData(getDynastyRuleName(army, dynasty))?.url,
+        dynasty,
+      ).toContain(`special-rules/${dynasty}-the-`);
+    });
+    expect(getDynastyRuleName(army, null)).toBe(undefined);
+    expect(getRuleData(getArmyCompositionRuleName("custom-army"))).toBe(
+      undefined,
+    );
   });
 });
