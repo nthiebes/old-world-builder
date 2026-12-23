@@ -464,13 +464,13 @@ describe("dynasty notes", () => {
         expect(limitedUnits.length).toBeGreaterThan(0);
         limitedUnits.forEach((unit) => {
           expect(
-            unit.dynastyNotes?.[dynasty] ||
+            unit.dynasty?.[dynasty]?.notes ||
               unit.armyComposition[composition].notes,
             `${unit.id} (${dynasty}, ${composition})`,
           ).toBeTruthy();
           if (!unit.armyComposition[composition].dynasty) {
             expect(
-              unit.dynastyNotes?.[dynasty],
+              unit.dynasty?.[dynasty]?.notes,
               `${unit.id} (${dynasty}, ${composition})`,
             ).toBeTruthy();
           }

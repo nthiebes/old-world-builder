@@ -405,7 +405,7 @@ export const getUnitSpecialRules = ({ unit, armyComposition, dynasty }) => {
   // Allies and mercenaries don't belong to the dynasty
   const dynastyRules = unit.army
     ? undefined
-    : unit.dynastySpecialRules?.[dynasty];
+    : unit.dynasty?.[dynasty]?.specialRules;
   const hasRequiredMount =
     !dynastyRules?.requiresMount ||
     unit.mounts?.some(
@@ -460,7 +460,7 @@ export const getUnitNotes = ({
     composition?.compositionRule?.[compositionRule]?.notes;
   const notes = compositionRuleNotes
     ? [compositionRuleNotes]
-    : [composition?.notes || unit.notes, unit.dynastyNotes?.[dynasty]];
+    : [composition?.notes || unit.notes, unit.dynasty?.[dynasty]?.notes];
 
   return notes
     .map((note) => note?.[`name_${language}`] || note?.name_en)

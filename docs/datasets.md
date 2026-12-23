@@ -48,21 +48,27 @@ You can also use our [Datasets editor](https://old-world-builder.com/datasets), 
   "allowedDetachments": Array[String], // IDs of units that can be taken as detachment
   "minDetachmentSize": Number, // Minimum detachment size
   "maxDetachmentSize": Number, // Maximum detachment size
-  "dynastyNotes": { // Limitations of a dynasty, added to the notes of the army composition, optional
-    [dynasty ID]: { // Example: "khemri"
-      "name_en": String,
-      "name_de": String,
-      "name_fr": String,
-      "name_es": String,
-      "name_it": String,
-      "name_pl": String,
-      "name_cn": String
-    }
-  },
-  "dynastySpecialRules": { // Special rules gained from a dynasty, optional
+  "dynasty": { // Dynasty specific additions to the notes and special rules of the army composition, optional
     [dynasty ID]: { // Example: "zandri"
-      "name_en": String, // Also "name_de" etc.
-      "requiresMount": [String] // English names of mounts, one of them must be selected, optional
+      "notes": { // Optional
+        "name_en": String,
+        "name_de": String,
+        "name_fr": String,
+        "name_es": String,
+        "name_it": String,
+        "name_pl": String,
+        "name_cn": String
+      },
+      "specialRules": { // Optional
+        "name_en": String,
+        "name_de": String,
+        "name_fr": String,
+        "name_es": String,
+        "name_it": String,
+        "name_pl": String,
+        "name_cn": String,
+        "requiresMount": [String] // English names of mounts, one of them must be selected, optional
+      }
     }
   },
   "armyComposition": { // Army composition specific options, optional
