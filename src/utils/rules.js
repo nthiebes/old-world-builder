@@ -62,7 +62,8 @@ export const rules = {
       maxPercent: 50,
       units: [
         {
-          ids: ["battle-pilgrims"],
+          // The second ID is used by lists saved before the unit was renamed
+          ids: ["battle-pilgrims-special", "battle-pilgrims"],
           min: 0,
           max: 2,
           points: 1000,
@@ -262,7 +263,8 @@ export const rules = {
           points: 1000,
         },
         {
-          ids: ["battle-pilgrims"],
+          // The second ID is used by lists saved before the unit was renamed
+          ids: ["battle-pilgrims-special", "battle-pilgrims"],
           min: 0,
           max: 2,
           points: 1000,
@@ -1321,7 +1323,8 @@ export const rules = {
       maxPercent: 50,
       units: [
         {
-          ids: ["jabberslythe", "cygor"],
+          // "cygor" is used by lists saved before the unit was renamed
+          ids: ["jabberslythe", "cygor-special", "cygor"],
           min: 0,
           max: 1,
           requiresGeneral: true,
@@ -1455,7 +1458,8 @@ export const rules = {
           perUnit: true,
         },
         {
-          ids: ["tuskgor-chariots-"],
+          // The second ID is used by lists saved before the unit was renamed
+          ids: ["tuskgor-chariots", "tuskgor-chariots-"],
           min: 0,
           max: 1,
           points: 1000,
@@ -1827,7 +1831,7 @@ export const rules = {
           points: 1000,
         },
         {
-          ids: ["dwarf-cart"],
+          ids: ["dwarf-cart-bugman"],
           min: 0,
           max: 1,
           points: 1000,
@@ -2418,7 +2422,7 @@ export const rules = {
       minPercent: 25,
       units: [
         {
-          ids: ["inner-circle-knights-fiery-knights-core"],
+          ids: ["inner-circle-knights-fiery-heart-core"],
           min: 0,
           max: 1,
         },
@@ -2605,18 +2609,18 @@ export const rules = {
     },
     special: {
       maxPercent: 50,
-      units: [
-        {
-          ids: ["sisters-of-the-thorn"],
-          min: 0,
-          max: 1,
-          points: 1000,
-        },
-      ],
     },
     rare: {
       maxPercent: 25,
       units: [
+        {
+          ids: ["sisters-of-the-thorn"],
+          // Older lists contain the unit as a special choice
+          requiredByType: "all",
+          min: 0,
+          max: 1,
+          points: 1000,
+        },
         {
           ids: ["waywatchers"],
           min: 0,
