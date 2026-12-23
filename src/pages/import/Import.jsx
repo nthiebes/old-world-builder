@@ -6,7 +6,7 @@ import { FormattedMessage, useIntl } from "react-intl";
 import { Button } from "../../components/button";
 import { Header, Main } from "../../components/page";
 import { getRandomId } from "../../utils/id";
-import { saveLocalLists } from "../../utils/list";
+import { markListsChanged, saveLocalLists } from "../../utils/list";
 import { setLists } from "../../state/lists";
 
 import "./Import.css";
@@ -44,7 +44,9 @@ export const Import = ({ isMobile }) => {
       const importedList = { ...JSON.parse(event.target.result), id: newId };
       const newLists = [importedList, ...lists];
 
-      saveLocalLists(newLists);
+      if (saveLocalLists(newLists)) {
+        markListsChanged();
+      }
       dispatch(setLists(newLists));
       setRedirect(importedList.id);
     };

@@ -18,7 +18,7 @@ import { throttle } from "../../utils/throttle";
 import { getUnitPoints, getPoints, getAllPoints } from "../../utils/points";
 import { useLanguage } from "../../utils/useLanguage";
 import { validateList } from "../../utils/validation";
-import { removeFromLocalList } from "../../utils/list";
+import { markListsChanged, removeFromLocalList } from "../../utils/list";
 import { deleteList, moveUnit } from "../../state/lists";
 import { setErrors } from "../../state/errors";
 
@@ -46,7 +46,9 @@ export const Editor = ({ isMobile }) => {
   const handleDeleteConfirm = () => {
     setIsDialogOpen(false);
     dispatch(deleteList(listId));
-    removeFromLocalList(listId);
+    if (removeFromLocalList(listId)) {
+      markListsChanged();
+    }
     setRedirect(true);
   };
 

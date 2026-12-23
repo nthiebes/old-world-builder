@@ -8,14 +8,13 @@ import { FormattedMessage, useIntl } from "react-intl";
 import { Button } from "../../components/button";
 import { Icon } from "../../components/icon";
 import { Dialog } from "../../components/dialog";
-import { updateLocalList } from "../../utils/list";
+import { markListsChanged, updateLocalList } from "../../utils/list";
 import {
   login,
   syncLists,
   uploadLocalDataToDropbox,
   downloadRemoteDataFromDropbox,
 } from "../../utils/dropbox-auth-and-synchronization";
-import { updateSetting } from "../../state/settings";
 import { updateLogin } from "../../state/login";
 
 import "./Header.css";
@@ -118,9 +117,7 @@ export const Header = ({
         return;
       }
 
-      const newSettings = { ...settings, lastChanged: new Date().toString() };
-      dispatch(updateSetting({ lastChanged: newSettings.lastChanged }));
-      localStorage.setItem("owb.settings", JSON.stringify(newSettings));
+      markListsChanged();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [list]);
@@ -423,10 +420,8 @@ export const Header = ({
                 spaceTop
                 autoHeight
                 onClick={() => {
-                  uploadLocalDataToDropbox({ dispatch, settings });
-                  dispatch(
-                    updateLogin({ isSyncing: true, syncConflict: false }),
-                  );
+                  uploadLocalDataToDropbox({ dispatch });
+                  dispatch(updateLogin({ syncConflict: false }));
                 }}
               >
                 <FormattedMessage id="header.useLocal" />
@@ -438,9 +433,7 @@ export const Header = ({
                 autoHeight
                 onClick={() => {
                   downloadRemoteDataFromDropbox({ dispatch });
-                  dispatch(
-                    updateLogin({ isSyncing: true, syncConflict: false }),
-                  );
+                  dispatch(updateLogin({ syncConflict: false }));
                 }}
               >
                 <FormattedMessage id="header.useRemote" />
