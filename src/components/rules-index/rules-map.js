@@ -125,6 +125,13 @@ const additionalOWBRules = {
 };
 
 export const synonyms = {
+  "khemrian spearmen": "armies of khemri",
+  "royal honour guard": "armies of rasetra",
+  "zandrian charioteers": "armies of zandri",
+  "royal archers": "armies of lybaras",
+  "alabaster sentinels": "armies of quatar",
+  "bhagaran cavalry": "armies of bhagar",
+  "bhagaran horse archers": "armies of bhagar",
   "the witch": "suffer not...",
   "the revenant": "suffer not...",
   "the mutant": "suffer not...",
@@ -367,6 +374,80 @@ const getRenegadeRuleData = (path, exportData) => ({
 });
 
 /**
+ * Pages of the army composition lists, by army composition ID
+ */
+const armyCompositionPages = {
+  "renegade-crowns": `${WHFB_RULES_URL}/warhammer-armies/renegade-crowns`,
+  "empire-of-man": `${WHFB_RULES_URL}/warhammer-armies/empire-of-man-army-list`,
+  "city-state-of-nuln": `${WHFB_RULES_URL}/warhammer-armies/city-state-of-nuln`,
+  "knightly-order-panther": `${WHFB_RULES_URL}/warhammer-armies/knightly-order`,
+  "knightly-order-white-wolf": `${WHFB_RULES_URL}/warhammer-armies/knightly-order`,
+  "knightly-order-blazing-sun": `${WHFB_RULES_URL}/warhammer-armies/knightly-order`,
+  "knightly-order-morr": `${WHFB_RULES_URL}/warhammer-armies/knightly-order`,
+  "knightly-order-fiery-heart": `${WHFB_RULES_URL}/warhammer-armies/knightly-order`,
+  "witchfinders-crusade-bm": `${WHFB_RULES_URL}/warhammer-armies/witchfinders-crusade`,
+  "orc-and-goblin-tribes": `${WHFB_RULES_URL}/warhammer-armies/orc-and-goblin-tribes-army-list`,
+  "nomadic-waaagh": `${WHFB_RULES_URL}/warhammer-armies/nomadic-waaagh`,
+  "troll-horde": `${WHFB_RULES_URL}/warhammer-armies/troll-horde`,
+  "black-orc-brawlerz-bm": `${WHFB_RULES_URL}/warhammer-armies/black-orc-brawlerz`,
+  "dwarfen-mountain-holds": `${WHFB_RULES_URL}/warhammer-armies/dwarfen-mountain-holds-army-list`,
+  "royal-clan": `${WHFB_RULES_URL}/warhammer-armies/royal-clans`,
+  "expeditionary-force": `${WHFB_RULES_URL}/warhammer-armies/expeditionary-force`,
+  "slayer-host": `${WHFB_RULES_URL}/warhammer-armies/slayer-host`,
+  "guardians-of-the-underway-bm": `${WHFB_RULES_URL}/warhammer-armies/guardians-of-the-underway`,
+  "warriors-of-chaos": `${WHFB_RULES_URL}/warhammer-armies/warriors-of-chaos-army-list`,
+  "wolves-of-the-sea": `${WHFB_RULES_URL}/warhammer-armies/wolves-of-the-sea`,
+  "heralds-of-darkness": `${WHFB_RULES_URL}/warhammer-armies/heralds-of-darkness`,
+  "hordes-of-chaos": `${WHFB_RULES_URL}/warhammer-armies/hordes-of-chaos`,
+  "ruinous-cults-bm": `${WHFB_RULES_URL}/warhammer-armies/ruinous-cults`,
+  "kingdom-of-bretonnia": `${WHFB_RULES_URL}/warhammer-armies/kingdom-of-bretonnia-army-list`,
+  "errantry-crusades": `${WHFB_RULES_URL}/warhammer-armies/errantry-crusade`,
+  "bretonnian-exiles": `${WHFB_RULES_URL}/warhammer-armies/bretonnian-exiles`,
+  "questing-host": `${WHFB_RULES_URL}/warhammer-armies/questing-host`,
+  "beastmen-brayherds": `${WHFB_RULES_URL}/warhammer-armies/beastmen-brayherds-army-list`,
+  "minotaur-blood-herd": `${WHFB_RULES_URL}/warhammer-armies/minotaur-blood-herd`,
+  "wild-herd": `${WHFB_RULES_URL}/warhammer-armies/wild-herd`,
+  "centigor-warherds-bm": `${WHFB_RULES_URL}/warhammer-armies/centigor-warherds`,
+  "wood-elf-realms": `${WHFB_RULES_URL}/warhammer-armies/wood-elf-realms-army-list`,
+  "orions-wild-hunt": `${WHFB_RULES_URL}/warhammer-armies/orions-wild-hunt`,
+  "host-of-talsyn": `${WHFB_RULES_URL}/warhammer-armies/host-of-talsyn`,
+  "spirits-of-the-forest": `${WHFB_RULES_URL}/warhammer-armies/spirits-of-the-forest`,
+  "kinbands-of-fyr-darric-bm": `${WHFB_RULES_URL}/warhammer-armies/kinbands-of-fyr-darric`,
+  "tomb-kings-of-khemri": `${WHFB_RULES_URL}/warhammer-armies/tomb-kings-of-khemri-army-list`,
+  "nehekharan-royal-hosts": `${WHFB_RULES_URL}/warhammer-armies/nehekharan-royal-host`,
+  "mortuary-cults": `${WHFB_RULES_URL}/warhammer-armies/mortuary-cult`,
+  "barrow-kingdoms": `${WHFB_RULES_URL}/warhammer-armies/barrow-kingdoms`,
+  "high-elf-realms": `${WHFB_RULES_URL}/warhammer-armies/high-elf-realms-army-list`,
+  "the-chracian-warhost": `${WHFB_RULES_URL}/warhammer-armies/the-chracian-warhost`,
+  "sea-guard-garrison": `${WHFB_RULES_URL}/warhammer-armies/sea-guard-garrison`,
+  "dark-elves": `${WHFB_RULES_URL}/warhammer-armies/dark-elves-legacy-army-list`,
+  "de-renegade": `${RENEGADE_RULES_URL}/army/dark-elves-renegade`,
+  skaven: `${WHFB_RULES_URL}/warhammer-armies/skaven-legacy-army-list`,
+  "sk-renegade": `${RENEGADE_RULES_URL}/army/skaven-renegade`,
+  "vampire-counts": `${WHFB_RULES_URL}/warhammer-armies/vampire-counts-legacy-army-list`,
+  "vc-renegade": `${RENEGADE_RULES_URL}/army/vampire-counts-renegade`,
+  "daemons-of-chaos": `${WHFB_RULES_URL}/warhammer-armies/daemons-of-chaos-legacy-army-list`,
+  "doc-renegade": `${RENEGADE_RULES_URL}/army/daemons-of-chaos-renegade`,
+  "ogre-kingdoms": `${WHFB_RULES_URL}/warhammer-armies/ogre-kingdoms-legacy-army-list`,
+  "ok-renegade": `${RENEGADE_RULES_URL}/army/ogre-kingdoms-renegade`,
+  lizardmen: `${WHFB_RULES_URL}/warhammer-armies/lizardmen-legacy-army-list`,
+  "lm-renegade": `${RENEGADE_RULES_URL}/army/lizardmen-renegade`,
+  "chaos-dwarfs": `${WHFB_RULES_URL}/warhammer-armies/chaos-dwarfs-legacy-army-list`,
+  "cd-renegade": `${RENEGADE_RULES_URL}/army/chaos-dwarfs-renegade`,
+  "grand-cathay": `${WHFB_RULES_URL}/warhammer-armies/grand-cathay-army-list`,
+  "jade-fleet": `${WHFB_RULES_URL}/warhammer-armies/jade-fleet`,
+  "warriors-of-wind-and-field": `${WHFB_RULES_URL}/warhammer-armies/warriors-of-wind-and-field`,
+};
+const ARMY_COMPOSITION_PREFIX = "army-composition:";
+
+/**
+ * Rule name of an army composition list. It is prefixed, because IDs like
+ * "skaven" could also be the name of a rule.
+ */
+export const getArmyCompositionRuleName = (armyComposition) =>
+  `${ARMY_COMPOSITION_PREFIX}${armyComposition}`;
+
+/**
  * Resolves a rule name to its rules index entry.
  * In renegade lists, {renegade} rules link to the renegade rules index
  * and never fall back to tow.whfb.app. Untagged names link there too
@@ -377,6 +458,21 @@ const getRenegadeRuleData = (path, exportData) => ({
  * @returns {{url: string, page?: string, stats?: array}|undefined}
  */
 export const getRuleData = (name = "", armyComposition) => {
+  if (name.startsWith(ARMY_COMPOSITION_PREFIX)) {
+    const url =
+      armyCompositionPages[name.slice(ARMY_COMPOSITION_PREFIX.length)];
+
+    if (!url) {
+      return undefined;
+    }
+
+    return {
+      url: url.startsWith(RENEGADE_RULES_URL)
+        ? `${url}?minimal=true&theme=light`
+        : `${url}?minimal=true&utm_source=owb&utm_medium=referral`,
+    };
+  }
+
   const isRenegadeList = armyComposition?.endsWith("-renegade");
 
   if (isRenegadeList && name.toLowerCase().includes("renegade")) {

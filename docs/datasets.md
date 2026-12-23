@@ -48,9 +48,33 @@ You can also use our [Datasets editor](https://old-world-builder.com/datasets), 
   "allowedDetachments": Array[String], // IDs of units that can be taken as detachment
   "minDetachmentSize": Number, // Minimum detachment size
   "maxDetachmentSize": Number, // Maximum detachment size
+  "dynasty": { // Dynasty specific additions to the notes and special rules of the army composition, optional
+    [dynasty ID]: { // Example: "zandri"
+      "notes": { // Optional
+        "name_en": String,
+        "name_de": String,
+        "name_fr": String,
+        "name_es": String,
+        "name_it": String,
+        "name_pl": String,
+        "name_cn": String
+      },
+      "specialRules": { // Optional
+        "name_en": String,
+        "name_de": String,
+        "name_fr": String,
+        "name_es": String,
+        "name_it": String,
+        "name_pl": String,
+        "name_cn": String,
+        "requiresMount": [String] // English names of mounts, one of them must be selected, optional
+      }
+    }
+  },
   "armyComposition": { // Army composition specific options, optional
     [army composition ID]: { // Example: "troll-horde"
       "category": "characters" | "core" | "special" | "rare", // Category where the unit can be added
+      "dynasty": [dynasty IDs], // Only available for those dynasties, optional
       "notes": { // Optional
         "name_en": String,
         "name_de": String,
@@ -164,6 +188,11 @@ You can also use our [Datasets editor](https://old-world-builder.com/datasets), 
       "minimum": Number, // Minimum number of this option
       "maximum": Number, // Maximum number of this option
       "armyComposition": [army composition IDs], // Optional
+      "dynasty": [dynasty IDs], // Only available for those dynasties, optional
+      "specialRules": { // Special rules the unit gains with this option, optional
+        "name_en": String, // Also "name_de" etc.
+        "replaces": String // English name of the special rule that is replaced, optional
+      },
       "requiredMagicItem": String, // Name of a required magic item
       "notes": { // Optional
         "name_en": String,
@@ -235,6 +264,7 @@ You can also use our [Datasets editor](https://old-world-builder.com/datasets), 
       "name_cn": String
       "types": [String],
       "maxPoints": Number, // Optional
+      "dynasty": { [dynasty ID]: { "maxPoints": Number } }, // Different maximum points for a dynasty, optional
       "notes": { // Optional
         "name_en": String,
         "name_de": String,

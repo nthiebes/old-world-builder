@@ -3,7 +3,7 @@ import classNames from "classnames";
 import { nameMap } from "../pages/magic";
 import { rulesMap, synonyms } from "../components/rules-index";
 import loresOfMagicWithSpells from "../assets/lores-of-magic-with-spells.json";
-import { normalizeRuleName } from "./string";
+import { matchesRestriction, normalizeRuleName } from "./string";
 
 export const getUnitRuleData = (unitName) => {
   const normalizedRuleName = normalizeRuleName(unitName);
@@ -66,6 +66,7 @@ export const getAllOptions = (
     pageNumbers,
     armyComposition,
     compositionRule,
+    dynasty,
   } = {},
 ) => {
   const language = overrideLanguage || localStorage.getItem("lang");
@@ -91,7 +92,7 @@ export const getAllOptions = (
           options.forEach((option) => {
             if (
               (option.active || option.alwaysActive) &&
-              optionIsAvailable(option, armyComposition, compositionRule)
+              optionIsAvailable(option, armyComposition, compositionRule, dynasty)
             ) {
               selectedOptions.push(option.name_en);
             }
@@ -187,7 +188,7 @@ export const getAllOptions = (
             (active && !requiredMagicItem) ||
             (active && requiredMagicItem && unitHasItem({ items }, requiredMagicItem))
           ) && (
-            optionIsAvailable({armyComposition: optionArmyComposition, ...entry}, armyComposition, compositionRule)
+            optionIsAvailable({armyComposition: optionArmyComposition, ...entry}, armyComposition, compositionRule, dynasty)
           )
         ) {
           let optionEntry = entry[`name_${language}`] || name_en;
@@ -392,6 +393,79 @@ export const getUnitName = ({ unit, language }) => {
     / *\{[^)]*\}/g,
     "",
   );
+};
+
+/**
+ * Gets the special rules of a unit, including those it gains from its dynasty
+ * (if it has the required mount) and from selected options.
+ */
+export const getUnitSpecialRules = ({ unit, armyComposition, dynasty }) => {
+  const specialRules =
+    unit.armyComposition?.[armyComposition]?.specialRules || unit.specialRules;
+  // Allies and mercenaries don't belong to the dynasty
+  const dynastyRules = unit.army
+    ? undefined
+    : unit.dynasty?.[dynasty]?.specialRules;
+  const hasRequiredMount =
+    !dynastyRules?.requiresMount ||
+    unit.mounts?.some(
+      (mount) =>
+        mount.active && dynastyRules.requiresMount.includes(mount.name_en),
+    );
+  const additionalRules = [
+    ...(dynastyRules && hasRequiredMount ? [dynastyRules] : []),
+    ...(unit.options || [])
+      .filter((option) => option.active && option.specialRules)
+      .map((option) => option.specialRules),
+  ];
+
+  if (!specialRules?.name_en || additionalRules.length === 0) {
+    return specialRules;
+  }
+
+  return additionalRules.reduce((result, { replaces, ...rules }) => {
+    // The rules have the same order in every language
+    const replacedIndex = result.name_en.split(", ").indexOf(replaces);
+
+    return Object.fromEntries(
+      Object.entries(result).map(([key, value]) => {
+        const names = (value || result.name_en).split(", ");
+        const newNames = rules[key] || rules.name_en;
+
+        if (replacedIndex >= 0) {
+          names[replacedIndex] = newNames;
+        } else {
+          names.push(newNames);
+        }
+
+        return [key, names.join(", ")];
+      }),
+    );
+  }, specialRules);
+};
+
+/**
+ * Gets the limitations of a unit. Those of the dynasty are added to the ones of
+ * the army composition, because both apply.
+ */
+export const getUnitNotes = ({
+  unit,
+  armyComposition,
+  compositionRule,
+  dynasty,
+  language,
+}) => {
+  const composition = unit.armyComposition?.[armyComposition];
+  const compositionRuleNotes =
+    composition?.compositionRule?.[compositionRule]?.notes;
+  const notes = compositionRuleNotes
+    ? [compositionRuleNotes]
+    : [composition?.notes || unit.notes, unit.dynasty?.[dynasty]?.notes];
+
+  return notes
+    .map((note) => note?.[`name_${language}`] || note?.name_en)
+    .filter(Boolean)
+    .join(", ");
 };
 
 export const getUnitOptionNotes = ({
@@ -811,28 +885,12 @@ export const getUnitStrength = (unit, includeDetachments) => {
 
 /**
  * Checks an option's restrictions (which may be undefined) against the army's
- * army composition and composition rules to see if the option is available.
+ * army composition, composition rules and dynasty to see if the option is available.
  */
-export const optionIsAvailable = (option, armyComp, compRule) => {
+export const optionIsAvailable = (option, armyComp, compRule, dynasty) => {
   return (
     matchesRestriction(option.armyComposition, armyComp) &&
-    matchesRestriction(option.compositionRule, compRule)
+    matchesRestriction(option.compositionRule, compRule) &&
+    matchesRestriction(option.dynasty, dynasty)
   );
-};
-
-/**
- * A restriction is either missing, a string or an array of allowed values.
- * Object-shaped values (e.g. `{ "royal-clan": { maxPoints } }` on items) are
- * per-composition overrides, not restrictions, so they always match.
- */
-const matchesRestriction = (restriction, value) => {
-  if (!restriction) {
-    return true;
-  }
-
-  if (typeof restriction === "string" || Array.isArray(restriction)) {
-    return restriction.includes(value);
-  }
-
-  return true;
 };

@@ -303,9 +303,9 @@ export const Editor = ({ isMobile }) => {
         <section>
           {errors
             .filter(({ section }) => section === "global" || section === "home")
-            .map(({ message }) => (
+            .map(({ message, diff }) => (
               <ErrorMessage key={message} spaceAfter spaceBefore={isMobile}>
-                <FormattedMessage id={message} />
+                <FormattedMessage id={message} values={{ diff }} />
               </ErrorMessage>
             ))}
         </section>
@@ -338,6 +338,7 @@ export const Editor = ({ isMobile }) => {
               listId={listId}
               armyComposition={armyComposition}
               compositionRule={compositionRule}
+              dynasty={list.dynasty}
             />
 
             <Button
@@ -381,6 +382,7 @@ export const Editor = ({ isMobile }) => {
               listId={listId}
               armyComposition={armyComposition}
               compositionRule={compositionRule}
+              dynasty={list.dynasty}
             />
 
             <Button
@@ -424,6 +426,7 @@ export const Editor = ({ isMobile }) => {
               listId={listId}
               armyComposition={armyComposition}
               compositionRule={compositionRule}
+              dynasty={list.dynasty}
             />
 
             {errors
@@ -484,6 +487,7 @@ export const Editor = ({ isMobile }) => {
             listId={listId}
             armyComposition={armyComposition}
             compositionRule={compositionRule}
+            dynasty={list.dynasty}
           />
 
           {errors
@@ -542,6 +546,7 @@ export const Editor = ({ isMobile }) => {
             listId={listId}
             armyComposition={armyComposition}
             compositionRule={compositionRule}
+            dynasty={list.dynasty}
           />
 
           {errors
@@ -600,6 +605,7 @@ export const Editor = ({ isMobile }) => {
             listId={listId}
             armyComposition={armyComposition}
             compositionRule={compositionRule}
+            dynasty={list.dynasty}
           />
 
           {errors
@@ -665,6 +671,7 @@ export const Editor = ({ isMobile }) => {
                 listId={listId}
                 armyComposition={armyComposition}
                 compositionRule={compositionRule}
+                dynasty={list.dynasty}
               />
 
               {errors
@@ -728,6 +735,7 @@ export const Editor = ({ isMobile }) => {
                 listId={listId}
                 armyComposition={armyComposition}
                 compositionRule={compositionRule}
+                dynasty={list.dynasty}
               />
 
               {errors
@@ -779,6 +787,7 @@ export const OrderableUnitList = ({
   listId,
   armyComposition,
   compositionRule,
+  dynasty,
 }) => {
   const dispatch = useDispatch();
   const location = useLocation();
@@ -818,7 +827,13 @@ export const OrderableUnitList = ({
                 id: "app.points",
               })}`}</i>
             </div>
-            <p>{getAllOptions(unit, { armyComposition, compositionRule })}</p>
+            <p>
+              {getAllOptions(unit, {
+                armyComposition,
+                compositionRule,
+                dynasty,
+              })}
+            </p>
           </ListItem>
         ))}
     </OrderableList>

@@ -22,6 +22,23 @@ export const equalsOrIncludes = (strOrArray, x) =>
   x === strOrArray || (Array.isArray(strOrArray) && strOrArray.includes(x));
 
 /**
+ * A restriction is either missing, a string or an array of allowed values.
+ * Object-shaped values (e.g. `{ "royal-clan": { maxPoints } }` on items) are
+ * per-composition overrides, not restrictions, so they always match.
+ */
+export const matchesRestriction = (restriction, value) => {
+  if (!restriction) {
+    return true;
+  }
+
+  if (typeof restriction === "string" || Array.isArray(restriction)) {
+    return restriction.includes(value);
+  }
+
+  return true;
+};
+
+/**
  * Picks out the various localized names of a unit or item object
  * and puts them in a nice object for easy attribute spreading
  */

@@ -6,17 +6,21 @@ import classNames from "classnames";
 
 import { Button } from "../../components/button";
 import { Header, Main } from "../../components/page";
-import { Select } from "../../components/select";
+import { Select, SelectWithRule } from "../../components/select";
 import { Expandable } from "../../components/expandable";
 import { Icon } from "../../components/icon";
 import { NumberInput } from "../../components/number-input";
 import { getGameSystems } from "../../utils/game-systems";
+import { getDynasties, getDynastyRuleName } from "../../utils/dynasties";
 import { getRandomId } from "../../utils/id";
 import { saveLocalLists } from "../../utils/list";
 import { useLanguage } from "../../utils/useLanguage";
 import { setLists } from "../../state/lists";
 import { updateSetting } from "../../state/settings";
-import { RulesIndex, RuleWithIcon } from "../../components/rules-index";
+import {
+  RulesIndex,
+  getArmyCompositionRuleName,
+} from "../../components/rules-index";
 
 import { nameMap } from "../magic";
 
@@ -38,6 +42,7 @@ export const NewList = ({ isMobile }) => {
   const [description, setDescription] = useState("");
   const [points, setPoints] = useState(2000);
   const [armyComposition, setArmyComposition] = useState("empire-of-man");
+  const [dynasty, setDynasty] = useState(null);
   const [version, setVersion] = useState(null);
   const [redirect, setRedirect] = useState(null);
   const armies = gameSystems
@@ -46,6 +51,8 @@ export const NewList = ({ isMobile }) => {
   const journalArmies = armies.find(({ id }) => army === id)?.armyComposition;
   const armyGroups = gameSystems.filter(({ id }) => id === game)[0].armyGroups;
   const versions = armies.find(({ id }) => army === id)?.versions;
+  const selectedArmy = armies.find(({ id }) => army === id);
+  const dynasties = getDynasties(selectedArmy, armyComposition);
   const compositionRules = [
     {
       id: "open-war",
@@ -105,6 +112,7 @@ export const NewList = ({ isMobile }) => {
       url: armyData?.url,
       armyComposition,
       compositionRule,
+      ...(dynasty && { dynasty }),
     };
     const newLists = [newList, ...lists];
     const newSettings = { ...settings, lastChanged: new Date().toString() };
@@ -127,6 +135,7 @@ export const NewList = ({ isMobile }) => {
     setArmy(army.id);
     setArmyComposition(armyComposition);
     setVersion(null);
+    setDynasty(null);
     setCompositionRule("open-war");
   };
   const handleArmyChange = (value) => {
@@ -135,6 +144,7 @@ export const NewList = ({ isMobile }) => {
       armies.find(({ id }) => value === id).armyComposition[0],
     );
     setVersion(null);
+    setDynasty(null);
     setCompositionRule("open-war");
   };
   const handleArcaneJournalChange = (value) => {
@@ -142,9 +152,13 @@ export const NewList = ({ isMobile }) => {
 
     setArmyComposition(journalId);
     setVersion(version || null);
+    setDynasty(null);
   };
   const handleCompositionRuleChange = (value) => {
     setCompositionRule(value);
+  };
+  const handleDynastyChange = (value) => {
+    setDynasty(value || null);
   };
   const handlePointsChange = (event) => {
     setPoints(event.target.value);
@@ -265,8 +279,9 @@ export const NewList = ({ isMobile }) => {
               <label htmlFor="arcane-journal">
                 <FormattedMessage id="new.armyComposition" />
               </label>
-              <Select
+              <SelectWithRule
                 id="arcane-journal"
+                ruleName={getArmyCompositionRuleName(armyComposition)}
                 options={armyCompositionOptions}
                 onChange={handleArcaneJournalChange}
                 selected={army}
@@ -288,11 +303,34 @@ export const NewList = ({ isMobile }) => {
             </p>
           ) : null}
 
+          {dynasties.length > 0 && (
+            <>
+              <label htmlFor="dynasty">
+                <FormattedMessage id="new.dynasty" />
+              </label>
+              <SelectWithRule
+                id="dynasty"
+                ruleName={getDynastyRuleName(selectedArmy, dynasty)}
+                options={[
+                  {
+                    id: "",
+                    name_en: intl.formatMessage({ id: "new.noDynasty" }),
+                  },
+                  ...dynasties,
+                ]}
+                onChange={handleDynastyChange}
+                value={dynasty || ""}
+                spaceBottom
+              />
+            </>
+          )}
+
           <label htmlFor="composition-rule">
             <FormattedMessage id="new.armyCompositionRule" />
           </label>
-          <Select
+          <SelectWithRule
             id="composition-rule"
+            ruleName={compositionRule}
             options={compositionRules}
             onChange={handleCompositionRuleChange}
             selected={compositionRule}
@@ -311,11 +349,6 @@ export const NewList = ({ isMobile }) => {
                   id={`new.armyCompositionRuleDescription.${compositionRule}`}
                 />
               </i>
-              <RuleWithIcon
-                name={compositionRule}
-                isDark
-                className="game-view__rule-icon"
-              />
             </p>
           </Expandable>
 

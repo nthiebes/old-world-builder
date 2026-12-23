@@ -9,9 +9,14 @@ import { Stats } from "../../components/stats";
 import { getAllOptions } from "../../utils/unit";
 import { getUnitPoints, getPoints, getAllPoints } from "../../utils/points";
 import { useLanguage } from "../../utils/useLanguage";
-import { getStats, getUnitName } from "../../utils/unit";
+import {
+  getStats,
+  getUnitName,
+  getUnitSpecialRules,
+} from "../../utils/unit";
 import { nameMap } from "../magic";
 import { getGameSystems } from "../../utils/game-systems";
+import { getDynastyName } from "../../utils/dynasties";
 import { normalizeRuleName } from "../../utils/string";
 import { rulesMap, synonyms } from "../../components/rules-index/rules-map";
 import { fetchRuleDescription } from "../../utils/rule-descriptions";
@@ -49,8 +54,11 @@ const collectUniqueRules = (list, armyComposition) => {
       }
     };
     processRules(
-      unit.armyComposition?.[armyComposition]?.specialRules ||
-        unit.specialRules,
+      getUnitSpecialRules({
+        unit,
+        armyComposition,
+        dynasty: list.dynasty,
+      }),
     );
     for (const det of unit.detachments || []) {
       processRules(
@@ -128,6 +136,7 @@ export const Print = () => {
       ? nameMap[list.armyComposition][`name_${language}`] ||
         nameMap[list.armyComposition].name_en
       : "";
+  const dynastyName = getDynastyName({ army, dynasty: list.dynasty, language });
 
   const filters = [
     {
@@ -244,9 +253,11 @@ export const Print = () => {
       <>
         {units.map((unit) => {
           const stats = unit.profile?.stats || getStats(unit, armyComposition);
-          const specialRules =
-            unit.armyComposition?.[armyComposition]?.specialRules ||
-            unit.specialRules;
+          const specialRules = getUnitSpecialRules({
+            unit,
+            armyComposition,
+            dynasty: list.dynasty,
+          });
 
           return (
             <li key={unit.id}>
@@ -274,7 +285,8 @@ export const Print = () => {
                 noMagic: isShowList,
                 pageNumbers: showPageNumbers,
                 armyComposition,
-                compositionRule
+                compositionRule,
+                dynasty: list.dynasty,
               })}
               {showSpecialRules && specialRules ? (
                 <>
@@ -417,7 +429,7 @@ export const Print = () => {
                       list.version ? ` (v${list.version})` : ``
                     }`
                   : ""}
-                ,{" "}
+                {dynastyName ? `, ${dynastyName}` : ""},{" "}
                 <FormattedMessage
                   id={`misc.${list.compositionRule || "open-war"}`}
                 />

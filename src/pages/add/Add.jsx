@@ -140,6 +140,7 @@ export const Add = ({ isMobile }) => {
             getArmyData({
               data,
               armyComposition: list.armyComposition,
+              dynasty: list.dynasty,
             }),
           ),
         );
@@ -167,6 +168,7 @@ export const Add = ({ isMobile }) => {
                 getArmyData({
                   data,
                   armyComposition: list.armyComposition || list.army,
+                  dynasty: list.dynasty,
                 }),
               ),
             );

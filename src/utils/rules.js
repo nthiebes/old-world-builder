@@ -1,3 +1,5 @@
+import { getDynastyUnitRules } from "./dynasties";
+
 export const rules = {
   "grand-army": {
     lords: { maxPercent: 25 },
@@ -5551,12 +5553,19 @@ export const getMinPercentData = ({
 };
 
 /**
- * Gets the limitations and requirements for units in a specified army composition and category
+ * Gets the limitations and requirements for units in a specified army composition and category,
+ * including those of the dynasty
  */
-export const getUnitRulesByCategory = (armyComp, category, version) => {
+export const getUnitRulesByCategory = (
+  armyComp,
+  category,
+  version,
+  dynasty,
+) => {
   const rulesToUse = version === "1.5" ? rules15 : rules;
-
-  return rulesToUse[armyComp]
+  const unitRules = rulesToUse[armyComp]
     ? rulesToUse[armyComp][category]?.units || []
     : rulesToUse["grand-army"][category]?.units || [];
+
+  return [...unitRules, ...getDynastyUnitRules(dynasty, armyComp, category)];
 };

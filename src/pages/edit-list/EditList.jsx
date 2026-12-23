@@ -6,9 +6,17 @@ import { Helmet } from "react-helmet-async";
 
 import { Header, Main } from "../../components/page";
 import { NumberInput } from "../../components/number-input";
-import { Select } from "../../components/select";
+import { SelectWithRule } from "../../components/select";
+import {
+  RulesIndex,
+  RuleWithIcon,
+  getArmyCompositionRuleName,
+} from "../../components/rules-index";
 import { Icon } from "../../components/icon";
 import { updateList } from "../../state/lists";
+import { setArmy } from "../../state/army";
+import { getGameSystems } from "../../utils/game-systems";
+import { getDynasties, getDynastyRuleName } from "../../utils/dynasties";
 import { useLanguage } from "../../utils/useLanguage";
 
 import { nameMap } from "../magic";
@@ -48,6 +56,11 @@ export const EditList = ({ isMobile }) => {
     state.lists.find(({ id }) => listId === id),
   );
 
+  const army = getGameSystems()
+    .find(({ id }) => id === list?.game)
+    ?.armies.find(({ id }) => id === list.army);
+  const dynasties = getDynasties(army, list?.armyComposition || list?.army);
+
   const handlePointsChange = (event) => {
     dispatch(
       updateList({
@@ -79,6 +92,16 @@ export const EditList = ({ isMobile }) => {
         compositionRule: value,
       }),
     );
+  };
+  const handleDynastyChange = (value) => {
+    dispatch(
+      updateList({
+        listId,
+        dynasty: value || null,
+      }),
+    );
+    // The available units depend on the dynasty
+    dispatch(setArmy(null));
   };
 
   useEffect(() => {
@@ -114,6 +137,8 @@ export const EditList = ({ isMobile }) => {
         />
       )}
 
+      <RulesIndex />
+
       <MainComponent>
         {!isMobile && (
           <Header
@@ -131,7 +156,14 @@ export const EditList = ({ isMobile }) => {
             nameMap[list.armyComposition]?.name_en ||
             nameMap[list.army]?.[`name_${language}`] ||
             nameMap[list.army]?.name_en
-          }${list.version ? ` (v${list.version})` : ``}`}
+          }${list.version ? ` (v${list.version})` : ``}`}{" "}
+          <RuleWithIcon
+            name={getArmyCompositionRuleName(
+              list.armyComposition || list.army,
+            )}
+            isDark
+            className="edit__rule-icon"
+          />
         </p>
         <label htmlFor="name" className="edit__label">
           <FormattedMessage id="misc.name" />
@@ -169,11 +201,33 @@ export const EditList = ({ isMobile }) => {
           required
           interval={50}
         />
+        {dynasties.length > 0 && (
+          <>
+            <label htmlFor="dynasty">
+              <FormattedMessage id="new.dynasty" />
+            </label>
+            <SelectWithRule
+              id="dynasty"
+              ruleName={getDynastyRuleName(army, list.dynasty)}
+              options={[
+                {
+                  id: "",
+                  name_en: intl.formatMessage({ id: "new.noDynasty" }),
+                },
+                ...dynasties,
+              ]}
+              onChange={handleDynastyChange}
+              value={list.dynasty || ""}
+              spaceBottom
+            />
+          </>
+        )}
         <label htmlFor="composition-rule">
           <FormattedMessage id="new.armyCompositionRule" />
         </label>
-        <Select
+        <SelectWithRule
           id="composition-rule"
+          ruleName={list.compositionRule || "open-war"}
           options={compositionRules}
           onChange={handleCompositionRuleChange}
           selected={list.compositionRule || "open-war"}
