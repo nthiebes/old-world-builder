@@ -12,6 +12,7 @@ import {
   deselectDynastyOptions,
 } from "./dynasties";
 import { getUnitPoints } from "./points";
+import { getUnitNotes, getUnitRuleData } from "./unit";
 import { validateList } from "./validation";
 
 const GRAND_ARMY = "tomb-kings-of-khemri";
@@ -388,5 +389,93 @@ describe("dynasty validation", () => {
 
     expect(hasError(makeBhagar(1999), error)).toBe(true);
     expect(hasError(makeBhagar(2000), error)).toBe(false);
+  });
+});
+
+describe("dynasty notes", () => {
+  const getNotes = (id, dynasty, options) =>
+    getUnitNotes({
+      unit: getUnit(id, { dynasty, ...options }),
+      armyComposition: options?.composition || GRAND_ARMY,
+      compositionRule: options?.compositionRule || "open-war",
+      dynasty,
+      language: options?.language || "en",
+    });
+
+  test("adds the limitations of the dynasty to the existing ones", () => {
+    const grandArmyNote =
+      "1+ Tomb King or Tomb Prince, 0-1 Tomb King or High Priest per 1000 points";
+
+    expect(getNotes("tomb-king")).toBe(grandArmyNote);
+    expect(getNotes("tomb-king", "khemri")).toBe(
+      `${grandArmyNote}, 0-1 Tomb King`,
+    );
+    expect(getNotes("royal-herald")).toBe("");
+    expect(getNotes("royal-herald", "rasetra")).toBe("1+ Royal Herald");
+    expect(getNotes("royal-herald", "rasetra", { language: "de" })).toBe(
+      "1+ Königlicher Herold",
+    );
+    expect(getNotes("royal-herald", "rasetra", { language: "fr" })).toBe(
+      "1+ Royal Herald",
+    );
+    expect(getNotes("necroserpents-special", "lybaras")).toBe(
+      "0-1 unit of Necroserpents",
+    );
+    expect(getNotes("necroserpents-special", "quatar")).toBe(
+      "0-1 unit of Necroserpents per 1000 points",
+    );
+  });
+
+  test("keeps the notes of the composition rule", () => {
+    expect(
+      getNotes("tomb-king", "khemri", { compositionRule: "battle-march" }),
+    ).toBe("No Tomb Kings or High Priests may be taken in Battle March");
+  });
+
+  test("every unit limited by a dynasty has a note", () => {
+    [GRAND_ARMY, ROYAL_HOST].forEach((composition) => {
+      Object.entries(dynastyRules).forEach(([dynasty, rules]) => {
+        const data = getArmyData({
+          data: dataset,
+          armyComposition: composition,
+          dynasty,
+        });
+        const units = ["characters", "core", "special", "rare"].flatMap(
+          (type) => data[type],
+        );
+        const limitedIds = ["characters", "core", "special", "rare"]
+          .flatMap((type) => rules[type] || [])
+          .filter(
+            ({ armyComposition }) =>
+              !armyComposition || armyComposition.includes(composition),
+          )
+          .flatMap(({ ids }) => ids);
+        const limitedUnits = units.filter(
+          ({ id, name_en, mounts }) =>
+            limitedIds.includes(id) ||
+            rules.maxTroopTypes?.types.includes(
+              getUnitRuleData(name_en)?.troopType,
+            ) ||
+            mounts?.some((mount) =>
+              rules.mountedCharacters?.mounts.includes(mount.name_en),
+            ),
+        );
+
+        expect(limitedUnits.length).toBeGreaterThan(0);
+        limitedUnits.forEach((unit) => {
+          expect(
+            unit.dynastyNotes?.[dynasty] ||
+              unit.armyComposition[composition].notes,
+            `${unit.id} (${dynasty}, ${composition})`,
+          ).toBeTruthy();
+          if (!unit.armyComposition[composition].dynasty) {
+            expect(
+              unit.dynastyNotes?.[dynasty],
+              `${unit.id} (${dynasty}, ${composition})`,
+            ).toBeTruthy();
+          }
+        });
+      });
+    });
   });
 });

@@ -48,6 +48,17 @@ You can also use our [Datasets editor](https://old-world-builder.com/datasets), 
   "allowedDetachments": Array[String], // IDs of units that can be taken as detachment
   "minDetachmentSize": Number, // Minimum detachment size
   "maxDetachmentSize": Number, // Maximum detachment size
+  "dynastyNotes": { // Limitations of a dynasty, added to the notes of the army composition, optional
+    [dynasty ID]: { // Example: "khemri"
+      "name_en": String,
+      "name_de": String,
+      "name_fr": String,
+      "name_es": String,
+      "name_it": String,
+      "name_pl": String,
+      "name_cn": String
+    }
+  },
   "armyComposition": { // Army composition specific options, optional
     [army composition ID]: { // Example: "troll-horde"
       "category": "characters" | "core" | "special" | "rare", // Category where the unit can be added

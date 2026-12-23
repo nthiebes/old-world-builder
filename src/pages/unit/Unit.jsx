@@ -34,6 +34,7 @@ import { getArmyData } from "../../utils/army";
 import { namesForSpread } from "../../utils/string";
 import {
   getUnitName,
+  getUnitNotes,
   getUnitOptionNotes,
   unitHasItem,
   isWizard,
@@ -700,10 +701,13 @@ export const Unit = ({ isMobile, previewData = {} }) => {
   const compositionRule = list?.compositionRule;
   const dynasty = unit.army ? undefined : list?.dynasty;
   const stats = unit.profile?.stats || getStats(unit, unitArmyComposition);
-  const notes =
-    unit?.armyComposition?.[unitArmyComposition]?.compositionRule?.[compositionRule]?.notes ||
-    unit?.armyComposition?.[unitArmyComposition]?.notes || 
-    unit.notes;
+  const notes = getUnitNotes({
+    unit,
+    armyComposition: unitArmyComposition,
+    compositionRule,
+    dynasty,
+    language,
+  });
   const lores =
     unit?.armyComposition?.[unitArmyComposition]?.lores || unit.lores;
 
@@ -766,10 +770,10 @@ export const Unit = ({ isMobile, previewData = {} }) => {
             navigationIcon="more"
           />
         )}
-        {notes && notes.name_en ? (
+        {notes ? (
           <p className="unit__notes">
             <Icon symbol="error" className="unit__notes-icon" />
-            {notes[`name_${language}`] || notes.name_en}
+            {notes}
           </p>
         ) : null}
         {stats.length > 0 && (

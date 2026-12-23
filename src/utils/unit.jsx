@@ -395,6 +395,30 @@ export const getUnitName = ({ unit, language }) => {
   );
 };
 
+/**
+ * Gets the limitations of a unit. Those of the dynasty are added to the ones of
+ * the army composition, because both apply.
+ */
+export const getUnitNotes = ({
+  unit,
+  armyComposition,
+  compositionRule,
+  dynasty,
+  language,
+}) => {
+  const composition = unit.armyComposition?.[armyComposition];
+  const compositionRuleNotes =
+    composition?.compositionRule?.[compositionRule]?.notes;
+  const notes = compositionRuleNotes
+    ? [compositionRuleNotes]
+    : [composition?.notes || unit.notes, unit.dynastyNotes?.[dynasty]];
+
+  return notes
+    .map((note) => note?.[`name_${language}`] || note?.name_en)
+    .filter(Boolean)
+    .join(", ");
+};
+
 export const getUnitOptionNotes = ({
   notes,
   key,
