@@ -104,14 +104,14 @@ describe("dynasty data", () => {
     );
   });
 
-  test("Royal Honour Guard costs points per unit, others per model", () => {
+  test("upgrades cost points per model", () => {
     const getUpgradePoints = (id, dynasty, upgrade) =>
       getUnitPoints(getUnit(id, { dynasty, strength: 10, upgrade }), {}) -
       getUnitPoints(getUnit(id, { dynasty, strength: 10 }), {});
 
     expect(
       getUpgradePoints("tomb-guard", "rasetra", "royal-honour-guard"),
-    ).toBe(2);
+    ).toBe(20);
     expect(
       getUpgradePoints("skeleton-warriors", "khemri", "khemrian-spearmen"),
     ).toBe(10);
