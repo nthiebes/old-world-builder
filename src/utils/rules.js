@@ -62,8 +62,7 @@ export const rules = {
       maxPercent: 50,
       units: [
         {
-          // The second ID is used by lists saved before the unit was renamed
-          ids: ["battle-pilgrims-special", "battle-pilgrims"],
+          ids: ["battle-pilgrims-special"],
           min: 0,
           max: 2,
           points: 1000,
@@ -263,8 +262,7 @@ export const rules = {
           points: 1000,
         },
         {
-          // The second ID is used by lists saved before the unit was renamed
-          ids: ["battle-pilgrims-special", "battle-pilgrims"],
+          ids: ["battle-pilgrims-special"],
           min: 0,
           max: 2,
           points: 1000,
@@ -1323,8 +1321,7 @@ export const rules = {
       maxPercent: 50,
       units: [
         {
-          // "cygor" is used by lists saved before the unit was renamed
-          ids: ["jabberslythe", "cygor-special", "cygor"],
+          ids: ["jabberslythe", "cygor-special"],
           min: 0,
           max: 1,
           requiresGeneral: true,
@@ -1458,8 +1455,7 @@ export const rules = {
           perUnit: true,
         },
         {
-          // The second ID is used by lists saved before the unit was renamed
-          ids: ["tuskgor-chariots", "tuskgor-chariots-"],
+          ids: ["tuskgor-chariots"],
           min: 0,
           max: 1,
           points: 1000,
@@ -2615,8 +2611,6 @@ export const rules = {
       units: [
         {
           ids: ["sisters-of-the-thorn"],
-          // Older lists contain the unit as a special choice
-          requiredByType: "all",
           min: 0,
           max: 1,
           points: 1000,
