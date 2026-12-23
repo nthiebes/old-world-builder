@@ -62,7 +62,7 @@ export const rules = {
       maxPercent: 50,
       units: [
         {
-          ids: ["battle-pilgrims"],
+          ids: ["battle-pilgrims-special"],
           min: 0,
           max: 2,
           points: 1000,
@@ -262,7 +262,7 @@ export const rules = {
           points: 1000,
         },
         {
-          ids: ["battle-pilgrims"],
+          ids: ["battle-pilgrims-special"],
           min: 0,
           max: 2,
           points: 1000,
@@ -1321,7 +1321,7 @@ export const rules = {
       maxPercent: 50,
       units: [
         {
-          ids: ["jabberslythe", "cygor"],
+          ids: ["jabberslythe", "cygor-special"],
           min: 0,
           max: 1,
           requiresGeneral: true,
@@ -1455,7 +1455,7 @@ export const rules = {
           perUnit: true,
         },
         {
-          ids: ["tuskgor-chariots-"],
+          ids: ["tuskgor-chariots"],
           min: 0,
           max: 1,
           points: 1000,
@@ -1827,7 +1827,7 @@ export const rules = {
           points: 1000,
         },
         {
-          ids: ["dwarf-cart"],
+          ids: ["dwarf-cart-bugman"],
           min: 0,
           max: 1,
           points: 1000,
@@ -2418,7 +2418,7 @@ export const rules = {
       minPercent: 25,
       units: [
         {
-          ids: ["inner-circle-knights-fiery-knights-core"],
+          ids: ["inner-circle-knights-fiery-heart-core"],
           min: 0,
           max: 1,
         },
@@ -2605,6 +2605,9 @@ export const rules = {
     },
     special: {
       maxPercent: 50,
+    },
+    rare: {
+      maxPercent: 25,
       units: [
         {
           ids: ["sisters-of-the-thorn"],
@@ -2612,11 +2615,6 @@ export const rules = {
           max: 1,
           points: 1000,
         },
-      ],
-    },
-    rare: {
-      maxPercent: 25,
-      units: [
         {
           ids: ["waywatchers"],
           min: 0,
