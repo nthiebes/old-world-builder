@@ -13,6 +13,7 @@ import {
   RulesLinksText,
   RulesWithIcon,
   RuleWithIcon,
+  getArmyCompositionRuleName,
 } from "../../components/rules-index";
 import { GeneratedSpells } from "../../components/generated-spells/GeneratedSpells";
 import {
@@ -30,6 +31,9 @@ import {
 import { editUnit } from "../../state/lists";
 import { updateSetting } from "../../state/settings";
 import { getGameSystems } from "../../utils/game-systems";
+import { getDynastyName, getDynastyRuleName } from "../../utils/dynasties";
+
+import { nameMap } from "../magic";
 
 import "./GameView.css";
 
@@ -98,6 +102,30 @@ export const GameView = () => {
   const game = gameSystems.find((game) => game.id === list.game);
   const army = game.armies.find((army) => army.id === list.army);
   const armyName = army[`name_${language}`] || army.name_en;
+  const armyCompositionName =
+    armyComposition === list.army
+      ? intl.formatMessage({ id: "new.grandArmy" })
+      : nameMap[armyComposition]?.[`name_${language}`] ||
+        nameMap[armyComposition]?.name_en;
+  const listRules = [
+    {
+      id: "new.armyComposition",
+      name:
+        armyCompositionName &&
+        `${armyCompositionName}${list.version ? ` (v${list.version})` : ""}`,
+      ruleName: getArmyCompositionRuleName(armyComposition),
+    },
+    {
+      id: "new.armyCompositionRule",
+      name: intl.formatMessage({ id: `misc.${compositionRule || "open-war"}` }),
+      ruleName: compositionRule || "open-war",
+    },
+    {
+      id: "new.dynasty",
+      name: getDynastyName({ army, dynasty: list.dynasty, language }),
+      ruleName: getDynastyRuleName(army, list.dynasty),
+    },
+  ].filter(({ name }) => name);
   const getUnitVictoryPoints = (unitId) => {
     let allPoints = 0;
     let detachmentsSum = 0;
@@ -655,6 +683,23 @@ export const GameView = () => {
       />
 
       <Main className="game-view">
+        <ul className="game-view__list-rules">
+          {listRules.map(({ id, name, ruleName }) => (
+            <li key={id}>
+              <span>
+                <b>
+                  <FormattedMessage id={id} />:
+                </b>{" "}
+                {name}
+              </span>
+              <RuleWithIcon
+                name={ruleName}
+                isDark
+                className="game-view__rule-icon"
+              />
+            </li>
+          ))}
+        </ul>
         {list.characters.length > 0 && (
           <section className="game-view__section">
             <header className="editor__header">
