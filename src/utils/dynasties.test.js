@@ -12,7 +12,7 @@ import {
   deselectDynastyOptions,
 } from "./dynasties";
 import { getUnitPoints } from "./points";
-import { getUnitNotes, getUnitRuleData } from "./unit";
+import { getUnitNotes, getUnitRuleData, getUnitSpecialRules } from "./unit";
 import { validateList } from "./validation";
 
 const GRAND_ARMY = "tomb-kings-of-khemri";
@@ -477,5 +477,92 @@ describe("dynasty notes", () => {
         });
       });
     });
+  });
+});
+
+describe("dynasty special rules", () => {
+  const getRules = (id, dynasty, { language = "en", ...options } = {}) =>
+    getUnitSpecialRules({
+      unit: { ...getUnit(id, { dynasty, ...options }), army: options.army },
+      armyComposition: GRAND_ARMY,
+      dynasty,
+    })[`name_${language}`].split(", ");
+
+  test("Lybaras and Quatar grant rules to Kings and Princes", () => {
+    ["tomb-king", "tomb-prince"].forEach((id) => {
+      expect(getRules(id, "lybaras")).toEqual([
+        ...getRules(id),
+        "Hatred (all enemies)",
+        "Poisoned Attacks",
+      ]);
+      expect(getRules(id, "quatar")).toContain("Commander of Constructs");
+    });
+    expect(getRules("tomb-king", "lybaras", { language: "de" })).toContain(
+      "Giftattacken",
+    );
+    expect(getRules("royal-herald", "lybaras")).toEqual(
+      getRules("royal-herald"),
+    );
+  });
+
+  test("allies don't gain rules of the dynasty", () => {
+    expect(getRules("tomb-king", "lybaras", { army: ROYAL_HOST })).toEqual(
+      getRules("tomb-king"),
+    );
+  });
+
+  test("First Charge depends on the mount", () => {
+    const hasFirstCharge = (dynasty, mount) =>
+      ["tomb-king", "tomb-prince", "royal-herald"].map((id) =>
+        getRules(id, dynasty, { mount }).includes("First Charge"),
+      );
+    const all = [true, true, true];
+    const none = [false, false, false];
+
+    expect(hasFirstCharge("zandri", "Skeleton Chariot")).toEqual(all);
+    expect(hasFirstCharge("zandri", "Barded Skeletal Steed")).toEqual(none);
+    expect(hasFirstCharge("zandri")).toEqual(none);
+    expect(hasFirstCharge("bhagar", "Skeletal Steed {tomb kings}")).toEqual(
+      all,
+    );
+    expect(hasFirstCharge("bhagar", "Barded Skeletal Steed")).toEqual(all);
+    expect(hasFirstCharge("bhagar", "Skeleton Chariot")).toEqual(none);
+    expect(hasFirstCharge("khemri", "Skeleton Chariot")).toEqual(none);
+  });
+
+  test("upgrades add or replace rules in every language", () => {
+    const honourGuard = { upgrade: "royal-honour-guard" };
+    const sentinels = { upgrade: "alabaster-sentinels" };
+
+    expect(getRules("tomb-guard", "rasetra")).toContain("Cleaving Blow");
+    ["tomb-guard", "tomb-guard-core"].forEach((id) => {
+      const rules = getRules(id, "rasetra", honourGuard);
+      const rulesDe = getRules(id, "rasetra", {
+        ...honourGuard,
+        language: "de",
+      });
+
+      expect(rules).toContain("Killing Blow");
+      expect(rules).not.toContain("Cleaving Blow");
+      expect(rulesDe).toContain("Todesstoß");
+      expect(rulesDe).not.toContain("Spaltender Hieb");
+    });
+    ["ushabti", "ushabti-special", "venerable-ushabti"].forEach((id) => {
+      const rules = getRules(id, "quatar", sentinels);
+      const rulesDe = getRules(id, "quatar", { ...sentinels, language: "de" });
+
+      expect(rules).toContain("Indomitable (2)");
+      expect(rules).not.toContain("Indomitable (1)");
+      expect(rulesDe).toContain("Unverwüstlich (2)");
+      expect(rulesDe).not.toContain("Unverwüstlich (1)");
+    });
+    expect(
+      getRules("skeleton-horsemen", "bhagar", { upgrade: "bhagaran-cavalry" }),
+    ).toContain("First Charge");
+    expect(
+      getRules("skeleton-horse-archers", "bhagar", {
+        upgrade: "bhagaran-horse-archers",
+      }),
+    ).toContain("Vanguard");
   });
 });

@@ -1,6 +1,10 @@
 import { getAllOptions } from "../../utils/unit";
 import { getUnitPoints, getPoints, getAllPoints } from "../../utils/points";
-import { getStats, getUnitName } from "../../utils/unit";
+import {
+  getStats,
+  getUnitName,
+  getUnitSpecialRules,
+} from "../../utils/unit";
 import { getGameSystems } from "../../utils/game-systems";
 import { getDynastyName } from "../../utils/dynasties";
 import { nameMap } from "../magic";
@@ -108,9 +112,11 @@ const getUnitsString = ({
         compositionRule,
         dynasty,
       });
-      const specialRules =
-        unit.armyComposition?.[armyComposition]?.specialRules ||
-        unit.specialRules;
+      const specialRules = getUnitSpecialRules({
+        unit,
+        armyComposition,
+        dynasty,
+      });
       let optionsString = "";
 
       if (allOptions) {

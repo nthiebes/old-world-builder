@@ -319,6 +319,40 @@
           "name_de": "1+ Charaktermodell (nicht der General) auf einem Skelettpferd oder Barded Skelettpferd pro 1000 Punkte"
         }
       },
+      "dynastySpecialRules": {
+        "zandri": {
+          "name_en": "First Charge",
+          "name_cn": "先行冲锋",
+          "name_de": "Erster Angriff",
+          "name_es": "Primera Carga",
+          "name_fr": "Première Charge",
+          "name_it": "Prima Carica",
+          "requiresMount": ["Skeleton Chariot"]
+        },
+        "lybaras": {
+          "name_en": "Hatred (all enemies), Poisoned Attacks",
+          "name_cn": "仇恨(所有敌人), 淬毒攻击",
+          "name_de": "Hass (alle Feinde), Giftattacken",
+          "name_es": "Odio (a todos los enemigos), Ataques envenenados",
+          "name_fr": "Haine (Tous les ennemis), Attaques Empoisonnées",
+          "name_it": "Hatred (all enemies), Attacchi Venefici"
+        },
+        "quatar": {
+          "name_en": "Commander of Constructs"
+        },
+        "bhagar": {
+          "name_en": "First Charge",
+          "name_cn": "先行冲锋",
+          "name_de": "Erster Angriff",
+          "name_es": "Primera Carga",
+          "name_fr": "Première Charge",
+          "name_it": "Prima Carica",
+          "requiresMount": [
+            "Skeletal Steed {tomb kings}",
+            "Barded Skeletal Steed"
+          ]
+        }
+      },
       "armyComposition": {
         "tomb-kings-of-khemri": {
           "category": "characters",
@@ -648,6 +682,40 @@
           "name_de": "1+ Charaktermodell (nicht der General) auf einem Skelettpferd oder Barded Skelettpferd pro 1000 Punkte"
         }
       },
+      "dynastySpecialRules": {
+        "zandri": {
+          "name_en": "First Charge",
+          "name_cn": "先行冲锋",
+          "name_de": "Erster Angriff",
+          "name_es": "Primera Carga",
+          "name_fr": "Première Charge",
+          "name_it": "Prima Carica",
+          "requiresMount": ["Skeleton Chariot"]
+        },
+        "lybaras": {
+          "name_en": "Hatred (all enemies), Poisoned Attacks",
+          "name_cn": "仇恨(所有敌人), 淬毒攻击",
+          "name_de": "Hass (alle Feinde), Giftattacken",
+          "name_es": "Odio (a todos los enemigos), Ataques envenenados",
+          "name_fr": "Haine (Tous les ennemis), Attaques Empoisonnées",
+          "name_it": "Hatred (all enemies), Attacchi Venefici"
+        },
+        "quatar": {
+          "name_en": "Commander of Constructs"
+        },
+        "bhagar": {
+          "name_en": "First Charge",
+          "name_cn": "先行冲锋",
+          "name_de": "Erster Angriff",
+          "name_es": "Primera Carga",
+          "name_fr": "Première Charge",
+          "name_it": "Prima Carica",
+          "requiresMount": [
+            "Skeletal Steed {tomb kings}",
+            "Barded Skeletal Steed"
+          ]
+        }
+      },
       "armyComposition": {
         "tomb-kings-of-khemri": {
           "category": "characters",
@@ -937,6 +1005,29 @@
         "bhagar": {
           "name_en": "1+ character (not the General) on a Skeletal Steed or Barded Skeletal Steed per 1000 points",
           "name_de": "1+ Charaktermodell (nicht der General) auf einem Skelettpferd oder Barded Skelettpferd pro 1000 Punkte"
+        }
+      },
+      "dynastySpecialRules": {
+        "zandri": {
+          "name_en": "First Charge",
+          "name_cn": "先行冲锋",
+          "name_de": "Erster Angriff",
+          "name_es": "Primera Carga",
+          "name_fr": "Première Charge",
+          "name_it": "Prima Carica",
+          "requiresMount": ["Skeleton Chariot"]
+        },
+        "bhagar": {
+          "name_en": "First Charge",
+          "name_cn": "先行冲锋",
+          "name_de": "Erster Angriff",
+          "name_es": "Primera Carga",
+          "name_fr": "Première Charge",
+          "name_it": "Prima Carica",
+          "requiresMount": [
+            "Skeletal Steed {tomb kings}",
+            "Barded Skeletal Steed"
+          ]
         }
       },
       "armyComposition": {
@@ -2310,7 +2401,16 @@
           "name_en": "Royal Honour Guard",
           "points": 2,
           "perModel": true,
-          "dynasty": ["rasetra"]
+          "dynasty": ["rasetra"],
+          "specialRules": {
+            "name_en": "Killing Blow",
+            "name_cn": "一击必杀",
+            "name_de": "Todesstoß",
+            "name_es": "Golpe Letal",
+            "name_fr": "Coup Fatal",
+            "name_it": "Colpo Mortale",
+            "replaces": "Cleaving Blow"
+          }
         }
       ],
       "mounts": [],
@@ -2934,6 +3034,14 @@
           "points": 2,
           "perModel": true,
           "dynasty": ["bhagar"],
+          "specialRules": {
+            "name_en": "First Charge",
+            "name_cn": "先行冲锋",
+            "name_de": "Erster Angriff",
+            "name_es": "Primera Carga",
+            "name_fr": "Première Charge",
+            "name_it": "Prima Carica"
+          },
           "notes": {
             "name_en": "0-1 unit per 1000 points",
             "name_de": "0-1 Einheit pro 1000 Punkte"
@@ -3070,6 +3178,14 @@
           "points": 2,
           "perModel": true,
           "dynasty": ["bhagar"],
+          "specialRules": {
+            "name_en": "Vanguard",
+            "name_cn": "先锋",
+            "name_de": "Vorhut",
+            "name_es": "Vanguardia",
+            "name_fr": "Avant-garde",
+            "name_it": "Avanguardia"
+          },
           "notes": {
             "name_en": "0-1 unit per 1000 points",
             "name_de": "0-1 Einheit pro 1000 Punkte"
@@ -3596,7 +3712,16 @@
           "name_en": "Alabaster Sentinels",
           "points": 2,
           "perModel": true,
-          "dynasty": ["quatar"]
+          "dynasty": ["quatar"],
+          "specialRules": {
+            "name_en": "Indomitable (2)",
+            "name_cn": "顽强不屈(2)",
+            "name_de": "Unverwüstlich (2)",
+            "name_es": "Indomitable (2)",
+            "name_fr": "Indomptable (2)",
+            "name_it": "Costrutto (2)",
+            "replaces": "Indomitable (1)"
+          }
         }
       ],
       "mounts": [],
@@ -3702,7 +3827,16 @@
           "name_en": "Alabaster Sentinels",
           "points": 2,
           "perModel": true,
-          "dynasty": ["quatar"]
+          "dynasty": ["quatar"],
+          "specialRules": {
+            "name_en": "Indomitable (2)",
+            "name_cn": "顽强不屈(2)",
+            "name_de": "Unverwüstlich (2)",
+            "name_es": "Indomitable (2)",
+            "name_fr": "Indomptable (2)",
+            "name_it": "Costrutto (2)",
+            "replaces": "Indomitable (1)"
+          }
         }
       ],
       "mounts": [],
@@ -3796,7 +3930,16 @@
           "name_en": "Alabaster Sentinels",
           "points": 2,
           "perModel": true,
-          "dynasty": ["quatar"]
+          "dynasty": ["quatar"],
+          "specialRules": {
+            "name_en": "Indomitable (2)",
+            "name_cn": "顽强不屈(2)",
+            "name_de": "Unverwüstlich (2)",
+            "name_es": "Indomitable (2)",
+            "name_fr": "Indomptable (2)",
+            "name_it": "Costrutto (2)",
+            "replaces": "Indomitable (1)"
+          }
         }
       ],
       "mounts": [],
@@ -4193,7 +4336,16 @@
           "name_en": "Royal Honour Guard",
           "points": 2,
           "perModel": true,
-          "dynasty": ["rasetra"]
+          "dynasty": ["rasetra"],
+          "specialRules": {
+            "name_en": "Killing Blow",
+            "name_cn": "一击必杀",
+            "name_de": "Todesstoß",
+            "name_es": "Golpe Letal",
+            "name_fr": "Coup Fatal",
+            "name_it": "Colpo Mortale",
+            "replaces": "Cleaving Blow"
+          }
         }
       ],
       "mounts": [],

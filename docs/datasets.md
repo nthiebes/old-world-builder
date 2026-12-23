@@ -59,6 +59,12 @@ You can also use our [Datasets editor](https://old-world-builder.com/datasets), 
       "name_cn": String
     }
   },
+  "dynastySpecialRules": { // Special rules gained from a dynasty, optional
+    [dynasty ID]: { // Example: "zandri"
+      "name_en": String, // Also "name_de" etc.
+      "requiresMount": [String] // English names of mounts, one of them must be selected, optional
+    }
+  },
   "armyComposition": { // Army composition specific options, optional
     [army composition ID]: { // Example: "troll-horde"
       "category": "characters" | "core" | "special" | "rare", // Category where the unit can be added
@@ -177,6 +183,10 @@ You can also use our [Datasets editor](https://old-world-builder.com/datasets), 
       "maximum": Number, // Maximum number of this option
       "armyComposition": [army composition IDs], // Optional
       "dynasty": [dynasty IDs], // Only available for those dynasties, optional
+      "specialRules": { // Special rules the unit gains with this option, optional
+        "name_en": String, // Also "name_de" etc.
+        "replaces": String // English name of the special rule that is replaced, optional
+      },
       "requiredMagicItem": String, // Name of a required magic item
       "notes": { // Optional
         "name_en": String,

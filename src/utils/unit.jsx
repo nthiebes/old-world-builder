@@ -396,6 +396,55 @@ export const getUnitName = ({ unit, language }) => {
 };
 
 /**
+ * Gets the special rules of a unit, including those it gains from its dynasty
+ * (if it has the required mount) and from selected options.
+ */
+export const getUnitSpecialRules = ({ unit, armyComposition, dynasty }) => {
+  const specialRules =
+    unit.armyComposition?.[armyComposition]?.specialRules || unit.specialRules;
+  // Allies and mercenaries don't belong to the dynasty
+  const dynastyRules = unit.army
+    ? undefined
+    : unit.dynastySpecialRules?.[dynasty];
+  const hasRequiredMount =
+    !dynastyRules?.requiresMount ||
+    unit.mounts?.some(
+      (mount) =>
+        mount.active && dynastyRules.requiresMount.includes(mount.name_en),
+    );
+  const additionalRules = [
+    ...(dynastyRules && hasRequiredMount ? [dynastyRules] : []),
+    ...(unit.options || [])
+      .filter((option) => option.active && option.specialRules)
+      .map((option) => option.specialRules),
+  ];
+
+  if (!specialRules?.name_en || additionalRules.length === 0) {
+    return specialRules;
+  }
+
+  return additionalRules.reduce((result, { replaces, ...rules }) => {
+    // The rules have the same order in every language
+    const replacedIndex = result.name_en.split(", ").indexOf(replaces);
+
+    return Object.fromEntries(
+      Object.entries(result).map(([key, value]) => {
+        const names = (value || result.name_en).split(", ");
+        const newNames = rules[key] || rules.name_en;
+
+        if (replacedIndex >= 0) {
+          names[replacedIndex] = newNames;
+        } else {
+          names.push(newNames);
+        }
+
+        return [key, names.join(", ")];
+      }),
+    );
+  }, specialRules);
+};
+
+/**
  * Gets the limitations of a unit. Those of the dynasty are added to the ones of
  * the army composition, because both apply.
  */

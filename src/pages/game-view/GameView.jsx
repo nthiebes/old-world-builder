@@ -23,7 +23,11 @@ import {
 } from "../../utils/unit";
 import { getUnitPoints, getPoints, getAllPoints } from "../../utils/points";
 import { useLanguage } from "../../utils/useLanguage";
-import { getStats, getUnitName } from "../../utils/unit";
+import {
+  getStats,
+  getUnitName,
+  getUnitSpecialRules,
+} from "../../utils/unit";
 import { editUnit } from "../../state/lists";
 import { updateSetting } from "../../state/settings";
 import { getGameSystems } from "../../utils/game-systems";
@@ -265,9 +269,11 @@ export const GameView = () => {
         {units.map((unit, index) => {
           const stats = unit.profile?.stats || getStats(unit, armyComposition);
           const unitGeneratedSpellCount = getUnitGeneratedSpellCount(unit);
-          const specialRules =
-            unit.armyComposition?.[armyComposition]?.specialRules ||
-            unit.specialRules;
+          const specialRules = getUnitSpecialRules({
+            unit,
+            armyComposition,
+            dynasty: list.dynasty,
+          });
 
           return (
             <li key={index} className="list">

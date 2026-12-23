@@ -35,6 +35,7 @@ import { namesForSpread } from "../../utils/string";
 import {
   getUnitName,
   getUnitNotes,
+  getUnitSpecialRules,
   getUnitOptionNotes,
   unitHasItem,
   isWizard,
@@ -693,13 +694,15 @@ export const Unit = ({ isMobile, previewData = {} }) => {
     },
   ];
 
-  const specialRules =
-    unit?.armyComposition?.[list?.armyComposition || list?.army]
-      ?.specialRules || unit.specialRules;
   const listArmyComposition = list?.armyComposition || list?.army;
   const unitArmyComposition = unit.army ? unit.army : listArmyComposition;
   const compositionRule = list?.compositionRule;
   const dynasty = unit.army ? undefined : list?.dynasty;
+  const specialRules = getUnitSpecialRules({
+    unit,
+    armyComposition: listArmyComposition,
+    dynasty,
+  });
   const stats = unit.profile?.stats || getStats(unit, unitArmyComposition);
   const notes = getUnitNotes({
     unit,
