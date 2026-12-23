@@ -12,6 +12,7 @@ import { useLanguage } from "../../utils/useLanguage";
 import { getStats, getUnitName } from "../../utils/unit";
 import { nameMap } from "../magic";
 import { getGameSystems } from "../../utils/game-systems";
+import { getDynastyName } from "../../utils/dynasties";
 import { normalizeRuleName } from "../../utils/string";
 import { rulesMap, synonyms } from "../../components/rules-index/rules-map";
 import { fetchRuleDescription } from "../../utils/rule-descriptions";
@@ -128,6 +129,7 @@ export const Print = () => {
       ? nameMap[list.armyComposition][`name_${language}`] ||
         nameMap[list.armyComposition].name_en
       : "";
+  const dynastyName = getDynastyName({ army, dynasty: list.dynasty, language });
 
   const filters = [
     {
@@ -274,7 +276,8 @@ export const Print = () => {
                 noMagic: isShowList,
                 pageNumbers: showPageNumbers,
                 armyComposition,
-                compositionRule
+                compositionRule,
+                dynasty: list.dynasty,
               })}
               {showSpecialRules && specialRules ? (
                 <>
@@ -417,7 +420,7 @@ export const Print = () => {
                       list.version ? ` (v${list.version})` : ``
                     }`
                   : ""}
-                ,{" "}
+                {dynastyName ? `, ${dynastyName}` : ""},{" "}
                 <FormattedMessage
                   id={`misc.${list.compositionRule || "open-war"}`}
                 />

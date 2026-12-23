@@ -2,6 +2,7 @@ import { getAllOptions } from "../../utils/unit";
 import { getUnitPoints, getPoints, getAllPoints } from "../../utils/points";
 import { getStats, getUnitName } from "../../utils/unit";
 import { getGameSystems } from "../../utils/game-systems";
+import { getDynastyName } from "../../utils/dynasties";
 import { nameMap } from "../magic";
 
 // Helper function to filter options for simple list format
@@ -59,6 +60,7 @@ const getUnitsString = ({
   showCustomNotes,
   armyComposition,
   compositionRule,
+  dynasty,
   isSimpleList,
   type,
 }) => {
@@ -76,6 +78,7 @@ const getUnitsString = ({
           pageNumbers: false,
           armyComposition,
           compositionRule,
+          dynasty,
         });
 
         // Format: "name, important options - points"
@@ -102,7 +105,8 @@ const getUnitsString = ({
         noMagic: isShowList,
         pageNumbers: showPageNumbers,
         armyComposition,
-        compositionRule
+        compositionRule,
+        dynasty,
       });
       const specialRules =
         unit.armyComposition?.[armyComposition]?.specialRules ||
@@ -216,6 +220,9 @@ export const getListAsText = ({
     ? `, ${armyCompositionName}${list.version ? ` (v${list.version})` : ``}`
     : "";
   const compositionRule = list.compositionRule;
+  const dynasty = list.dynasty;
+  const dynastyName = getDynastyName({ army, dynasty, language });
+  const dynastyString = dynastyName ? `, ${dynastyName}` : "";
   const compositionRuleString = intl.formatMessage({
     id: `misc.${list.compositionRule || "open-war"}`,
   });
@@ -227,7 +234,7 @@ export const getListAsText = ({
         ? ""
         : ` [${allPoints} ${intl.formatMessage({ id: "app.points" })}]`
     }\n`;
-    listString += `${game.name}, ${armyName}${armyCompositionString}, ${compositionRuleString}\n\n`;
+    listString += `${game.name}, ${armyName}${armyCompositionString}${dynastyString}, ${compositionRuleString}\n\n`;
 
     const allUnits = [
       ...(list.characters.map((unit) => ({ type: "characters", ...unit })) ||
@@ -257,6 +264,7 @@ export const getListAsText = ({
       showStats: false,
       armyComposition,
       compositionRule,
+      dynasty,
       isSimpleList: true,
     });
 
@@ -274,7 +282,7 @@ export const getListAsText = ({
 ${list.name}${isShowList ? '' : ' [' + allPoints + ' ' + intl.formatMessage({
   id: "app.points",
 }) + ']'}
-${game.name}, ${armyName}${armyCompositionString}, ${compositionRuleString}
+${game.name}, ${armyName}${armyCompositionString}${dynastyString}, ${compositionRuleString}
 ===
 
 `;
@@ -284,7 +292,7 @@ ${game.name}, ${armyName}${armyCompositionString}, ${compositionRuleString}
     listString += `## ${list.name}${isShowList ? '' : ' [' + allPoints + ' ' + intl.formatMessage({
   id: "app.points",
 }) + ']'}
-${game.name}, ${armyName}${armyCompositionString}, ${compositionRuleString}
+${game.name}, ${armyName}${armyCompositionString}${dynastyString}, ${compositionRuleString}
 
 `;
   }
@@ -312,6 +320,7 @@ ${game.name}, ${armyName}${armyCompositionString}, ${compositionRuleString}
       language,showStats,
       armyComposition,
       compositionRule,
+      dynasty,
       type: "characters",
     })}`;
   }
@@ -365,6 +374,7 @@ ${game.name}, ${armyName}${armyCompositionString}, ${compositionRuleString}
       language,
       armyComposition,
       compositionRule,
+      dynasty,
       type: "heroes",
     })}`;
   }
@@ -393,6 +403,7 @@ ${game.name}, ${armyName}${armyCompositionString}, ${compositionRuleString}
       showStats,
       armyComposition,
       compositionRule,
+      dynasty,
       type: "core",
     })}`;
   }
@@ -421,6 +432,7 @@ ${game.name}, ${armyName}${armyCompositionString}, ${compositionRuleString}
       showStats,
       armyComposition,
       compositionRule,
+      dynasty,
       type: "special",
     })}`;
   }
@@ -449,6 +461,7 @@ ${game.name}, ${armyName}${armyCompositionString}, ${compositionRuleString}
       showStats,
       armyComposition,
       compositionRule,
+      dynasty,
       type: "rare",
     })}`;
   }
@@ -477,6 +490,7 @@ ${game.name}, ${armyName}${armyCompositionString}, ${compositionRuleString}
       showStats,
       armyComposition,
       compositionRule,
+      dynasty,
       type: "mercenaries",
     })}`;
   }
@@ -505,6 +519,7 @@ ${game.name}, ${armyName}${armyCompositionString}, ${compositionRuleString}
       showStats,
       armyComposition,
       compositionRule,
+      dynasty,
       type: "allies",
     })}`;
   }

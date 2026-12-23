@@ -1,35 +1,20 @@
 import { updateIds } from "./id";
+import { matchesRestriction } from "./string";
 
-export const getArmyData = ({ data, armyComposition }) => {
+export const getArmyData = ({ data, armyComposition, dynasty }) => {
+  const isAvailable = (unit) =>
+    !unit.armyComposition ||
+    (unit.armyComposition[armyComposition] &&
+      matchesRestriction(
+        unit.armyComposition[armyComposition].dynasty,
+        dynasty,
+      ));
+
   // Remove units that don't belong to the army composition
-  const characters =
-    data &&
-    data.characters.filter(
-      (unit) =>
-        (unit?.armyComposition && unit.armyComposition[armyComposition]) ||
-        !unit.armyComposition,
-    );
-  const core =
-    data &&
-    data.core.filter(
-      (unit) =>
-        (unit?.armyComposition && unit.armyComposition[armyComposition]) ||
-        !unit.armyComposition,
-    );
-  const special =
-    data &&
-    data.special.filter(
-      (unit) =>
-        (unit?.armyComposition && unit.armyComposition[armyComposition]) ||
-        !unit.armyComposition,
-    );
-  const rare =
-    data &&
-    data.rare.filter(
-      (unit) =>
-        (unit?.armyComposition && unit.armyComposition[armyComposition]) ||
-        !unit.armyComposition,
-    );
+  const characters = data && data.characters.filter(isAvailable);
+  const core = data && data.core.filter(isAvailable);
+  const special = data && data.special.filter(isAvailable);
+  const rare = data && data.rare.filter(isAvailable);
 
   // Get units moving category
   const specialToCore = special.filter(

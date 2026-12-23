@@ -3,7 +3,7 @@ import classNames from "classnames";
 import { nameMap } from "../pages/magic";
 import { rulesMap, synonyms } from "../components/rules-index";
 import loresOfMagicWithSpells from "../assets/lores-of-magic-with-spells.json";
-import { normalizeRuleName } from "./string";
+import { matchesRestriction, normalizeRuleName } from "./string";
 
 export const getUnitRuleData = (unitName) => {
   const normalizedRuleName = normalizeRuleName(unitName);
@@ -66,6 +66,7 @@ export const getAllOptions = (
     pageNumbers,
     armyComposition,
     compositionRule,
+    dynasty,
   } = {},
 ) => {
   const language = overrideLanguage || localStorage.getItem("lang");
@@ -91,7 +92,7 @@ export const getAllOptions = (
           options.forEach((option) => {
             if (
               (option.active || option.alwaysActive) &&
-              optionIsAvailable(option, armyComposition, compositionRule)
+              optionIsAvailable(option, armyComposition, compositionRule, dynasty)
             ) {
               selectedOptions.push(option.name_en);
             }
@@ -187,7 +188,7 @@ export const getAllOptions = (
             (active && !requiredMagicItem) ||
             (active && requiredMagicItem && unitHasItem({ items }, requiredMagicItem))
           ) && (
-            optionIsAvailable({armyComposition: optionArmyComposition, ...entry}, armyComposition, compositionRule)
+            optionIsAvailable({armyComposition: optionArmyComposition, ...entry}, armyComposition, compositionRule, dynasty)
           )
         ) {
           let optionEntry = entry[`name_${language}`] || name_en;
@@ -811,28 +812,12 @@ export const getUnitStrength = (unit, includeDetachments) => {
 
 /**
  * Checks an option's restrictions (which may be undefined) against the army's
- * army composition and composition rules to see if the option is available.
+ * army composition, composition rules and dynasty to see if the option is available.
  */
-export const optionIsAvailable = (option, armyComp, compRule) => {
+export const optionIsAvailable = (option, armyComp, compRule, dynasty) => {
   return (
     matchesRestriction(option.armyComposition, armyComp) &&
-    matchesRestriction(option.compositionRule, compRule)
+    matchesRestriction(option.compositionRule, compRule) &&
+    matchesRestriction(option.dynasty, dynasty)
   );
-};
-
-/**
- * A restriction is either missing, a string or an array of allowed values.
- * Object-shaped values (e.g. `{ "royal-clan": { maxPoints } }` on items) are
- * per-composition overrides, not restrictions, so they always match.
- */
-const matchesRestriction = (restriction, value) => {
-  if (!restriction) {
-    return true;
-  }
-
-  if (typeof restriction === "string" || Array.isArray(restriction)) {
-    return restriction.includes(value);
-  }
-
-  return true;
 };

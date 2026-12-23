@@ -563,6 +563,7 @@ export const Unit = ({ isMobile, previewData = {} }) => {
             getArmyData({
               data,
               armyComposition: list.armyComposition,
+              dynasty: list.dynasty,
             }),
           ),
         );
@@ -590,6 +591,7 @@ export const Unit = ({ isMobile, previewData = {} }) => {
                 getArmyData({
                   data,
                   armyComposition: list.armyComposition || list.army,
+                  dynasty: list.dynasty,
                 }),
               ),
             );
@@ -696,6 +698,7 @@ export const Unit = ({ isMobile, previewData = {} }) => {
   const listArmyComposition = list?.armyComposition || list?.army;
   const unitArmyComposition = unit.army ? unit.army : listArmyComposition;
   const compositionRule = list?.compositionRule;
+  const dynasty = unit.army ? undefined : list?.dynasty;
   const stats = unit.profile?.stats || getStats(unit, unitArmyComposition);
   const notes =
     unit?.armyComposition?.[unitArmyComposition]?.compositionRule?.[compositionRule]?.notes ||
@@ -840,7 +843,7 @@ export const Unit = ({ isMobile, previewData = {} }) => {
             )}
             {unit.command
               .filter(
-                (unitCommand) => optionIsAvailable(unitCommand, unitArmyComposition, compositionRule)
+                (unitCommand) => optionIsAvailable(unitCommand, unitArmyComposition, compositionRule, dynasty)
               )
               .map(
                 (
@@ -1005,7 +1008,7 @@ export const Unit = ({ isMobile, previewData = {} }) => {
                         <Fragment>
                           {options
                             .filter(
-                              (unitCommand) => optionIsAvailable(unitCommand, unitArmyComposition, compositionRule)
+                              (unitCommand) => optionIsAvailable(unitCommand, unitArmyComposition, compositionRule, dynasty)
                             )
                             .map((option, optionIndex) => {
                               const exclusiveCheckedOption = options.find(
@@ -1077,7 +1080,7 @@ export const Unit = ({ isMobile, previewData = {} }) => {
             </h2>
             {unit.equipment
               .filter(
-                (unitEquipment) => optionIsAvailable(unitEquipment, unitArmyComposition, compositionRule)
+                (unitEquipment) => optionIsAvailable(unitEquipment, unitArmyComposition, compositionRule, dynasty)
               )
               .filter(({ requiredMagicItem }) =>
                 requiredMagicItem ? unitHasItem(unit, requiredMagicItem) : true,
@@ -1133,7 +1136,7 @@ export const Unit = ({ isMobile, previewData = {} }) => {
             </h2>
             {unit.armor
               .filter(
-                (unitArmor) => optionIsAvailable(unitArmor, unitArmyComposition, compositionRule)
+                (unitArmor) => optionIsAvailable(unitArmor, unitArmyComposition, compositionRule, dynasty)
               )
               .filter(({ requiredMagicItem }) =>
                 requiredMagicItem ? unitHasItem(unit, requiredMagicItem) : true,
@@ -1197,7 +1200,7 @@ export const Unit = ({ isMobile, previewData = {} }) => {
             </h2>
             {unit.options
               .filter(
-                (unitOption) => optionIsAvailable(unitOption, unitArmyComposition, compositionRule)
+                (unitOption) => optionIsAvailable(unitOption, unitArmyComposition, compositionRule, dynasty)
               )
               .filter(({ requiredMagicItem }) =>
                 requiredMagicItem ? unitHasItem(unit, requiredMagicItem) : true,
@@ -1269,7 +1272,7 @@ export const Unit = ({ isMobile, previewData = {} }) => {
                             {options
                               .filter(
                                 (option) =>
-                                  optionIsAvailable(option, unitArmyComposition, compositionRule),
+                                  optionIsAvailable(option, unitArmyComposition, compositionRule, dynasty),
                               )
                               .map((option, optionIndex) => {
                                 const exclusiveCheckedOption = options.find(
@@ -1531,6 +1534,7 @@ export const Unit = ({ isMobile, previewData = {} }) => {
                                             equipment,
                                             unitArmyComposition,
                                             compositionRule,
+                                            dynasty,
                                           )
                                         ) {
                                           return null;
@@ -1793,7 +1797,7 @@ export const Unit = ({ isMobile, previewData = {} }) => {
             </h2>
             {unit.mounts
               .filter(
-                (mount) => optionIsAvailable(mount, unitArmyComposition, compositionRule),
+                (mount) => optionIsAvailable(mount, unitArmyComposition, compositionRule, dynasty),
               )
               .filter(({ requiredMagicItem }) =>
                 requiredMagicItem ? unitHasItem(unit, requiredMagicItem) : true,
@@ -1838,7 +1842,7 @@ export const Unit = ({ isMobile, previewData = {} }) => {
                       <>
                         {options
                           .filter(
-                            (option) => optionIsAvailable(option, unitArmyComposition, compositionRule),
+                            (option) => optionIsAvailable(option, unitArmyComposition, compositionRule, dynasty),
                           )
                           .map((option, optionIndex) => {
                             const exclusiveCheckedOption = options.find(
@@ -1995,11 +1999,12 @@ export const Unit = ({ isMobile, previewData = {} }) => {
                 item,
               });
               const maxPoints =
+                item.dynasty?.[dynasty]?.maxPoints ||
                 (item.armyComposition &&
                   item.armyComposition[unitArmyComposition]?.maxPoints) ||
                 item.maxPoints;
 
-              if (!optionIsAvailable(item, unitArmyComposition, compositionRule)) {
+              if (!optionIsAvailable(item, unitArmyComposition, compositionRule, dynasty)) {
                 return null;
               }
 

@@ -51,6 +51,7 @@ You can also use our [Datasets editor](https://old-world-builder.com/datasets), 
   "armyComposition": { // Army composition specific options, optional
     [army composition ID]: { // Example: "troll-horde"
       "category": "characters" | "core" | "special" | "rare", // Category where the unit can be added
+      "dynasty": [dynasty IDs], // Only available for those dynasties, optional
       "notes": { // Optional
         "name_en": String,
         "name_de": String,
@@ -164,6 +165,7 @@ You can also use our [Datasets editor](https://old-world-builder.com/datasets), 
       "minimum": Number, // Minimum number of this option
       "maximum": Number, // Maximum number of this option
       "armyComposition": [army composition IDs], // Optional
+      "dynasty": [dynasty IDs], // Only available for those dynasties, optional
       "requiredMagicItem": String, // Name of a required magic item
       "notes": { // Optional
         "name_en": String,
@@ -235,6 +237,7 @@ You can also use our [Datasets editor](https://old-world-builder.com/datasets), 
       "name_cn": String
       "types": [String],
       "maxPoints": Number, // Optional
+      "dynasty": { [dynasty ID]: { "maxPoints": Number } }, // Different maximum points for a dynasty, optional
       "notes": { // Optional
         "name_en": String,
         "name_de": String,

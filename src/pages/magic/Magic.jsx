@@ -636,6 +636,8 @@ export const Magic = ({ isMobile }) => {
       0;
   } else if (hasMagicItems) {
     maxMagicPoints =
+      (!unit.army &&
+        unit.items[group].dynasty?.[list.dynasty]?.maxPoints) ||
       (unit.items[group].armyComposition &&
         unit.items[group].armyComposition[list.armyComposition || list.army]
           ?.maxPoints) ||

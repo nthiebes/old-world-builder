@@ -15,6 +15,7 @@ import {
   hierophantChecks,
   maxOneBSB,
   oneGeneral,
+  dynastyChecks,
   theShadowGrows,
 } from "./validation-checks";
 
@@ -166,6 +167,7 @@ export const validateList = ({ list, language, intl }) => {
   }
   if (list?.army === "tomb-kings-of-khemri") {
     checks.push(hierophantChecks);
+    checks.push(dynastyChecks);
     if (list.armyComposition === "mortuary-cults") {
       checks.push(generalIsHierophant);
     }
@@ -547,31 +549,37 @@ export const validateList = ({ list, language, intl }) => {
     list.armyComposition,
     "characters",
     list.version,
+    list.dynasty,
   );
   const coreUnitsRules = getUnitRulesByCategory(
     list.armyComposition,
     "core",
     list.version,
+    list.dynasty,
   );
   const specialUnitsRules = getUnitRulesByCategory(
     list.armyComposition,
     "special",
     list.version,
+    list.dynasty,
   );
   const rareUnitsRules = getUnitRulesByCategory(
     list.armyComposition,
     "rare",
     list.version,
+    list.dynasty,
   );
   const alliesUnitsRules = getUnitRulesByCategory(
     list.armyComposition,
     "allies",
     list.version,
+    list.dynasty,
   );
   const mercenariesUnitsRules = getUnitRulesByCategory(
     list.armyComposition,
     "mercenaries",
     list.version,
+    list.dynasty,
   );
 
   characterUnitsRules.forEach((ruleUnit) => {

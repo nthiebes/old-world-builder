@@ -125,6 +125,13 @@ const additionalOWBRules = {
 };
 
 export const synonyms = {
+  "khemrian spearmen": "armies of khemri",
+  "royal honour guard": "armies of rasetra",
+  "zandrian charioteers": "armies of zandri",
+  "royal archers": "armies of lybaras",
+  "alabaster sentinels": "armies of quatar",
+  "bhagaran cavalry": "armies of bhagar",
+  "bhagaran horse archers": "armies of bhagar",
   "the witch": "suffer not...",
   "the revenant": "suffer not...",
   "the mutant": "suffer not...",

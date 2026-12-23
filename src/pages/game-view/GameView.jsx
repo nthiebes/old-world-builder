@@ -8,6 +8,7 @@ import { Header, Main } from "../../components/page";
 import { Stats } from "../../components/stats";
 import { Button } from "../../components/button";
 import { NumberInput } from "../../components/number-input";
+import { DynastyRules } from "../../components/dynasty-rules";
 import {
   RulesIndex,
   RulesLinksText,
@@ -307,11 +308,13 @@ export const GameView = () => {
                         removeFactionName: false,
                         armyComposition,
                         compositionRule,
+                        dynasty: list.dynasty,
                       }),
                       [`name_${language}`]: getAllOptions(unit, {
                         removeFactionName: false,
                         armyComposition,
                         compositionRule,
+                        dynasty: list.dynasty,
                       }),
                     }}
                   />
@@ -647,6 +650,7 @@ export const GameView = () => {
       />
 
       <Main className="game-view">
+        <DynastyRules army={army} dynasty={list.dynasty} />
         {list.characters.length > 0 && (
           <section className="game-view__section">
             <header className="editor__header">

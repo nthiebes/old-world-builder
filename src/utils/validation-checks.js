@@ -1,7 +1,8 @@
 import { getGenerals } from "./army";
 import { getUnitRulesByCategory } from "./rules";
 import { getUnitPoints } from "./points";
-import { equalsOrIncludes } from "./string";
+import { dynastyRules } from "./dynasties";
+import { equalsOrIncludes, joinWithOr, matchesRestriction } from "./string";
 import { getUnitName, getUnitLeadership, getUnitRuleData } from "./unit";
 
 const DIVIDED_MARKS = [
@@ -444,6 +445,7 @@ export function createLimitUnitRepeats(max, unitCategory, errorMsg) {
           list.armyComposition,
           unitCategory,
           list.version,
+          list.dynasty,
         );
         const restrictions = Boolean(
           unitRules &&
@@ -643,3 +645,141 @@ function incrementLevels(listOfOptionHolders, wizardLevels) {
       });
   }
 }
+
+/**
+ * Tomb Kings: rules of the selected dynasty that go beyond the number of units
+ * with a certain ID, and units that are only available to another dynasty.
+ */
+export const dynastyChecks = (list, language) => {
+  const errors = [];
+  const { maxTroopTypes, mountedCharacters, upgrades } =
+    dynastyRules[list.dynasty] || {};
+  const isBattleMarch = Boolean(list.compositionRule?.includes("battle-march"));
+  const units = ["core", "special", "rare", "mercenaries"].flatMap((section) =>
+    (list[section] || []).map((unit) => ({ unit, section })),
+  );
+  // Battle March allows a single "0-X per 1000 points" unit below 1000 points
+  const getMax = ({ max, points }) =>
+    points
+      ? Math.max(Math.floor(list.points / points) * max, isBattleMarch ? 1 : 0)
+      : max;
+
+  units.forEach(({ unit, section }) => {
+    const unitDynasty = unit.armyComposition?.[list.armyComposition]?.dynasty;
+
+    if (!unit.army && !matchesRestriction(unitDynasty, list.dynasty)) {
+      errors.push({
+        message: "misc.error.dynastyUnit",
+        section,
+        name: getUnitName({ unit, language }),
+      });
+    }
+  });
+
+  if (maxTroopTypes) {
+    const matchingUnits = units.filter(({ unit }) =>
+      maxTroopTypes.types.includes(getUnitRuleData(unit.name_en)?.troopType),
+    );
+    const max = getMax(maxTroopTypes);
+
+    if (matchingUnits.length > max) {
+      errors.push({
+        message: "misc.error.dynastyMonsters",
+        section: "global",
+        diff: matchingUnits.length - max,
+      });
+    }
+  }
+
+  if (mountedCharacters) {
+    const { mounts, general, min, points } = mountedCharacters;
+    const generals = getGenerals(list);
+    const isMounted = (unit) =>
+      Boolean(
+        unit.mounts?.find(
+          (mount) => mount.active && mounts.includes(mount.name_en),
+        ),
+      );
+    const allMounts = list.characters.flatMap((unit) => unit.mounts || []);
+    const mountNames = joinWithOr(
+      mounts.map((name_en) =>
+        getUnitName({
+          unit: allMounts.find((mount) => mount.name_en === name_en) || {
+            name_en,
+          },
+          language,
+        }),
+      ),
+    );
+    const minMounted = Math.floor(list.points / points) * min;
+    const mounted = list.characters.filter(
+      (unit) => !generals.includes(unit) && isMounted(unit),
+    );
+
+    if (general && generals.length > 0 && !generals.every(isMounted)) {
+      errors.push({
+        message: "misc.error.dynastyGeneralMount",
+        section: "characters",
+        name: mountNames,
+      });
+    }
+
+    if (mounted.length < minMounted) {
+      errors.push({
+        message: "misc.error.dynastyCharacterMounts",
+        section: "characters",
+        name: mountNames,
+        min: minMounted,
+      });
+    }
+  }
+
+  (upgrades || []).forEach((upgrade) => {
+    const getUpgrade = (unit) =>
+      unit.options?.find((option) => option.id === upgrade.id && option.active);
+    const upgradedUnits = units.filter(({ unit }) => getUpgrade(unit));
+
+    if (upgradedUnits.length === 0) {
+      return;
+    }
+
+    const { unit: upgradedUnit, section } = upgradedUnits[0];
+    const max = getMax(upgrade);
+    const name = getUnitName({ unit: getUpgrade(upgradedUnit), language });
+
+    if (upgradedUnits.length > max) {
+      errors.push({
+        message: "misc.error.maxUnits",
+        section,
+        name,
+        diff: upgradedUnits.length - max,
+      });
+    }
+
+    if (upgrade.notLargestUnit) {
+      const getSize = (unit) => Number(unit.strength || unit.minimum);
+      const unitId = upgradedUnit.id.split(".")[0];
+      const otherSizes = units
+        .filter(
+          ({ unit }) => unit.id.split(".")[0] === unitId && !getUpgrade(unit),
+        )
+        .map(({ unit }) => getSize(unit));
+
+      if (
+        upgradedUnits.some(({ unit }) => getSize(unit) > Math.max(0, ...otherSizes))
+      ) {
+        errors.push({
+          message: "misc.error.dynastyLargestUnit",
+          section,
+          name,
+          option: getUnitName({
+            unit: { ...upgradedUnit, name: undefined },
+            language,
+          }),
+        });
+      }
+    }
+  });
+
+  return errors;
+};

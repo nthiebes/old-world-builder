@@ -13,6 +13,8 @@ import { Header, Main } from "../../components/page";
 import { Dialog } from "../../components/dialog";
 import { ListItem } from "../../components/list/ListItem";
 import { ErrorMessage } from "../../components/error-message";
+import { DynastyRules } from "../../components/dynasty-rules";
+import { getGameSystems } from "../../utils/game-systems";
 import { getAllOptions, getUnitName } from "../../utils/unit";
 import { throttle } from "../../utils/throttle";
 import { getUnitPoints, getPoints, getAllPoints } from "../../utils/points";
@@ -100,6 +102,9 @@ export const Editor = ({ isMobile }) => {
 
   const armyComposition = list.armyComposition || list.army;
   const compositionRule = list.compositionRule;
+  const army = getGameSystems()
+    .find(({ id }) => id === list.game)
+    ?.armies.find(({ id }) => id === list.army);
   const allPoints = getAllPoints(list);
   const lordsPoints = getPoints({ list, type: "lords" });
   const heroesPoints = getPoints({ list, type: "heroes" });
@@ -300,12 +305,13 @@ export const Editor = ({ isMobile }) => {
             navigationIcon="more"
           />
         )}
+        <DynastyRules army={army} dynasty={list.dynasty} />
         <section>
           {errors
             .filter(({ section }) => section === "global" || section === "home")
-            .map(({ message }) => (
+            .map(({ message, diff }) => (
               <ErrorMessage key={message} spaceAfter spaceBefore={isMobile}>
-                <FormattedMessage id={message} />
+                <FormattedMessage id={message} values={{ diff }} />
               </ErrorMessage>
             ))}
         </section>
@@ -338,6 +344,7 @@ export const Editor = ({ isMobile }) => {
               listId={listId}
               armyComposition={armyComposition}
               compositionRule={compositionRule}
+              dynasty={list.dynasty}
             />
 
             <Button
@@ -381,6 +388,7 @@ export const Editor = ({ isMobile }) => {
               listId={listId}
               armyComposition={armyComposition}
               compositionRule={compositionRule}
+              dynasty={list.dynasty}
             />
 
             <Button
@@ -424,6 +432,7 @@ export const Editor = ({ isMobile }) => {
               listId={listId}
               armyComposition={armyComposition}
               compositionRule={compositionRule}
+              dynasty={list.dynasty}
             />
 
             {errors
@@ -484,6 +493,7 @@ export const Editor = ({ isMobile }) => {
             listId={listId}
             armyComposition={armyComposition}
             compositionRule={compositionRule}
+            dynasty={list.dynasty}
           />
 
           {errors
@@ -542,6 +552,7 @@ export const Editor = ({ isMobile }) => {
             listId={listId}
             armyComposition={armyComposition}
             compositionRule={compositionRule}
+            dynasty={list.dynasty}
           />
 
           {errors
@@ -600,6 +611,7 @@ export const Editor = ({ isMobile }) => {
             listId={listId}
             armyComposition={armyComposition}
             compositionRule={compositionRule}
+            dynasty={list.dynasty}
           />
 
           {errors
@@ -665,6 +677,7 @@ export const Editor = ({ isMobile }) => {
                 listId={listId}
                 armyComposition={armyComposition}
                 compositionRule={compositionRule}
+                dynasty={list.dynasty}
               />
 
               {errors
@@ -728,6 +741,7 @@ export const Editor = ({ isMobile }) => {
                 listId={listId}
                 armyComposition={armyComposition}
                 compositionRule={compositionRule}
+                dynasty={list.dynasty}
               />
 
               {errors
@@ -779,6 +793,7 @@ export const OrderableUnitList = ({
   listId,
   armyComposition,
   compositionRule,
+  dynasty,
 }) => {
   const dispatch = useDispatch();
   const location = useLocation();
@@ -818,7 +833,13 @@ export const OrderableUnitList = ({
                 id: "app.points",
               })}`}</i>
             </div>
-            <p>{getAllOptions(unit, { armyComposition, compositionRule })}</p>
+            <p>
+              {getAllOptions(unit, {
+                armyComposition,
+                compositionRule,
+                dynasty,
+              })}
+            </p>
           </ListItem>
         ))}
     </OrderableList>

@@ -2,6 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 import { getRandomId } from "../utils/id";
 import { swap } from "../utils/collection";
+import { deselectDynastyOptions } from "../utils/dynasties";
 
 export const listsSlice = createSlice({
   name: "lists",
@@ -17,6 +18,7 @@ export const listsSlice = createSlice({
         points,
         description,
         compositionRule,
+        dynasty,
         folder,
         lastChanged,
       } = payload;
@@ -25,6 +27,7 @@ export const listsSlice = createSlice({
         points,
         description,
         compositionRule,
+        dynasty,
         folder,
         lastChanged,
       };
@@ -37,10 +40,17 @@ export const listsSlice = createSlice({
         const { id } = list;
 
         if (listId === id) {
-          return {
-            ...list,
-            ...newValues,
-          };
+          const newList = { ...list, ...newValues };
+
+          if (dynasty !== undefined) {
+            ["characters", "core", "special", "rare"].forEach((type) => {
+              newList[type] = newList[type]?.map((unit) =>
+                deselectDynastyOptions(unit, dynasty),
+              );
+            });
+          }
+
+          return newList;
         }
 
         return list;
@@ -62,7 +72,10 @@ export const listsSlice = createSlice({
         if (listId === id) {
           return {
             ...list,
-            [type]: [...list[type], newUnit],
+            [type]: [
+              ...list[type],
+              deselectDynastyOptions(newUnit, list.dynasty),
+            ],
           };
         }
 
