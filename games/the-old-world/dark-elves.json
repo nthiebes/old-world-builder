@@ -1,4 +1,4 @@
-  {
+{
   "characters": [
     {
       "name_en": "Dark Elf Dreadlord",
@@ -193,14 +193,6 @@
           "points": 125
         },
         {
-          "name_en": "Black Dragon",
-          "name_cn": "黑龙",
-          "name_de": "Black Dragon",
-          "name_es": "Dragón negro",
-          "name_fr": "Dragon Noir",
-          "points": 280
-        },
-        {
           "name_en": "Manticore {dark elves}",
           "name_cn": "蝎尾狮",
           "name_de": "Manticore",
@@ -217,6 +209,14 @@
               "points": 15
             }
           ]
+        },
+        {
+          "name_en": "Black Dragon",
+          "name_cn": "黑龙",
+          "name_de": "Black Dragon",
+          "name_es": "Dragón negro",
+          "name_fr": "Dragon Noir",
+          "points": 280
         }
       ],
       "items": [
@@ -432,7 +432,7 @@
           "points": 18
         },
         {
-          "name_en": "Dark Pegasus",
+          "name_en": "Dark Pegasus {renegade}",
           "name_cn": "黑暗天马",
           "name_de": "Dark Pegasus",
           "name_es": "Pegaso negro",
@@ -445,15 +445,7 @@
           "name_de": "Cold One Chariot",
           "name_es": "Carro de gélidos",
           "name_fr": "Char à Sang-froid",
-          "points": 110
-        },
-        {
-          "name_en": "Black Dragon",
-          "name_cn": "黑龙",
-          "name_de": "Black Dragon",
-          "name_es": "Dragón negro",
-          "name_fr": "Dragon Noir",
-          "points": 280
+          "points": 115
         },
         {
           "name_en": "Manticore {renegade}",
@@ -461,7 +453,7 @@
           "name_de": "Manticore",
           "name_es": "Mantícora",
           "name_fr": "Manticore",
-          "points": 130,
+          "points": 120,
           "options": [
             {
               "name_en": "Venomous tail",
@@ -472,6 +464,14 @@
               "points": 15
             }
           ]
+        },
+        {
+          "name_en": "Black Dragon",
+          "name_cn": "黑龙",
+          "name_de": "Black Dragon",
+          "name_es": "Dragón negro",
+          "name_fr": "Dragon Noir",
+          "points": 280
         }
       ],
       "items": [
@@ -488,11 +488,11 @@
       ],
       "lores": [],
       "specialRules": {
-        "name_en": "Eternal Hatred, Hatred (High Elves)*, Murderous {renegade}, Strike First*",
-        "name_cn": "亘古长恨, 仇恨（高等精灵）*, 嗜血（叛变）, 先攻*",
-        "name_de": "Eternal Hatred, Hatred (High Elves)*, Murderous, Strike First*",
-        "name_es": "Odio eterno, Odio (Altos elfos)*, Destreza asesina, Siempre ataca primero*",
-        "name_fr": "Haine Éternelle, Haine (Hauts Elfes)*, Meurtriers, Frappe En Premier*"
+        "name_en": "Eternal Hatred, Hatred (all enemies)*, Strike First*",
+        "name_cn": "亘古长恨, Hatred (all enemies)*, 先攻*",
+        "name_de": "Eternal Hatred, Hatred (all enemies)*, Strike First*",
+        "name_es": "Odio eterno, Hatred (all enemies)*, Siempre ataca primero*",
+        "name_fr": "Haine Éternelle, Hatred (all enemies)*, Frappe En Premier*"
       },
       "notes": {
         "name_en": "0-1 Dark Elf Dreadlord or Supreme Sorceress per 1000 points: *These special rules do not apply to this model's mount (should it have one).",
@@ -932,7 +932,7 @@
           "points": 18
         },
         {
-          "name_en": "Dark Pegasus",
+          "name_en": "Dark Pegasus {renegade}",
           "name_cn": "黑暗天马",
           "name_de": "Dark Pegasus",
           "name_es": "Pegaso negro",
@@ -945,7 +945,25 @@
           "name_de": "Cold One Chariot",
           "name_es": "Carro de gélidos",
           "name_fr": "Char à Sang-froid",
-          "points": 110
+          "points": 115
+        },
+        {
+          "name_en": "Manticore {renegade}",
+          "name_cn": "蝎尾狮（叛变）",
+          "name_de": "Manticore",
+          "name_es": "Mantícora",
+          "name_fr": "Manticore",
+          "points": 120,
+          "options": [
+            {
+              "name_en": "Venomous tail",
+              "name_cn": "毒液尾刺",
+              "name_de": "Venomous tail",
+              "name_es": "Cola venenosa",
+              "name_fr": "Queue venimeuse",
+              "points": 15
+            }
+          ]
         }
       ],
       "items": [
@@ -962,11 +980,11 @@
       ],
       "lores": [],
       "specialRules": {
-        "name_en": "Eternal Hatred, Hatred (High Elves)*, Murderous {renegade}, Strike First*",
-        "name_cn": "亘古长恨, 仇恨（高等精灵）*, 嗜血（叛变）, 先攻*",
-        "name_de": "Eternal Hatred, Hatred (High Elves)*, Murderous, Strike First*",
-        "name_es": "Odio eterno, Odio (Altos elfos)*, Destreza homicida, Siempre ataca primero*",
-        "name_fr": "Haine Éternelle, Haine (Hauts Elfes)*, Meurtriers, Frappe En Premier*"
+        "name_en": "Eternal Hatred, Hatred (all enemies)*, Strike First*",
+        "name_cn": "亘古长恨, Hatred (all enemies)*, 先攻*",
+        "name_de": "Eternal Hatred, Hatred (all enemies)*, Strike First*",
+        "name_es": "Odio eterno, Hatred (all enemies)*, Siempre ataca primero*",
+        "name_fr": "Haine Éternelle, Hatred (all enemies)*, Frappe En Premier*"
       },
       "notes": {
         "name_en": "",
@@ -1224,7 +1242,7 @@
           "points": 18
         },
         {
-          "name_en": "Dark Pegasus",
+          "name_en": "Dark Pegasus {renegade}",
           "name_cn": "黑暗天马",
           "name_de": "Dark Pegasus",
           "name_es": "Pegaso negro",
@@ -1266,11 +1284,11 @@
         "illusion"
       ],
       "specialRules": {
-        "name_en": "Elven Reflexes, Eternal Hatred, Hatred (High Elves), Hekarti's Blessing {renegade}, Lore of Naggaroth {renegade}, Murderous {renegade}",
-        "name_cn": "精灵反应, 亘古长恨, 仇恨(高等精灵), 赫卡提的祝福, 纳加隆德之智, 嗜血（叛变）",
-        "name_de": "Elven Reflexes, Eternal Hatred, Hatred (High Elves), Hekarti's Blessing, Lore of Naggaroth, Murderous",
-        "name_es": "Reflejos élficos, Odio acérrimo, Odio (Altos elfos), Bendición de Hekarti, Saber de Naggaroth, Destreza homicida",
-        "name_fr": "Réflexes Elfiques, Haine Éternelle, Haine (Hauts Elfes), Bénédiction d’Hekarti, Domaine de Naggaroth, Meurtriers"
+        "name_en": "Elven Reflexes, Eternal Hatred, Hatred (High Elves), Hekarti's Blessing {renegade}, Lore of Naggaroth {renegade}",
+        "name_cn": "精灵反应, 亘古长恨, 仇恨(高等精灵), 赫卡提的祝福, 纳加隆德之智",
+        "name_de": "Elven Reflexes, Eternal Hatred, Hatred (High Elves), Hekarti's Blessing, Lore of Naggaroth",
+        "name_es": "Reflejos élficos, Odio acérrimo, Odio (Altos elfos), Bendición de Hekarti, Saber de Naggaroth",
+        "name_fr": "Réflexes Elfiques, Haine Éternelle, Haine (Hauts Elfes), Bénédiction d’Hekarti, Domaine de Naggaroth"
       },
       "notes": {
         "name_en": "0-1 Supreme Sorceress per 1000 points",
@@ -1520,7 +1538,7 @@
           "points": 18
         },
         {
-          "name_en": "Dark Pegasus",
+          "name_en": "Dark Pegasus {renegade}",
           "name_cn": "黑暗天马",
           "name_de": "Dark Pegasus",
           "name_es": "Pegaso negro",
@@ -1554,11 +1572,11 @@
         "illusion"
       ],
       "specialRules": {
-        "name_en": "Elven Reflexes, Eternal Hatred, Hatred (High Elves), Hekarti's Blessing {renegade}, Lore of Naggaroth {renegade}, Murderous {renegade}",
-        "name_cn": "精灵反应, 亘古长恨, 仇恨(高等精灵), 赫卡提的祝福, 纳加隆德之智, 嗜血（叛变）",
-        "name_de": "Elven Reflexes, Eternal Hatred, Hatred (High Elves), Hekarti's Blessing, Lore of Naggaroth, Murderous",
-        "name_es": "Reflejos élficos, Odio acérrimo, Odio (Altos elfos), Bendición de Hekarti, Saber de Naggaroth, Destreza homicida",
-        "name_fr": "Réflexes Elfiques, Haine Éternelle, Haine (Hauts Elfes), Bénédiction d’Hekarti, Domaine de Naggaroth, Meurtriers"
+        "name_en": "Elven Reflexes, Eternal Hatred, Hatred (High Elves), Hekarti's Blessing {renegade}, Lore of Naggaroth {renegade}",
+        "name_cn": "精灵反应, 亘古长恨, 仇恨(高等精灵), 赫卡提的祝福, 纳加隆德之智",
+        "name_de": "Elven Reflexes, Eternal Hatred, Hatred (High Elves), Hekarti's Blessing, Lore of Naggaroth",
+        "name_es": "Reflejos élficos, Odio acérrimo, Odio (Altos elfos), Bendición de Hekarti, Saber de Naggaroth",
+        "name_fr": "Réflexes Elfiques, Haine Éternelle, Haine (Hauts Elfes), Bénédiction d’Hekarti, Domaine de Naggaroth"
       },
       "notes": {
         "name_en": "",
@@ -1834,7 +1852,7 @@
           "name_de": "Manticore",
           "name_es": "Mantícora",
           "name_fr": "Manticore",
-          "points": 130,
+          "points": 120,
           "options": [
             {
               "name_en": "Venomous tail",
@@ -1861,11 +1879,11 @@
       ],
       "lores": [],
       "specialRules": {
-        "name_en": "Eternal Hatred, Goad Beast, Hatred (High Elves)*, Murderous {renegade}, Strike First*",
-        "name_cn": "亘古长恨, 诱导野兽, 仇恨（高等精灵）*, 嗜血（叛变）, 先攻*",
-        "name_de": "Eternal Hatred, Goad Beast, Hatred (High Elves)*, Murderous, Strike First*",
-        "name_es": "Odio acérrimo, Domador de bestias, Odio (Altos elfos)*, Destreza homicida, Siempre ataca primero*",
-        "name_fr": "Haine Éternelle, Dompteur, Haine (Hauts Elfes)*, Meurtriers, Frappe En Premier*"
+        "name_en": "Eternal Hatred, Goad Beast, Hatred (all enemies)*, Strike First*",
+        "name_cn": "亘古长恨, 诱导野兽, Hatred (all enemies)*, 先攻*",
+        "name_de": "Eternal Hatred, Goad Beast, Hatred (all enemies)*, Strike First*",
+        "name_es": "Odio acérrimo, Domador de bestias, Hatred (all enemies)*, Siempre ataca primero*",
+        "name_fr": "Haine Éternelle, Dompteur, Hatred (all enemies)*, Frappe En Premier*"
       }
     },
     {
@@ -1966,7 +1984,28 @@
         }
       },
       "points": 70,
-      "command": [],
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_de": "General",
+          "name_es": "General",
+          "name_fr": "Général",
+          "points": 0
+        },
+        {
+          "name_en": "Battle Standard Bearer",
+          "name_cn": "战旗手",
+          "name_de": "Battle Standard Bearer",
+          "name_es": "Portaestandarte de batalla",
+          "name_fr": "Porteur de la Grande Bannière",
+          "points": 25,
+          "magic": {
+            "types": ["banner"],
+            "maxPoints": 0
+          }
+        }
+      ],
       "equipment": [
         {
           "name_en": "Two hand weapons",
@@ -1999,11 +2038,12 @@
           "name_fr": "Chaudron de Sang",
           "points": 150,
           "notes": {
-            "name_en": "0-1 Cauldron of Blood per 1000 points",
-            "name_cn": "0-1每1000分Cauldron of Blood",
-            "name_de": "0-1 Cauldron of Blood per 1000 points",
-            "name_es": "0-1 Calderos de sangre por cada 1000 puntos",
-            "name_fr": "0-1 Chaudron de Sang par tranche de 1000 points"
+            "name_en": "0-1 Cauldron of Blood (including character mounts) per 1000 points",
+            "name_cn": "0-1 Cauldron of Blood (including character mounts) per 1000 points",
+            "name_de": "0-1 Cauldron of Blood (including character mounts) per 1000 points",
+            "name_es": "0-1 Cauldron of Blood (including character mounts) per 1000 points",
+            "name_fr": "0-1 Cauldron of Blood (including character mounts) per 1000 points",
+            "name_it": "0-1 Cauldron of Blood (including character mounts) per 1000 points"
           }
         }
       ],
@@ -2031,11 +2071,11 @@
       ],
       "lores": [],
       "specialRules": {
-        "name_en": "Eternal Hatred, Frenzy, Hatred (all enemies), Loner, Murderous {renegade}, Poisoned Attacks, Strike First, Gifts of Khaine, Warband",
-        "name_cn": "亘古长恨, 狂暴, 仇恨(所有敌人), 独行, 嗜血（叛变）, 淬毒攻击, 先攻, 凯恩赠礼, Warband",
-        "name_de": "Eternal Hatred, Frenzy, Hatred (all enemies), Loner, Murderous, Poisoned Attacks, Strike First, Gifts of Khaine, Warband",
-        "name_es": "Odio acérrimo, Furia asesina, Odio (a todos los enemigos), Solitaria, Destreza asesina, Ataques envenenados, Siempre ataca primero, Regalos de Khaine, Warband",
-        "name_fr": "Haine Éternelle, Frénésie, Haine (Tous les ennemis), Solitaire, Meurtriers, Attaques Empoisonnées, Frappe En Premier, Dons de Khaine, Warband"
+        "name_en": "Eternal Hatred, Frenzy, Hatred (all enemies), Khainite {renegade}, Murderous {renegade}, Poisoned Attacks, Strike First, Gifts of Khaine, Warband",
+        "name_cn": "亘古长恨, 狂暴, 仇恨(所有敌人), Khainite, 嗜血（叛变）, 淬毒攻击, 先攻, 凯恩赠礼, Warband",
+        "name_de": "Eternal Hatred, Frenzy, Hatred (all enemies), Khainite, Murderous, Poisoned Attacks, Strike First, Gifts of Khaine, Warband",
+        "name_es": "Odio acérrimo, Furia asesina, Odio (a todos los enemigos), Khainite, Destreza asesina, Ataques envenenados, Siempre ataca primero, Regalos de Khaine, Warband",
+        "name_fr": "Haine Éternelle, Frénésie, Haine (Tous les ennemis), Khainite, Meurtriers, Attaques Empoisonnées, Frappe En Premier, Dons de Khaine, Warband"
       }
     },
     {
@@ -2221,11 +2261,11 @@
         "name_fr": ""
       },
       "specialRules": {
-        "name_en": "Eternal Hatred, Hatred (all enemies), Hidden {dark elves} {renegade}, Immune to Psychology, Murderous {renegade}, Strike First, Poisoned Attacks",
-        "name_cn": "亘古长恨, 仇恨(所有敌人), 隐蔽, 心理免疫, 嗜血（叛变, 先攻, Poisoned Attacks",
-        "name_de": "Eternal Hatred, Hatred (all enemies), Hidden, Immune to Psychology, Murderous, Strike First, Poisoned Attacks",
-        "name_es": "Odio acérrimo, Odio (a todos los enemigos), Oculto, Inmune a la psicología, Destreza homicida, Siempre ataca primero, Poisoned Attacks",
-        "name_fr": "Haine Éternelle, Haine (Tous les ennemis), Caché, Immunisé à la Psychologie, Meurtriers, Frappe En Premier, Poisoned Attacks"
+        "name_en": "Ambushers, Eternal Hatred, Feint {renegade}, Hatred (all enemies), Hidden {dark elves} {renegade}, Immune to Psychology, Khainite {renegade}, Murderous {renegade}, Scouts, Strike First, Poisoned Attacks",
+        "name_cn": "Ambushers, 亘古长恨, Feint, 仇恨(所有敌人), 隐蔽, 心理免疫, Khainite, 嗜血（叛变, Scouts, 先攻, Poisoned Attacks",
+        "name_de": "Ambushers, Eternal Hatred, Feint, Hatred (all enemies), Hidden, Immune to Psychology, Khainite, Murderous, Scouts, Strike First, Poisoned Attacks",
+        "name_es": "Ambushers, Odio acérrimo, Feint, Odio (a todos los enemigos), Oculto, Inmune a la psicología, Khainite, Destreza homicida, Scouts, Siempre ataca primero, Poisoned Attacks",
+        "name_fr": "Ambushers, Haine Éternelle, Feint, Haine (Tous les ennemis), Caché, Immunisé à la Psychologie, Khainite, Meurtriers, Scouts, Frappe En Premier, Poisoned Attacks"
       }
     }
   ],
@@ -2359,7 +2399,7 @@
           "category": "core"
         }
       },
-      "points": 8,
+      "points": 7,
       "minimum": 5,
       "maximum": 0,
       "command": [
@@ -2435,6 +2475,16 @@
       ],
       "options": [
         {
+          "name_en": "Shieldwall",
+          "name_cn": "Shieldwall",
+          "name_de": "Shieldwall",
+          "name_es": "Shieldwall",
+          "name_fr": "Shieldwall",
+          "name_it": "Shieldwall",
+          "points": 10,
+          "perModel": false
+        },
+        {
           "name_en": "Veteran",
           "name_cn": "老兵",
           "name_de": "Veteran",
@@ -2457,7 +2507,7 @@
       "items": [],
       "lores": [],
       "specialRules": {
-        "name_en": "Close Order, Elven Reflexes, Hatred (High Elves), Martial Prowess {renegade}",
+        "name_en": "Close Order, Elven Reflexes, Hatred (High Elves), Martial Prowess",
         "name_cn": "紧密阵型, 精灵反应, 仇恨(高等精灵), 精湛武艺",
         "name_de": "Close Order, Elven Reflexes, Hatred (High Elves), Martial Prowess",
         "name_es": "Orden cerrado, Reflejos élficos, Odio (Altos elfos), Destreza marcial",
@@ -2595,7 +2645,7 @@
           "category": "core"
         }
       },
-      "points": 10,
+      "points": 9,
       "minimum": 5,
       "maximum": 0,
       "command": [
@@ -2695,7 +2745,7 @@
       "items": [],
       "lores": [],
       "specialRules": {
-        "name_en": "Close Order, Elven Reflexes, Hatred (High Elves), Martial Prowess {renegade}",
+        "name_en": "Close Order, Elven Reflexes, Hatred (High Elves), Martial Prowess",
         "name_cn": "紧密阵型, 精灵反应, 仇恨(高等精灵), 精湛武艺",
         "name_de": "Close Order, Elven Reflexes, Hatred (High Elves), Martial Prowess",
         "name_es": "Orden cerrado, Reflejos élficos, Odio (Altos elfos), Destreza marcial",
@@ -2811,7 +2861,7 @@
           "category": "core"
         }
       },
-      "points": 11,
+      "points": 9,
       "minimum": 5,
       "maximum": 0,
       "command": [
@@ -2821,7 +2871,7 @@
           "name_de": "Reaver (champion)",
           "name_es": "Gran corsario (campeón)",
           "name_fr": "Écumeur (champion)",
-          "points": 6,
+          "points": 7,
           "magic": {
             "types": ["weapon", "armor", "talisman", "enchanted-item"],
             "maxPoints": 25
@@ -2833,10 +2883,18 @@
           "name_de": "Standard bearer",
           "name_es": "Portaestandarte",
           "name_fr": "Porte-étendard",
-          "points": 6,
+          "points": 5,
           "magic": {
             "types": ["banner"],
             "maxPoints": 50
+          },
+          "notes": {
+            "name_en": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_cn": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_de": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_es": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_fr": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_it": "0-1 unit per 1000 points may purchase a magic standard"
           }
         },
         {
@@ -2845,7 +2903,7 @@
           "name_de": "Musician",
           "name_es": "Músico",
           "name_fr": "Musicien",
-          "points": 6
+          "points": 5
         }
       ],
       "equipment": [
@@ -2866,6 +2924,15 @@
           "name_es": "Armas de mano, Pistolas ballesta",
           "name_fr": "Armes de base, Arbalètes à répétition de poing",
           "points": 0,
+          "perModel": true
+        },
+        {
+          "name_en": "Hand weapons, Additional hand weapon, Repeater handbows",
+          "name_cn": "单手武器, 连发手弩",
+          "name_de": "Hand weapons, Additional hand weapon, Repeater handbows",
+          "name_es": "Armas de mano, Pistolas ballesta",
+          "name_fr": "Armes de base, Arbalètes à répétition de poing",
+          "points": 1,
           "perModel": true
         }
       ],
@@ -2912,6 +2979,24 @@
             "name_cn": "每1000分0-1单位",
             "name_fr": "0-1 unité par tranche de 1000 points",
             "name_it": "0-1 unità ogni 1000p.ti"
+          }
+        },
+        {
+          "name_en": "Skirmishers (instead of Open Order)",
+          "name_cn": "Skirmishers (instead of Open Order)",
+          "name_de": "Skirmishers (instead of Open Order)",
+          "name_es": "Skirmishers (instead of Open Order)",
+          "name_fr": "Skirmishers (instead of Open Order)",
+          "name_it": "Skirmishers (instead of Open Order)",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 unit per 1000 points",
+            "name_cn": "0-1 unit per 1000 points",
+            "name_de": "0-1 unit per 1000 points",
+            "name_es": "0-1 unit per 1000 points",
+            "name_fr": "0-1 unit per 1000 points",
+            "name_it": "0-1 unit per 1000 points"
           }
         }
       ],
@@ -3079,8 +3164,8 @@
           "category": "core"
         }
       },
-      "points": 16,
-      "minimum": 5,
+      "points": 15,
+      "minimum": 4,
       "maximum": 0,
       "command": [
         {
@@ -3089,7 +3174,11 @@
           "name_de": "Herald (champion)",
           "name_es": "Heraldo (campeón)",
           "name_fr": "Héraut (champion)",
-          "points": 6
+          "points": 6,
+          "magic": {
+            "types": ["weapon", "armor", "talisman", "enchanted-item"],
+            "maxPoints": 25
+          }
         },
         {
           "name_en": "Standard bearer",
@@ -3187,6 +3276,26 @@
             "name_de": "0-1 pro 1000 Punkte",
             "name_es": "0-1 por cada 1000 puntos",
             "name_fr": "0-1 par tranche de 1000 points"
+          }
+        },
+        {
+          "name_en": "Reserve Move",
+          "name_cn": "Reserve Move",
+          "name_de": "Reserve Move",
+          "name_es": "Reserve Move",
+          "name_fr": "Reserve Move",
+          "name_it": "Reserve Move",
+          "points": 1,
+          "perModel": true,
+          "minimum": 0,
+          "maximum": 0,
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "0-1 per 1000 points",
+            "name_de": "0-1 per 1000 points",
+            "name_es": "0-1 per 1000 points",
+            "name_fr": "0-1 per 1000 points",
+            "name_it": "0-1 per 1000 points"
           }
         }
       ],
@@ -3300,7 +3409,11 @@
           "name_de": "Hag (champion)",
           "name_es": "Acólita (campeón)",
           "name_fr": "Doyenne (champion)",
-          "points": 7
+          "points": 6,
+          "magic": {
+            "types": ["weapon", "armor", "talisman", "enchanted-item"],
+            "maxPoints": 25
+          }
         },
         {
           "name_en": "Standard bearer",
@@ -3308,7 +3421,7 @@
           "name_de": "Standard bearer",
           "name_es": "Portaestandarte",
           "name_fr": "Porte-étendard",
-          "points": 7,
+          "points": 5,
           "magic": {
             "types": ["banner"],
             "maxPoints": 50
@@ -3320,7 +3433,7 @@
           "name_de": "Musician",
           "name_es": "Músico",
           "name_fr": "Musicien",
-          "points": 7
+          "points": 5
         }
       ],
       "equipment": [
@@ -3341,11 +3454,11 @@
       "items": [],
       "lores": [],
       "specialRules": {
-        "name_en": "Close Order, Frenzy, Hatred (High Elves), Horde, Loner, Murderous {renegade}, Poisoned Attacks, Strike First, Warband",
-        "name_cn": "紧密阵型,  狂暴, 仇恨(高等精灵), 部群, 独行, 嗜血（叛变), 淬毒攻击, Strike First, Warband",
-        "name_de": "Close Order,  Frenzy, Hatred (High Elves), Horde, Loner, Murderous, Poisoned Attacks, Strike First, Warband",
-        "name_es": "Orden cerrado, Furia asesina, Odio (Altos elfos), Horda, Solitario, Destreza asesina, Ataques envenenados, Strike First, Warband",
-        "name_fr": "Ordre Serré, Frénésie, Haine (Hauts Elfes), Horde, Solitaire, Meurtriers, Attaques Empoisonnées, Strike First, Warband"
+        "name_en": "Close Order, Elven Reflexes, Frenzy, Furious Charge, Hatred (High Elves), Horde, Khainite {renegade}, Martial Prowess, Murderous {renegade}, Poisoned Attacks, Warband",
+        "name_cn": "Close Order, Elven Reflexes, Frenzy, Furious Charge, Hatred (High Elves), Horde, Khainite, Martial Prowess, Murderous, Poisoned Attacks, Warband",
+        "name_de": "Close Order, Elven Reflexes, Frenzy, Furious Charge, Hatred (High Elves), Horde, Khainite, Martial Prowess, Murderous, Poisoned Attacks, Warband",
+        "name_es": "Orden cerrado, Elven Reflexes, Furia asesina, Furious Charge, Odio (Altos elfos), Horda, Khainite, Martial Prowess, Destreza asesina, Ataques envenenados, Warband",
+        "name_fr": "Ordre Serré, Elven Reflexes, Frénésie, Furious Charge, Haine (Hauts Elfes), Horde, Khainite, Martial Prowess, Meurtriers, Attaques Empoisonnées, Warband"
       },
       "notes": {
         "name_en": "0-1 Core choice if your army includes one or more Death Hags",
@@ -3353,6 +3466,99 @@
         "name_de": "0-1 Core choice if your army includes one or more Death Hags",
         "name_es": "0-1 Puede ser tropa de línea si tu ejército incluye una Sacerdotisa elfa bruja",
         "name_fr": "0-1 en choix de Base si votre armée comprend une ou plusieurs Matriarches"
+      }
+    },
+    {
+      "name_en": "Black Guard of Naggarond {renegade}",
+      "name_cn": "纳加隆德黑卫",
+      "name_de": "Black Guard of Naggarond",
+      "name_es": "Guardia negra de Naggarond",
+      "name_fr": "Garde Noire de Naggarond",
+      "id": "black-guard-of-naggarond-core-renegade",
+      "armyComposition": {
+        "de-renegade": {
+          "category": "core"
+        }
+      },
+      "points": 15,
+      "minimum": 5,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Tower Master (champion)",
+          "name_cn": "塔主(冠军)",
+          "name_de": "Tower Master (champion)",
+          "name_es": "Castellano (campeón)",
+          "name_fr": "Maître de la Tour (champion)",
+          "points": 7,
+          "magic": {
+            "types": ["weapon", "armor", "talisman", "enchanted-item"],
+            "maxPoints": 50
+          }
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standard bearer",
+          "name_es": "Portaestandarte",
+          "name_fr": "Porte-étendard",
+          "points": 7,
+          "magic": {
+            "types": ["banner"],
+            "maxPoints": 100
+          }
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_de": "Musician",
+          "name_es": "Músico",
+          "name_fr": "Musicien",
+          "points": 7
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Dread halberds {renegade}",
+          "name_cn": "单手武器, 死亡长戟",
+          "name_de": "Hand weapons, Dread halberds",
+          "name_es": "Armas de mano, Alabardas siniestras",
+          "name_fr": "Armes de base, Hallebardes d’effroi",
+          "points": 0,
+          "perModel": true,
+          "active": true
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Full plate armour",
+          "name_cn": "全身甲",
+          "name_de": "Full plate armour",
+          "name_es": "Armadura completa",
+          "name_fr": "Armure de plate complète",
+          "points": 0,
+          "perModel": true,
+          "active": true
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Close Order, Drilled, Elven Reflexes, Eternal Hatred, Hatred (all enemies), Immune to Psychology, Martial Prowess, Stubborn",
+        "name_cn": "Close Order, Drilled, Elven Reflexes, Eternal Hatred, Hatred (all enemies), Immune to Psychology, Martial Prowess, Stubborn",
+        "name_de": "Close Order, Drilled, Elven Reflexes, Eternal Hatred, Hatred (all enemies), Immune to Psychology, Martial Prowess, Stubborn",
+        "name_es": "Close Order, Drilled, Elven Reflexes, Eternal Hatred, Hatred (all enemies), Immune to Psychology, Martial Prowess, Stubborn",
+        "name_fr": "Close Order, Drilled, Elven Reflexes, Eternal Hatred, Hatred (all enemies), Immune to Psychology, Martial Prowess, Stubborn"
+      },
+      "notes": {
+        "name_en": "0-1 Core choice if your General is a Dark Elf Dreadlord",
+        "name_cn": "0-1 Core choice if your General is a Dark Elf Dreadlord",
+        "name_de": "0-1 Core choice if your General is a Dark Elf Dreadlord",
+        "name_es": "0-1 Core choice if your General is a Dark Elf Dreadlord",
+        "name_fr": "0-1 Core choice if your General is a Dark Elf Dreadlord",
+        "name_it": "0-1 Core choice if your General is a Dark Elf Dreadlord"
       }
     }
   ],
@@ -3549,11 +3755,11 @@
       "items": [],
       "lores": [],
       "specialRules": {
-        "name_en": "Close Order, Elven Reflexes, Hatred (High Elves), Murderous {renegade}, Veteran",
-        "name_cn": "紧密阵型, 精灵反应, 仇恨(高等精灵), 嗜血（叛变）, 老兵",
-        "name_de": "Close Order, Elven Reflexes, Hatred (High Elves), Murderous, Veteran",
-        "name_es": "Orden cerrado, Reflejos élficos, Odio (Altos elfos), Destreza asesina, Veterano",
-        "name_fr": "Ordre Serré, Réflexes Elfiques, Haine (Hauts Elfes), Meurtriers, Vétérans"
+        "name_en": "Close Order, Elven Reflexes, Furious Charge, Hatred (High Elves), Khainite {renegade}, Murderous {renegade}, Veteran",
+        "name_cn": "紧密阵型, 精灵反应, Furious Charge, 仇恨(高等精灵), Khainite, 嗜血（叛变）, 老兵",
+        "name_de": "Close Order, Elven Reflexes, Furious Charge, Hatred (High Elves), Khainite, Murderous, Veteran",
+        "name_es": "Orden cerrado, Reflejos élficos, Furious Charge, Odio (Altos elfos), Khainite, Destreza asesina, Veterano",
+        "name_fr": "Ordre Serré, Réflexes Elfiques, Furious Charge, Haine (Hauts Elfes), Khainite, Meurtriers, Vétérans"
       },
       "notes": {
         "name_en": "",
@@ -3662,7 +3868,11 @@
           "name_de": "Hag (champion)",
           "name_es": "Acólita (campeón)",
           "name_fr": "Doyenne (champion)",
-          "points": 7
+          "points": 6,
+          "magic": {
+            "types": ["weapon", "armor", "talisman", "enchanted-item"],
+            "maxPoints": 25
+          }
         },
         {
           "name_en": "Standard bearer",
@@ -3670,7 +3880,7 @@
           "name_de": "Standard bearer",
           "name_es": "Portaestandarte",
           "name_fr": "Porte-étendard",
-          "points": 7,
+          "points": 5,
           "magic": {
             "types": ["banner"],
             "maxPoints": 50
@@ -3682,7 +3892,7 @@
           "name_de": "Musician",
           "name_es": "Músico",
           "name_fr": "Musicien",
-          "points": 7
+          "points": 5
         }
       ],
       "equipment": [
@@ -3703,11 +3913,11 @@
       "items": [],
       "lores": [],
       "specialRules": {
-        "name_en": "Close Order, Frenzy, Hatred (High Elves), Horde, Loner, Murderous {renegade}, Poisoned Attacks, Strike First, Warband",
-        "name_cn": "紧密阵型,  狂暴, 仇恨(高等精灵), 部群, 独行, 嗜血（叛变), 淬毒攻击, Strike First, Warband",
-        "name_de": "Close Order,  Frenzy, Hatred (High Elves), Horde, Loner, Murderous, Poisoned Attacks, Strike First, Warband",
-        "name_es": "Orden cerrado, Furia asesina, Odio (Altos elfos), Horda, Solitario, Destreza asesina, Ataques envenenados, Strike First, Warband",
-        "name_fr": "Ordre Serré, Frénésie, Haine (Hauts Elfes), Horde, Solitaire, Meurtriers, Attaques Empoisonnées, Strike First, Warband"
+        "name_en": "Close Order, Elven Reflexes, Frenzy, Furious Charge, Hatred (High Elves), Horde, Khainite {renegade}, Martial Prowess, Murderous {renegade}, Poisoned Attacks, Warband",
+        "name_cn": "Close Order, Elven Reflexes, Frenzy, Furious Charge, Hatred (High Elves), Horde, Khainite, Martial Prowess, Murderous, Poisoned Attacks, Warband",
+        "name_de": "Close Order, Elven Reflexes, Frenzy, Furious Charge, Hatred (High Elves), Horde, Khainite, Martial Prowess, Murderous, Poisoned Attacks, Warband",
+        "name_es": "Orden cerrado, Elven Reflexes, Furia asesina, Furious Charge, Odio (Altos elfos), Horda, Khainite, Martial Prowess, Destreza asesina, Ataques envenenados, Warband",
+        "name_fr": "Ordre Serré, Elven Reflexes, Frénésie, Furious Charge, Haine (Hauts Elfes), Horde, Khainite, Martial Prowess, Meurtriers, Attaques Empoisonnées, Warband"
       }
     },
     {
@@ -3878,7 +4088,7 @@
           "points": 6,
           "magic": {
             "types": ["weapon", "armor", "talisman", "enchanted-item"],
-            "maxPoints": 25
+            "maxPoints": 50
           }
         }
       ],
@@ -4256,7 +4466,7 @@
       ],
       "equipment": [
         {
-          "name_en": "Hand weapons, Dread halberds",
+          "name_en": "Hand weapons, Dread halberds {renegade}",
           "name_cn": "单手武器, 死亡长戟",
           "name_de": "Hand weapons, Dread halberds",
           "name_es": "Armas de mano, Alabardas siniestras",
@@ -4278,35 +4488,23 @@
           "active": true
         }
       ],
-      "options": [
-        {
-          "name_en": "Drilled",
-          "name_cn": "受训",
-          "name_de": "Drilled",
-          "name_es": "Bien entrenados",
-          "name_fr": "Bien Entraînés",
-          "points": 1,
-          "perModel": true,
-          "minimum": 0,
-          "maximum": 0
-        }
-      ],
+      "options": [],
       "mounts": [],
       "items": [],
       "lores": [],
       "specialRules": {
-        "name_en": "Close Order, Elven Reflexes, Eternal Hatred, Hatred (All Enemies), Immune to Psychology, Martial Prowess {renegade}, Stubborn",
-        "name_cn": "Close Order, Elven Reflexes, Eternal Hatred, Hatred (All Enemies), Immune to Psychology, Martial Prowess, Stubborn",
-        "name_de": "Close Order, Elven Reflexes, Eternal Hatred, Hatred (All Enemies), Immune to Psychology, Martial Prowess, Stubborn",
-        "name_es": "Close Order, Elven Reflexes, Eternal Hatred, Hatred (All Enemies), Immune to Psychology, Martial Prowess, Stubborn",
-        "name_fr": "Close Order, Elven Reflexes, Eternal Hatred, Hatred (All Enemies), Immune to Psychology, Martial Prowess, Stubborn"
+        "name_en": "Close Order, Drilled, Elven Reflexes, Eternal Hatred, Hatred (all enemies), Immune to Psychology, Martial Prowess, Stubborn",
+        "name_cn": "Close Order, Drilled, Elven Reflexes, Eternal Hatred, Hatred (all enemies), Immune to Psychology, Martial Prowess, Stubborn",
+        "name_de": "Close Order, Drilled, Elven Reflexes, Eternal Hatred, Hatred (all enemies), Immune to Psychology, Martial Prowess, Stubborn",
+        "name_es": "Close Order, Drilled, Elven Reflexes, Eternal Hatred, Hatred (all enemies), Immune to Psychology, Martial Prowess, Stubborn",
+        "name_fr": "Close Order, Drilled, Elven Reflexes, Eternal Hatred, Hatred (all enemies), Immune to Psychology, Martial Prowess, Stubborn"
       },
       "notes": {
-        "name_en": "0-1 unit of Black Guard of Naggarond per 1,000 points",
-        "name_cn": "0-1 unit of Black Guard of Naggarond per 1,000 points",
-        "name_de": "0-1 unit of Black Guard of Naggarond per 1,000 points",
-        "name_es": "0-1 unit of Black Guard of Naggarond per 1,000 points",
-        "name_fr": "0-1 unité de Garde Noire de Naggarond par tranche de 1000 points"
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": ""
       }
     },
     {
@@ -4422,8 +4620,8 @@
           "category": "special"
         }
       },
-      "points": 31,
-      "minimum": 5,
+      "points": 27,
+      "minimum": 3,
       "maximum": 0,
       "command": [
         {
@@ -4492,16 +4690,27 @@
           "perModel": true
         }
       ],
-      "options": [],
+      "options": [
+        {
+          "name_en": "Drilled",
+          "name_cn": "Drilled",
+          "name_de": "Drilled",
+          "name_es": "Drilled",
+          "name_fr": "Drilled",
+          "name_it": "Drilled",
+          "points": 2,
+          "perModel": true
+        }
+      ],
       "mounts": [],
       "items": [],
       "lores": [],
       "notes": {
-        "name_en": "0-1 per 1000 points",
-        "name_cn": "每1000分0-1",
-        "name_de": "0-1 per 1000 points",
-        "name_es": "0-1 por cada 1000 puntos",
-        "name_fr": "0-1 par tranche de 1000 points"
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": ""
       },
       "specialRules": {
         "name_en": "Armour Bane (1 - Cold One only), Armoured Hide (1), Close Order, Elven Reflexes, Fear, First Charge, Hatred (High Elves), Stupidity, Swiftstride, Counter Charge",
@@ -4622,11 +4831,11 @@
         "name_fr": "Réflexes Elfiques, Haine (Hauts Elfes), Touches d’Impact (D6), Ordre Dispersé, Cape en peau de Dragon des Mers, Rapide"
       },
       "notes": {
-        "name_en": "0-2 Scourgerunner Chariots or Cold One Chariots per 1000 points",
-        "name_cn": "每1000分0-2灾行者战车或Cold One Chariots",
-        "name_de": "0-2 per 1000 points",
-        "name_es": "0-2 Carros fustigadores o Carros de gélidos por cada 1000 puntos",
-        "name_fr": "0-2 Chars à Courre ou Chars à Sang-froid par tranche de 1000 points"
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": ""
       }
     },
     {
@@ -4698,7 +4907,7 @@
           "category": "special"
         }
       },
-      "points": 110,
+      "points": 115,
       "command": [],
       "equipment": [
         {
@@ -4714,11 +4923,11 @@
       ],
       "armor": [
         {
-          "name_en": "4+",
-          "name_cn": "4+",
-          "name_de": "4+",
-          "name_es": "4+",
-          "name_fr": "4+",
+          "name_en": "3+",
+          "name_cn": "3+",
+          "name_de": "3+",
+          "name_es": "3+",
+          "name_fr": "3+",
           "points": 0,
           "perModel": true,
           "active": true
@@ -4736,11 +4945,11 @@
         "name_fr": "Arme Perforante (1 - Sang-froid uniquement), Ordre Serré, Réflexes Elfiques, Peur,  Première Charge, Haine (Hauts Elfes), Touches d’Impact (D6+1), Stupidité"
       },
       "notes": {
-        "name_en": "0-2 Scourgerunner Chariots or Cold One Chariots per 1000 points",
-        "name_cn": "每1000分0-2灾行者战车或Cold One Chariots",
-        "name_de": "0-2 per 1000 points",
-        "name_es": "0-2 Carros fustigadores o Carros de gélidos por cada 1000 puntos",
-        "name_fr": "0-2 Chars à Courre ou Chars à Sang-froid par tranche de 1000 points"
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": ""
       }
     },
     {
@@ -4812,11 +5021,11 @@
           "category": "special"
         }
       },
-      "points": 165,
+      "points": 175,
       "command": [],
       "equipment": [
         {
-          "name_en": "Wicked claws, Serrated maws, Fiery breath {dark elves}, Hand weapons, Whips",
+          "name_en": "Wicked claws, Serrated maws {renegade}, Fiery breath {dark elves}, Hand weapons, Whips",
           "name_cn": "恶毒之爪, 锯齿巨口（叛变）, 炽热吐息, 单手武器, 鞭子",
           "name_de": "Wicked claws, Serrated maws, Fiery breath, Hand weapons, Whips",
           "name_es": "Garras crueles, Dientes serrados, Aliento de fuego, Armas de mano, Látigos",
@@ -4828,11 +5037,11 @@
       ],
       "armor": [
         {
-          "name_en": "4+",
-          "name_cn": "4+",
-          "name_de": "4+",
-          "name_es": "4+",
-          "name_fr": "4+",
+          "name_en": "5+",
+          "name_cn": "5+",
+          "name_de": "5+",
+          "name_es": "5+",
+          "name_fr": "5+",
           "points": 0,
           "perModel": true,
           "active": true
@@ -4843,11 +5052,11 @@
       "items": [],
       "lores": [],
       "specialRules": {
-        "name_en": "Close Order, Extra Attacks (+remaining Wounds), Immune to Psychology, Large Target, Monster Handlers, Regeneration (5+), Flammable, Stomp Attacks (D3+1), Terror, If One Head is Severed… Another Takes Its Place {renegade}",
-        "name_cn": "紧密阵型, 额外攻击(+剩余生命值), 心理免疫, 大型目标, 怪兽驭手, 重生(5+), Flammable, Stomp Attacks (D3+1), Terror, If One Head is Severed… Another Takes Its Place",
-        "name_de": "Close Order, Extra Attacks (+remaining Wounds), Immune to Psychology, Large Target, Monster Handlers, Regeneration (5+), Flammable, Stomp Attacks (D3+1), Terror, If One Head is Severed… Another Takes Its Place",
-        "name_es": "Orden cerrado, Ataques extra (+ las heridas restantes), Inmune a la psicología, Objetivo grande, Cuidadores, Regeneración (5+), Flammable, Stomp Attacks (D3+1), Terror, If One Head is Severed… Another Takes Its Place",
-        "name_fr": "Ordre Serré, Attaques Supplémentaires (+PV restants), Immunisé à la Psychologie, Grande Cible, Dresseurs de Monstres, Régénération (5+), Flammable, Stomp Attacks (D3+1), Terror, If One Head is Severed… Another Takes Its Place"
+        "name_en": "Close Order, Extra Attacks (+remaining Wounds), Immune to Psychology, Large Target, Monster Handlers, Regeneration (4+), Flammable, Stomp Attacks (D3+1), Terror, If One Head is Severed… Another Takes Its Place {renegade}",
+        "name_cn": "紧密阵型, 额外攻击(+剩余生命值), 心理免疫, 大型目标, 怪兽驭手, Regeneration (4+), Flammable, Stomp Attacks (D3+1), Terror, If One Head is Severed… Another Takes Its Place",
+        "name_de": "Close Order, Extra Attacks (+remaining Wounds), Immune to Psychology, Large Target, Monster Handlers, Regeneration (4+), Flammable, Stomp Attacks (D3+1), Terror, If One Head is Severed… Another Takes Its Place",
+        "name_es": "Orden cerrado, Ataques extra (+ las heridas restantes), Inmune a la psicología, Objetivo grande, Cuidadores, Regeneration (4+), Flammable, Stomp Attacks (D3+1), Terror, If One Head is Severed… Another Takes Its Place",
+        "name_fr": "Ordre Serré, Attaques Supplémentaires (+PV restants), Immunisé à la Psychologie, Grande Cible, Dresseurs de Monstres, Regeneration (4+), Flammable, Stomp Attacks (D3+1), Terror, If One Head is Severed… Another Takes Its Place"
       },
       "notes": {
         "name_en": "0-1 War Hydra or Kharibdyss if your army includes a High Beastmaster",
@@ -4926,11 +5135,11 @@
           "category": "special"
         }
       },
-      "points": 145,
+      "points": 165,
       "command": [],
       "equipment": [
         {
-          "name_en": "Cavernous maw, Writhing tentacles {dark elves}, Hand weapons, Whips",
+          "name_en": "Cavernous maw {renegade}, Writhing tentacles {dark elves}, Hand weapons, Whips",
           "name_cn": "绵状巨口, 扭动触手, 单手武器, 鞭子",
           "name_de": "Cavernous maw, Writhing tentacles, Hand weapons, Whips",
           "name_es": "Fauces cavernosas, Tentáculos serpenteantes, Armas de mano, Látigos",
@@ -4957,7 +5166,7 @@
       "items": [],
       "lores": [],
       "specialRules": {
-        "name_en": "Abyssal Howl, Close Order, Immune to Psychology, Large Target, Monster Handlers, Stomp Attacks (D3+1), Terror",
+        "name_en": "Abyssal Howl {renegade}, Close Order, Immune to Psychology, Large Target, Monster Handlers, Stomp Attacks (D3+1), Terror",
         "name_cn": "深渊嚎叫, 紧密阵型, 心理免疫, 大型目标, 怪兽驭手, 践踏攻击(D3+1), 惊骇",
         "name_de": "Abyssal Howl, Close Order, Immune to Psychology, Large Target, Monster Handlers, Stomp Attacks (D3+1), Terror",
         "name_es": "Aullido abisal, Orden cerrado, Inmune a la psicología, Objetivo grande, Cuidadores, Pisotones (D3+1), Terror",
@@ -5055,7 +5264,7 @@
           "category": "rare"
         }
       },
-      "points": 14,
+      "points": 15,
       "minimum": 5,
       "maximum": 0,
       "command": [
@@ -5068,7 +5277,7 @@
           "points": 7,
           "magic": {
             "types": ["weapon", "armor", "talisman", "enchanted-item"],
-            "maxPoints": 25
+            "maxPoints": 50
           }
         },
         {
@@ -5110,11 +5319,11 @@
       "items": [],
       "lores": [],
       "specialRules": {
-        "name_en": "Dance of Death {renegade}, Hatred (High Elves), Murderous {renegade}, Strike First, Open Order, Skirmishers, Warband, First to the Fray",
-        "name_cn": "Dance of Death, Hatred (High Elves), Murderous, Strike First, Open Order, Skirmishers, Warband, First to the Fray",
-        "name_de": "Dance of Death, Hatred (High Elves), Murderous, Strike First, Open Order, Skirmishers, Warband, First to the Fray",
-        "name_es": "Dance of Death, Hatred (High Elves), Murderous, Strike First, Open Order, Skirmishers, Warband, First to the Fray",
-        "name_fr": "Danse de Mort, Haine (Hauts Elfes), Meurtriers, Frappe En Premier, Ordre Dispersé, Tirailleurs, Bande de Guerre, Premier au Combat"
+        "name_en": "Dance of Death {renegade}, Elven Reflexes, Hatred (High Elves), Martial Prowess, Open Order, Skirmishers, Warband, First Charge, First to the Fray",
+        "name_cn": "Dance of Death, Elven Reflexes, Hatred (High Elves), Martial Prowess, Open Order, Skirmishers, Warband, First Charge, First to the Fray",
+        "name_de": "Dance of Death, Elven Reflexes, Hatred (High Elves), Martial Prowess, Open Order, Skirmishers, Warband, First Charge, First to the Fray",
+        "name_es": "Dance of Death, Elven Reflexes, Hatred (High Elves), Martial Prowess, Open Order, Skirmishers, Warband, First Charge, First to the Fray",
+        "name_fr": "Danse de Mort, Elven Reflexes, Haine (Hauts Elfes), Martial Prowess, Ordre Dispersé, Tirailleurs, Bande de Guerre, First Charge, Premier au Combat"
       }
     },
     {
@@ -5186,13 +5395,13 @@
           "category": "rare"
         }
       },
-      "points": 140,
+      "points": 150,
       "command": [],
       "equipment": [
         {
-          "name_en": "Cavalry spears (Shrinekeepers), Halberd (Medusa), Petrifying gaze {renegade} (Medusa)",
+          "name_en": "Cavalry spears (Shrinekeepers), Halberd (Medusa), Bloodwrack Stare {renegade} (Medusa)",
           "name_cn": "骑兵长矛 (Shrinekeepers), Halberd (Medusa), 石化凝视 (Medusa)",
-          "name_de": "Cavalry spears (Shrinekeepers), Halberd (Medusa), Petrifying gaze (Medusa)",
+          "name_de": "Cavalry spears (Shrinekeepers), Halberd (Medusa), Bloodwrack Stare (Medusa)",
           "name_es": "Lanzas de caballería (Shrinekeepers), Halberd (Medusa), Mirada petrificante (Medusa)",
           "name_fr": "Lances de cavalerie (Shrinekeepers), Halberd (Medusa), Regard pétrificateur (Medusa)",
           "points": 0,
@@ -5217,11 +5426,11 @@
       "items": [],
       "lores": [],
       "specialRules": {
-        "name_en": "Close Order, Will of the Gods {renegade}, Elven Reflexes, Hatred (High Elves), Impact Hits (D6+1), Large Target, Magic Resistance (-1), Murderous {renegade}, Poisoned Attacks, Stony Stare, Terror, Impetuous",
-        "name_cn": "Close Order, Will of the Gods, Elven Reflexes, Hatred (High Elves), Impact Hits (D6+1), Large Target, Magic Resistance (-1), Murderous, Poisoned Attacks, Stony Stare, Terror, Impetuous",
-        "name_de": "Close Order, Will of the Gods, Elven Reflexes, Hatred (High Elves), Impact Hits (D6+1), Large Target, Magic Resistance (-1), Murderous, Poisoned Attacks, Stony Stare, Terror, Impetuous",
-        "name_es": "Close Order, Will of the Gods, Elven Reflexes, Hatred (High Elves), Impact Hits (D6+1), Large Target, Magic Resistance (-1), Murderous, Poisoned Attacks, Stony Stare, Terror, Impetuous",
-        "name_fr": "Close Order, Will of the Gods, Elven Reflexes, Hatred (High Elves), Impact Hits (D6+1), Large Target, Magic Resistance (-1), Murderous, Poisoned Attacks, Stony Stare, Terror, Impetuous"
+        "name_en": "Aura of Agony {renegade}, Close Order, Elven Reflexes, Furious Charge (Bloodwrack Medusa only), Hatred (all enemies, Bloodwrack Medusa only), Impact Hits (D6+1), Large Target, Magic Resistance (-1), Poisoned Attacks, Terror, Impetuous",
+        "name_cn": "Aura of Agony, Close Order, Elven Reflexes, Furious Charge (Bloodwrack Medusa only), Hatred (all enemies, Bloodwrack Medusa only), Impact Hits (D6+1), Large Target, Magic Resistance (-1), Poisoned Attacks, Terror, Impetuous",
+        "name_de": "Aura of Agony, Close Order, Elven Reflexes, Furious Charge (Bloodwrack Medusa only), Hatred (all enemies, Bloodwrack Medusa only), Impact Hits (D6+1), Large Target, Magic Resistance (-1), Poisoned Attacks, Terror, Impetuous",
+        "name_es": "Aura of Agony, Close Order, Elven Reflexes, Furious Charge (Bloodwrack Medusa only), Hatred (all enemies, Bloodwrack Medusa only), Impact Hits (D6+1), Large Target, Magic Resistance (-1), Poisoned Attacks, Terror, Impetuous",
+        "name_fr": "Aura of Agony, Close Order, Elven Reflexes, Furious Charge (Bloodwrack Medusa only), Hatred (all enemies, Bloodwrack Medusa only), Impact Hits (D6+1), Large Target, Magic Resistance (-1), Poisoned Attacks, Terror, Impetuous"
       },
       "notes": {
         "name_en": "",
@@ -5229,6 +5438,67 @@
         "name_de": "",
         "name_es": "",
         "name_fr": ""
+      }
+    },
+    {
+      "name_en": "Cauldron of Blood {renegade}",
+      "name_cn": "血骸神龛（叛变）",
+      "name_de": "Cauldron of Blood",
+      "name_es": "Caldero de sangre",
+      "name_fr": "Chaudron de Sang",
+      "id": "cauldron-of-blood-renegade",
+      "armyComposition": {
+        "de-renegade": {
+          "category": "rare"
+        }
+      },
+      "points": 150,
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Two hand weapons (Witch Elf Crew)",
+          "name_cn": "Two hand weapons (Witch Elf Crew)",
+          "name_de": "Two hand weapons (Witch Elf Crew)",
+          "name_es": "Two hand weapons (Witch Elf Crew)",
+          "name_fr": "Two hand weapons (Witch Elf Crew)",
+          "name_it": "Two hand weapons (Witch Elf Crew)",
+          "points": 0,
+          "perModel": true,
+          "active": true
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "4+",
+          "name_cn": "4+",
+          "name_de": "4+",
+          "name_es": "4+",
+          "name_fr": "4+",
+          "name_it": "4+",
+          "points": 0,
+          "perModel": true,
+          "active": true
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Close Order, Will of the Gods {renegade}, Elven Reflexes, Frenzy, Hatred (High Elves), Impact Hits (D6+1), Large Target, Magic Resistance (-1), Terror, Blessings of Khaine {renegade}, Altar of Khaine {renegade}, Furious Charge (Witch Elf Crew), Murderous {renegade} (Witch Elf Crew), Poisoned Attacks (Witch Elf Crew)",
+        "name_cn": "Close Order, Will of the Gods, Elven Reflexes, Frenzy, Hatred (High Elves), Impact Hits (D6+1), Large Target, Magic Resistance (-1), Terror, Blessings of Khaine, Altar of Khaine, Furious Charge (Witch Elf Crew), Murderous (Witch Elf Crew), Poisoned Attacks (Witch Elf Crew)",
+        "name_de": "Close Order, Will of the Gods, Elven Reflexes, Frenzy, Hatred (High Elves), Impact Hits (D6+1), Large Target, Magic Resistance (-1), Terror, Blessings of Khaine, Altar of Khaine, Furious Charge (Witch Elf Crew), Murderous (Witch Elf Crew), Poisoned Attacks (Witch Elf Crew)",
+        "name_es": "Close Order, Will of the Gods, Elven Reflexes, Frenzy, Hatred (High Elves), Impact Hits (D6+1), Large Target, Magic Resistance (-1), Terror, Blessings of Khaine, Altar of Khaine, Furious Charge (Witch Elf Crew), Murderous (Witch Elf Crew), Poisoned Attacks (Witch Elf Crew)",
+        "name_fr": "Close Order, Will of the Gods, Elven Reflexes, Frenzy, Hatred (High Elves), Impact Hits (D6+1), Large Target, Magic Resistance (-1), Terror, Blessings of Khaine, Altar of Khaine, Furious Charge (Witch Elf Crew), Murderous (Witch Elf Crew), Poisoned Attacks (Witch Elf Crew)",
+        "name_it": "Close Order, Will of the Gods, Elven Reflexes, Frenzy, Hatred (High Elves), Impact Hits (D6+1), Large Target, Magic Resistance (-1), Terror, Blessings of Khaine, Altar of Khaine, Furious Charge (Witch Elf Crew), Murderous (Witch Elf Crew), Poisoned Attacks (Witch Elf Crew)"
+      },
+      "notes": {
+        "name_en": "0-1 Cauldron of Blood (including character mounts) per 1000 points",
+        "name_cn": "0-1 Cauldron of Blood (including character mounts) per 1000 points",
+        "name_de": "0-1 Cauldron of Blood (including character mounts) per 1000 points",
+        "name_es": "0-1 Cauldron of Blood (including character mounts) per 1000 points",
+        "name_fr": "0-1 Cauldron of Blood (including character mounts) per 1000 points",
+        "name_it": "0-1 Cauldron of Blood (including character mounts) per 1000 points"
       }
     },
     {
@@ -5300,11 +5570,11 @@
           "category": "rare"
         }
       },
-      "points": 165,
+      "points": 175,
       "command": [],
       "equipment": [
         {
-          "name_en": "Wicked claws, Serrated maws, Fiery breath {dark elves}, Hand weapons, Whips",
+          "name_en": "Wicked claws, Serrated maws {renegade}, Fiery breath {dark elves}, Hand weapons, Whips",
           "name_cn": "恶毒之爪, 锯齿巨口（叛变）, 炽热吐息, 单手武器, 鞭子",
           "name_de": "Wicked claws, Serrated maws, Fiery breath, Hand weapons, Whips",
           "name_es": "Garras crueles, Dientes serrados, Aliento de fuego, Armas de mano, Látigos",
@@ -5316,11 +5586,11 @@
       ],
       "armor": [
         {
-          "name_en": "4+",
-          "name_cn": "4+",
-          "name_de": "4+",
-          "name_es": "4+",
-          "name_fr": "4+",
+          "name_en": "5+",
+          "name_cn": "5+",
+          "name_de": "5+",
+          "name_es": "5+",
+          "name_fr": "5+",
           "points": 0,
           "perModel": true,
           "active": true
@@ -5331,11 +5601,11 @@
       "items": [],
       "lores": [],
       "specialRules": {
-        "name_en": "Close Order, Extra Attacks (+remaining Wounds), Immune to Psychology, Large Target, Monster Handlers, Regeneration (5+), Flammable, Stomp Attacks (D3+1), Terror, If One Head is Severed… Another Takes Its Place {renegade}",
-        "name_cn": "紧密阵型, 额外攻击(+剩余生命值), 心理免疫, 大型目标, 怪兽驭手, 重生(5+), Flammable, Stomp Attacks (D3+1), Terror, If One Head is Severed… Another Takes Its Place",
-        "name_de": "Close Order, Extra Attacks (+remaining Wounds), Immune to Psychology, Large Target, Monster Handlers, Regeneration (5+), Flammable, Stomp Attacks (D3+1), Terror, If One Head is Severed… Another Takes Its Place",
-        "name_es": "Orden cerrado, Ataques extra (+ las heridas restantes), Inmune a la psicología, Objetivo grande, Cuidadores, Regeneración (5+), Flammable, Stomp Attacks (D3+1), Terror, If One Head is Severed… Another Takes Its Place",
-        "name_fr": "Ordre Serré, Attaques Supplémentaires (+PV restants), Immunisé à la Psychologie, Grande Cible, Dresseurs de Monstres, Régénération (5+), Flammable, Stomp Attacks (D3+1), Terror, If One Head is Severed… Another Takes Its Place"
+        "name_en": "Close Order, Extra Attacks (+remaining Wounds), Immune to Psychology, Large Target, Monster Handlers, Regeneration (4+), Flammable, Stomp Attacks (D3+1), Terror, If One Head is Severed… Another Takes Its Place {renegade}",
+        "name_cn": "紧密阵型, 额外攻击(+剩余生命值), 心理免疫, 大型目标, 怪兽驭手, Regeneration (4+), Flammable, Stomp Attacks (D3+1), Terror, If One Head is Severed… Another Takes Its Place",
+        "name_de": "Close Order, Extra Attacks (+remaining Wounds), Immune to Psychology, Large Target, Monster Handlers, Regeneration (4+), Flammable, Stomp Attacks (D3+1), Terror, If One Head is Severed… Another Takes Its Place",
+        "name_es": "Orden cerrado, Ataques extra (+ las heridas restantes), Inmune a la psicología, Objetivo grande, Cuidadores, Regeneration (4+), Flammable, Stomp Attacks (D3+1), Terror, If One Head is Severed… Another Takes Its Place",
+        "name_fr": "Ordre Serré, Attaques Supplémentaires (+PV restants), Immunisé à la Psychologie, Grande Cible, Dresseurs de Monstres, Regeneration (4+), Flammable, Stomp Attacks (D3+1), Terror, If One Head is Severed… Another Takes Its Place"
       }
     },
     {
@@ -5400,11 +5670,11 @@
           "category": "rare"
         }
       },
-      "points": 145,
+      "points": 165,
       "command": [],
       "equipment": [
         {
-          "name_en": "Cavernous maw, Writhing tentacles {dark elves}, Hand weapons, Whips",
+          "name_en": "Cavernous maw {renegade}, Writhing tentacles {dark elves}, Hand weapons, Whips",
           "name_cn": "绵状巨口, 扭动触手, 单手武器, 鞭子",
           "name_de": "Cavernous maw, Writhing tentacles, Hand weapons, Whips",
           "name_es": "Fauces cavernosas, Tentáculos serpenteantes, Armas de mano, Látigos",
@@ -5431,7 +5701,7 @@
       "items": [],
       "lores": [],
       "specialRules": {
-        "name_en": "Abyssal Howl, Close Order, Immune to Psychology, Large Target, Monster Handlers, Stomp Attacks (D3+1), Terror",
+        "name_en": "Abyssal Howl {renegade}, Close Order, Immune to Psychology, Large Target, Monster Handlers, Stomp Attacks (D3+1), Terror",
         "name_cn": "深渊嚎叫, 紧密阵型, 心理免疫, 大型目标, 怪兽驭手, 践踏攻击(D3+1), 惊骇",
         "name_de": "Abyssal Howl, Close Order, Immune to Psychology, Large Target, Monster Handlers, Stomp Attacks (D3+1), Terror",
         "name_es": "Aullido abisal, Orden cerrado, Inmune a la psicología, Objetivo grande, Cuidadores, Pisotones (D3+1), Terror",
@@ -5507,13 +5777,13 @@
           "category": "rare"
         }
       },
-      "points": 70,
+      "points": 85,
       "command": [],
       "equipment": [
         {
-          "name_en": "Hand weapon, Halberd, Petrifying gaze {renegade}",
+          "name_en": "Hand weapon, Halberd, Bloodwrack Stare {renegade}",
           "name_cn": "单手武器, 石化凝视",
-          "name_de": "Hand weapon, Petrifying gaze",
+          "name_de": "Hand weapon, Bloodwrack Stare",
           "name_es": "arma de mano, Mirada petrificante",
           "name_fr": "Arme de base, Regard pétrificateur",
           "points": 0,
@@ -5538,11 +5808,11 @@
       "items": [],
       "lores": [],
       "specialRules": {
-        "name_en": "Close Order, Elven Reflexes, Fear, Impetuous, Hatred (High Elves), Magic Resistance (-1), Murderous {renegade}, Poisoned Attacks, Stony Stare",
-        "name_cn": "紧密阵型, 精灵反应, 恐惧, Impetuous, 仇恨(高等精灵), 魔法抗性(-1), 嗜血（叛变）, 淬毒攻击, 石化凝视",
-        "name_de": "Close Order, Elven Reflexes, Fear, Impetuous, Hatred (High Elves), Magic Resistance (-1), Murderous, Poisoned Attacks, Stony Stare",
-        "name_es": "Orden cerrado, Reflejos élficos, Miedo, Impetuous, Odio (Altos elfos), resistencia a la magia (-1), Destreza asesina, Ataques envenenados, Mirada petrificadora",
-        "name_fr": "Ordre Serré, Réflexes Elfiques, Peur, Impetuous, Haine (Hauts Elfes), Résistance à la Magie (-1), Meurtriers, Attaques Empoisonnées, Regard de Pierre"
+        "name_en": "Close Order, Elven Reflexes, Fear, Furious Charge, Hatred (All Enemies), Magic Resistance (-1), Poisoned Attacks, Impetuous",
+        "name_cn": "紧密阵型, 精灵反应, 恐惧, Furious Charge, Hatred (All Enemies), 魔法抗性(-1), 淬毒攻击, Impetuous",
+        "name_de": "Close Order, Elven Reflexes, Fear, Furious Charge, Hatred (All Enemies), Magic Resistance (-1), Poisoned Attacks, Impetuous",
+        "name_es": "Orden cerrado, Reflejos élficos, Miedo, Furious Charge, Hatred (All Enemies), resistencia a la magia (-1), Ataques envenenados, Impetuous",
+        "name_fr": "Ordre Serré, Réflexes Elfiques, Peur, Furious Charge, Hatred (All Enemies), Résistance à la Magie (-1), Attaques Empoisonnées, Impetuous"
       },
       "notes": {
         "name_en": "",
@@ -5627,7 +5897,7 @@
         }
       },
       "points": 22,
-      "minimum": 5,
+      "minimum": 4,
       "maximum": 0,
       "command": [
         {
@@ -5745,7 +6015,7 @@
           "category": "rare"
         }
       },
-      "points": 80,
+      "points": 70,
       "command": [],
       "equipment": [
         {
