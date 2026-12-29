@@ -3815,32 +3815,18 @@ export const rules = {
           requiresType: "characters",
           requires: ["death-hag-renegade"],
         },
+        {
+          ids: ["black-guard-of-naggarond-core-renegade"],
+          min: 0,
+          max: 1,
+          requiresType: "characters",
+          requires: ["dark-elf-dreadlord-renegade"],
+        },
       ],
     },
     special: {
       maxPercent: 50,
       units: [
-        {
-          ids: ["black-guard-of-naggarond-renegade"],
-          min: 0,
-          max: 1,
-          points: 1000,
-        },
-        {
-          ids: ["cold-one-knights-renegade"],
-          min: 0,
-          max: 1,
-          points: 1000,
-        },
-        {
-          ids: [
-            "scourgerunner-chariots-renegade",
-            "cold-one-chariots-renegade",
-          ],
-          min: 0,
-          max: 2,
-          points: 1000,
-        },
         {
           ids: ["war-hydra-special-renegade", "kharibdyss-special-renegade"],
           min: 0,
@@ -3853,6 +3839,12 @@ export const rules = {
     rare: {
       maxPercent: 25,
       units: [
+        {
+          ids: ["cauldron-of-blood-renegade"],
+          min: 0,
+          max: 1,
+          points: 1000,
+        },
         {
           ids: ["doomfire-warlocks-renegade"],
           min: 0,

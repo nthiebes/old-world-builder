@@ -189,7 +189,7 @@
           "name_cn": "额外单手武器",
           "name_fr": "Arme de base additionnelle",
           "name_de": "Zusätzliche Handwaffe",
-          "points": 4,
+          "points": 3,
           "perModel": true
         },
         {
@@ -260,7 +260,18 @@
           "name_cn": "雷牙兽",
           "name_fr": "Mégastodonte",
           "name_de": "Donnerhorn",
-          "points": 185
+          "points": 160,
+          "options": [
+            {
+              "name_en": "Additional Ogre Crew (Hand weapon, Harpoon launcher)",
+              "name_cn": "Additional Ogre Crew (Hand weapon, Harpoon launcher)",
+              "name_de": "Additional Ogre Crew (Hand weapon, Harpoon launcher)",
+              "name_es": "Additional Ogre Crew (Hand weapon, Harpoon launcher)",
+              "name_fr": "Servant Ogre supplémentaire (Arme de base, Lance-harpon)",
+              "name_it": "Additional Ogre Crew (Hand weapon, Harpoon launcher)",
+              "points": 25
+            }
+          ]
         },
         {
           "name_en": "Stonehorn {renegade}",
@@ -309,10 +320,10 @@
         "name_de": "0-1 pro 1.000 Punkte"
       },
       "specialRules": {
-        "name_en": "Armour Bane (1), Bull Charge {renegade}, Fear, Impact Hits (2), Ogre Kingdoms Charge {renegade}, Ogre Club {renegade}",
-        "name_cn": "Armour Bane (1), Bull Charge, Fear, Impact Hits (2), Ogre Kingdoms Charge, Ogre Club",
-        "name_de": "Armour Bane (1), Bull Charge, Fear, Impact Hits (2), Ogre Kingdoms Charge, Ogre Club",
-        "name_fr": "Armour Bane (1), Bull Charge, Fear, Impact Hits (2), Ogre Kingdoms Charge, Ogre Club"
+        "name_en": "Armour Bane (1), Bull Charge {renegade}, Fear, Impact Hits (2), Ogre Club {renegade}, Ogre Kingdoms Charge {renegade}, Ravenous Hunger {renegade}",
+        "name_cn": "Armour Bane (1), Bull Charge, Fear, Impact Hits (2), Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger",
+        "name_de": "Armour Bane (1), Bull Charge, Fear, Impact Hits (2), Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger",
+        "name_fr": "Armour Bane (1), Bull Charge, Fear, Impact Hits (2), Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger"
       }
     },
     {
@@ -520,7 +531,7 @@
           "name_cn": "额外单手武器",
           "name_fr": "Arme de base additionnelle",
           "name_de": "Zusätzliche Handwaffe",
-          "points": 4,
+          "points": 3,
           "perModel": true
         },
         {
@@ -591,7 +602,18 @@
           "name_cn": "雷牙兽",
           "name_fr": "Mégastodonte",
           "name_de": "Donnerhorn",
-          "points": 185
+          "points": 160,
+          "options": [
+            {
+              "name_en": "Additional Ogre Crew (Hand weapon, Harpoon launcher)",
+              "name_cn": "Additional Ogre Crew (Hand weapon, Harpoon launcher)",
+              "name_de": "Additional Ogre Crew (Hand weapon, Harpoon launcher)",
+              "name_es": "Additional Ogre Crew (Hand weapon, Harpoon launcher)",
+              "name_fr": "Servant Ogre supplémentaire (Arme de base, Lance-harpon)",
+              "name_it": "Additional Ogre Crew (Hand weapon, Harpoon launcher)",
+              "points": 25
+            }
+          ]
         },
         {
           "name_en": "Stonehorn {renegade}",
@@ -634,10 +656,10 @@
       ],
       "lores": [],
       "specialRules": {
-        "name_en": "Armour Bane (1), Bull Charge {renegade}, Fear, Impact Hits (2), Ogre Kingdoms Charge {renegade}, Ogre Club {renegade}",
-        "name_cn": "Armour Bane (1), Bull Charge, Fear, Impact Hits (2), Ogre Kingdoms Charge, Ogre Club",
-        "name_de": "Armour Bane (1), Bull Charge, Fear, Impact Hits (2), Ogre Kingdoms Charge, Ogre Club",
-        "name_fr": "Armour Bane (1), Bull Charge, Fear, Impact Hits (2), Ogre Kingdoms Charge, Ogre Club"
+        "name_en": "Armour Bane (1), Bull Charge {renegade}, Fear, Impact Hits (2), Ogre Club {renegade}, Ogre Kingdoms Charge {renegade}, Ravenous Hunger {renegade}",
+        "name_cn": "Armour Bane (1), Bull Charge, Fear, Impact Hits (2), Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger",
+        "name_de": "Armour Bane (1), Bull Charge, Fear, Impact Hits (2), Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger",
+        "name_fr": "Armour Bane (1), Bull Charge, Fear, Impact Hits (2), Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger"
       }
     },
     {
@@ -811,7 +833,15 @@
           "points": 30,
           "perModel": true,
           "minimum": 0,
-          "maximum": 0
+          "maximum": 0,
+          "notes": {
+            "name_en": "0-1 per army",
+            "name_cn": "0-1 per army",
+            "name_de": "0-1 per army",
+            "name_es": "0-1 per army",
+            "name_fr": "0-1 per army",
+            "name_it": "0-1 per army"
+          }
         },
         {
           "name_en": "Wizard",
@@ -868,10 +898,10 @@
       ],
       "lores": ["battle-magic", "elementalism", "illusion"],
       "specialRules": {
-        "name_en": "Armour Bane (1), Fear, Impact Hits (2), Lore of the Great Maw {renegade}, Ogre Kingdoms Charge {renegade}, Ogre Club {renegade}",
-        "name_cn": "Armour Bane (1), Fear, Impact Hits (2), Lore of the Great Maw, Ogre Kingdoms Charge, Ogre Club",
-        "name_de": "Armour Bane (1), Fear, Impact Hits (2), Lore of the Great Maw, Ogre Kingdoms Charge, Ogre Club",
-        "name_fr": "Armour Bane (1), Fear, Impact Hits (2), Lore of the Great Maw, Ogre Kingdoms Charge, Ogre Club"
+        "name_en": "Armour Bane (1), Fear, Impact Hits (2), Lore of the Great Maw {renegade}, Ogre Club {renegade}, Ogre Kingdoms Charge {renegade}, Ravenous Hunger {renegade}",
+        "name_cn": "Armour Bane (1), Fear, Impact Hits (2), Lore of the Great Maw, Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger",
+        "name_de": "Armour Bane (1), Fear, Impact Hits (2), Lore of the Great Maw, Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger",
+        "name_fr": "Armour Bane (1), Fear, Impact Hits (2), Lore of the Great Maw, Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger"
       },
       "notes": {
         "name_en": "0-1 per 1000 points",
@@ -1044,7 +1074,15 @@
           "name_cn": "屠夫大锅",
           "name_fr": "Chaudron de Boucher",
           "name_de": "Fleischerkessel",
-          "points": 30
+          "points": 30,
+          "notes": {
+            "name_en": "0-1 per army",
+            "name_cn": "0-1 per army",
+            "name_de": "0-1 per army",
+            "name_es": "0-1 per army",
+            "name_fr": "0-1 per army",
+            "name_it": "0-1 per army"
+          }
         },
         {
           "name_en": "Wizard",
@@ -1101,10 +1139,10 @@
       ],
       "lores": ["battle-magic", "elementalism", "illusion"],
       "specialRules": {
-        "name_en": "Armour Bane (1), Fear, Impact Hits (2), Lore of the Great Maw {renegade}, Ogre Kingdoms Charge {renegade}, Ogre Club {renegade}",
-        "name_cn": "Armour Bane (1), Fear, Impact Hits (2), Lore of the Great Maw, Ogre Kingdoms Charge, Ogre Club",
-        "name_de": "Armour Bane (1), Fear, Impact Hits (2), Lore of the Great Maw, Ogre Kingdoms Charge, Ogre Club",
-        "name_fr": "Armour Bane (1), Fear, Impact Hits (2), Lore of the Great Maw, Ogre Kingdoms Charge, Ogre Club"
+        "name_en": "Armour Bane (1), Fear, Impact Hits (2), Lore of the Great Maw {renegade}, Ogre Club {renegade}, Ogre Kingdoms Charge {renegade}, Ravenous Hunger {renegade}",
+        "name_cn": "Armour Bane (1), Fear, Impact Hits (2), Lore of the Great Maw, Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger",
+        "name_de": "Armour Bane (1), Fear, Impact Hits (2), Lore of the Great Maw, Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger",
+        "name_fr": "Armour Bane (1), Fear, Impact Hits (2), Lore of the Great Maw, Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger"
       },
       "notes": {
         "name_en": "",
@@ -1337,7 +1375,18 @@
           "name_cn": "雷牙兽",
           "name_fr": "Mégastodonte",
           "name_de": "Donnerhorn",
-          "points": 185
+          "points": 160,
+          "options": [
+            {
+              "name_en": "Additional Ogre Crew (Hand weapon, Harpoon launcher)",
+              "name_cn": "Additional Ogre Crew (Hand weapon, Harpoon launcher)",
+              "name_de": "Additional Ogre Crew (Hand weapon, Harpoon launcher)",
+              "name_es": "Additional Ogre Crew (Hand weapon, Harpoon launcher)",
+              "name_fr": "Servant Ogre supplémentaire (Arme de base, Lance-harpon)",
+              "name_it": "Additional Ogre Crew (Hand weapon, Harpoon launcher)",
+              "points": 25
+            }
+          ]
         },
         {
           "name_en": "Stonehorn {renegade}",
@@ -1380,10 +1429,10 @@
       ],
       "lores": [],
       "specialRules": {
-        "name_en": "Armour Bane (1), Fear, Impact Hits (1), Loner, Move Through Cover, Ogre Kingdoms Charge {renegade}, Running with the Pack {renegade}, Vanguard, Ogre Club {renegade}",
-        "name_cn": "Armour Bane (1), Fear, Impact Hits (1), Loner, Move Through Cover, Ogre Kingdoms Charge, Running with the Pack, Vanguard, Ogre Club",
-        "name_de": "Armour Bane (1), Fear, Impact Hits (1), Loner, Move Through Cover, Ogre Kingdoms Charge, Running with the Pack, Vanguard, Ogre Club",
-        "name_fr": "Armour Bane (1), Fear, Impact Hits (1), Loner, Move Through Cover, Ogre Kingdoms Charge, Running with the Pack, Vanguard, Ogre Club"
+        "name_en": "Armour Bane (1), Fear, Impact Hits (1), Loner, Move Through Cover, Ogre Club {renegade}, Ogre Kingdoms Charge {renegade}, Ravenous Hunger {renegade}, Running with the Pack {renegade}, Vanguard",
+        "name_cn": "Armour Bane (1), Fear, Impact Hits (1), Loner, Move Through Cover, Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger, Running with the Pack, Vanguard",
+        "name_de": "Armour Bane (1), Fear, Impact Hits (1), Loner, Move Through Cover, Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger, Running with the Pack, Vanguard",
+        "name_fr": "Armour Bane (1), Fear, Impact Hits (1), Loner, Move Through Cover, Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger, Running with the Pack, Vanguard"
       }
     },
     {
@@ -1521,7 +1570,7 @@
           "name_cn": "重型武器",
           "name_fr": "Arme lourde",
           "name_de": "Zweihandwaffe",
-          "points": 6,
+          "points": 5,
           "perModel": true
         },
         {
@@ -1570,10 +1619,10 @@
       ],
       "lores": ["battle-magic", "elementalism"],
       "specialRules": {
-        "name_en": "Armour Bane (1), Blessings of the Volcano God {renegade}, Fear, Flaming Attacks, Impact Hits (1), Ogre Kingdoms Charge {renegade}",
-        "name_cn": "Armour Bane (1), Blessings of the Volcano God, Fear, Flaming Attacks, Impact Hits (1), Ogre Kingdoms Charge",
-        "name_de": "Armour Bane (1), Blessings of the Volcano God, Fear, Flaming Attacks, Impact Hits (1), Ogre Kingdoms Charge",
-        "name_fr": "Armour Bane (1), Blessings of the Volcano God, Fear, Flaming Attacks, Impact Hits (1), Ogre Kingdoms Charge"
+        "name_en": "Armour Bane (1), Blessings of the Volcano God {renegade}, Fear, Flaming Attacks, Impact Hits (1), Ogre Club {renegade}, Ogre Kingdoms Charge {renegade}, Ravenous Hunger {renegade}",
+        "name_cn": "Armour Bane (1), Blessings of the Volcano God, Fear, Flaming Attacks, Impact Hits (1), Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger",
+        "name_de": "Armour Bane (1), Blessings of the Volcano God, Fear, Flaming Attacks, Impact Hits (1), Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger",
+        "name_fr": "Armour Bane (1), Blessings of the Volcano God, Fear, Flaming Attacks, Impact Hits (1), Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger"
       }
     }
   ],
@@ -1739,7 +1788,7 @@
           "name_es": "Crusher (champion)",
           "name_fr": "Broyeur (champion)",
           "name_it": "Crusher (champion)",
-          "points": 6
+          "points": 7
         },
         {
           "name_en": "Standard bearer",
@@ -1802,7 +1851,7 @@
           "name_es": "Additional hand weapons",
           "name_fr": "Armes de base additionnelles",
           "name_it": "Additional hand weapons",
-          "points": 3,
+          "points": 2,
           "perModel": true
         },
         {
@@ -1834,12 +1883,12 @@
       "items": [],
       "lores": [],
       "specialRules": {
-        "name_en": "Armour Bane (1), Close Order, Fear, Impact Hits (1), Ogre Kingdoms Charge {renegade}, Ravenous Hunger {renegade}, Ogre Club {renegade}",
-        "name_cn": "Armour Bane (1), Close Order, Fear, Impact Hits (1), Ogre Kingdoms Charge, Ravenous Hunger, Ogre Club",
-        "name_de": "Armour Bane (1), Close Order, Fear, Impact Hits (1), Ogre Kingdoms Charge, Ravenous Hunger, Ogre Club",
-        "name_es": "Armour Bane (1), Close Order, Fear, Impact Hits (1), Ogre Kingdoms Charge, Ravenous Hunger, Ogre Club",
-        "name_fr": "Armour Bane (1), Close Order, Fear, Impact Hits (1), Ogre Kingdoms Charge, Ravenous Hunger, Ogre Club",
-        "name_it": "Armour Bane (1), Close Order, Fear, Impact Hits (1), Ogre Kingdoms Charge, Ravenous Hunger, Ogre Club"
+        "name_en": "Armour Bane (1), Close Order, Fear, Impact Hits (1), Ogre Club {renegade}, Ogre Kingdoms Charge {renegade}, Ravenous Hunger {renegade}",
+        "name_cn": "Armour Bane (1), Close Order, Fear, Impact Hits (1), Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger",
+        "name_de": "Armour Bane (1), Close Order, Fear, Impact Hits (1), Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger",
+        "name_es": "Armour Bane (1), Close Order, Fear, Impact Hits (1), Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger",
+        "name_fr": "Armour Bane (1), Close Order, Fear, Impact Hits (1), Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger",
+        "name_it": "Armour Bane (1), Close Order, Fear, Impact Hits (1), Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger"
       }
     },
     {
@@ -2171,7 +2220,7 @@
           "category": "core"
         }
       },
-      "points": 2,
+      "points": 2.5,
       "minimum": 20,
       "maximum": 0,
       "regimentalUnit": false,
@@ -2206,7 +2255,7 @@
       "items": [],
       "lores": [],
       "specialRules": {
-        "name_en": "Close Order, Horde, Largely Insignificant",
+        "name_en": "Close Order, Horde, Largely Insignificant {renegade}",
         "name_cn": "紧密阵型, 部群, 微不足道",
         "name_de": "Geschlossene Ränge, Horde, Völlig Unbedeutend",
         "name_es": "Close Order, Horde, Largely Insignificant",
@@ -2326,7 +2375,7 @@
       "items": [],
       "lores": [],
       "specialRules": {
-        "name_en": "Largely Insignificant, Move Through Cover, Scouts, Skirmishers, Traps & Snares {renegade}, Entourage {renegade}",
+        "name_en": "Entourage {renegade}, Largely Insignificant {renegade}, Move Through Cover, Scouts, Skirmishers, Traps & Snares {renegade}",
         "name_cn": "微不足道, 穿行掩体, 侦察, 散兵, 陷阱与圈套, Entourage",
         "name_de": "Völlig Unbedeutend, Durch Deckung bewegen, Kundschafter, Plänkler, Fallen & Schlingen, Entourage",
         "name_es": "Largely Insignificant, Move Through Cover, Scouts, Skirmishers, Traps & Snares, Entourage",
@@ -2620,7 +2669,7 @@
           "name_es": "Thunderfist",
           "name_fr": "Crache-tonnerre (champion)",
           "name_it": "Thunderfist",
-          "points": 8
+          "points": 7
         },
         {
           "name_en": "Bellower (musician)",
@@ -2668,18 +2717,27 @@
           "name_it": "Veteran",
           "points": 2,
           "perModel": true
+        },
+        {
+          "name_en": "Close Order (instead of Open Order)",
+          "name_cn": "Close Order (instead of Open Order)",
+          "name_de": "Close Order (instead of Open Order)",
+          "name_es": "Close Order (instead of Open Order)",
+          "name_fr": "Close Order (instead of Open Order)",
+          "name_it": "Close Order (instead of Open Order)",
+          "points": 0
         }
       ],
       "mounts": [],
       "items": [],
       "lores": [],
       "specialRules": {
-        "name_en": "Open Order, Fear, Impact Hits (1), Ogre Kingdoms Charge {renegade}, Ogre Club {renegade}, Ravenous Hunger {renegade}",
-        "name_cn": "Open Order, Fear, Impact Hits (1), Ogre Kingdoms Charge, Ogre Club, Ravenous Hunger",
-        "name_de": "Open Order, Fear, Impact Hits (1), Ogre Kingdoms Charge, Ogre Club, Ravenous Hunger",
-        "name_es": "Open Order, Fear, Impact Hits (1), Ogre Kingdoms Charge, Ogre Club, Ravenous Hunger",
-        "name_fr": "Open Order, Fear, Impact Hits (1), Ogre Kingdoms Charge, Ogre Club, Ravenous Hunger",
-        "name_it": "Open Order, Fear, Impact Hits (1), Ogre Kingdoms Charge, Ogre Club, Ravenous Hunger"
+        "name_en": "Fear, Impact Hits (1), Ogre Club {renegade}, Ogre Kingdoms Charge {renegade}, Open Order, Ravenous Hunger {renegade}",
+        "name_cn": "Fear, Impact Hits (1), Ogre Club, Ogre Kingdoms Charge, Open Order, Ravenous Hunger",
+        "name_de": "Fear, Impact Hits (1), Ogre Club, Ogre Kingdoms Charge, Open Order, Ravenous Hunger",
+        "name_es": "Fear, Impact Hits (1), Ogre Club, Ogre Kingdoms Charge, Open Order, Ravenous Hunger",
+        "name_fr": "Fear, Impact Hits (1), Ogre Club, Ogre Kingdoms Charge, Open Order, Ravenous Hunger",
+        "name_it": "Fear, Impact Hits (1), Ogre Club, Ogre Kingdoms Charge, Open Order, Ravenous Hunger"
       }
     },
     {
@@ -2969,10 +3027,10 @@
       ],
       "equipment": [
         {
-          "name_en": "Hand weapons, Ogre pistols",
-          "name_cn": "单手武器, Ogre pistols",
-          "name_fr": "Armes de base, Ogre pistols",
-          "name_de": "Handwaffen, Ogre pistols",
+          "name_en": "Hand weapons",
+          "name_cn": "单手武器",
+          "name_fr": "Armes de base",
+          "name_de": "Handwaffen",
           "points": 0,
           "perModel": true,
           "active": true
@@ -2995,7 +3053,7 @@
           "name_cn": "额外单手武器",
           "name_fr": "Armes de base additionnelles",
           "name_de": "Zusätzliche Handwaffen",
-          "points": 3,
+          "points": 2,
           "stackable": true
         },
         {
@@ -3015,6 +3073,14 @@
           "stackable": true
         },
         {
+          "name_en": "Ogre pistol",
+          "name_cn": "食人魔手枪",
+          "name_fr": "Pistolet Ogre",
+          "name_de": "Ogerpistole",
+          "points": 0,
+          "stackable": true
+        },
+        {
           "name_en": "Brace of Ogre pistols",
           "name_cn": "成对食人魔手枪",
           "name_fr": "Paire de pistolets Ogres",
@@ -3029,6 +3095,21 @@
           "name_de": "Schwere Rüstung",
           "points": 3,
           "stackable": true
+        },
+        {
+          "name_en": "Ambushers",
+          "name_cn": "伏击",
+          "name_fr": "Embusqueurs",
+          "name_de": "Überfall",
+          "points": 0,
+          "notes": {
+            "name_en": "A unit may have 0-2 of these options",
+            "name_cn": "A unit may have 0-2 of these options",
+            "name_it": "A unit may have 0-2 of these options",
+            "name_de": "A unit may have 0-2 of these options",
+            "name_fr": "Une unité peut avoir 0-2 de ces options",
+            "name_es": "A unit may have 0-2 of these options"
+          }
         },
         {
           "name_en": "Immune to Psychology",
@@ -3119,21 +3200,6 @@
             "name_fr": "Une unité peut avoir 0-2 de ces options",
             "name_es": "A unit may have 0-2 of these options"
           }
-        },
-        {
-          "name_en": "Swiftstride",
-          "name_cn": "Swiftstride",
-          "name_fr": "Rapide",
-          "name_de": "Swiftstride",
-          "points": 0,
-          "notes": {
-            "name_en": "A unit may have 0-2 of these options",
-            "name_cn": "A unit may have 0-2 of these options",
-            "name_it": "A unit may have 0-2 of these options",
-            "name_de": "A unit may have 0-2 of these options",
-            "name_fr": "Une unité peut avoir 0-2 de ces options",
-            "name_es": "A unit may have 0-2 of these options"
-          }
         }
       ],
       "mounts": [],
@@ -3165,12 +3231,12 @@
         "name_pl": "0-1 unit of Maneaters per 1000 points"
       },
       "specialRules": {
-        "name_en": "Close Order, Fear, Impact Hits (1), Motley Crew, Ogre Kingdoms Charge {renegade}, Veteran, Ogre Club {renegade}",
-        "name_cn": "Close Order, Fear, Impact Hits (1), Motley Crew, Ogre Kingdoms Charge, Veteran, Ogre Club",
-        "name_de": "Close Order, Fear, Impact Hits (1), Motley Crew, Ogre Kingdoms Charge, Veteran, Ogre Club",
-        "name_es": "Close Order, Fear, Impact Hits (1), Motley Crew, Ogre Kingdoms Charge, Veteran, Ogre Club",
-        "name_fr": "Close Order, Fear, Impact Hits (1), Motley Crew, Ogre Kingdoms Charge, Veteran, Ogre Club",
-        "name_it": "Close Order, Fear, Impact Hits (1), Motley Crew, Ogre Kingdoms Charge, Veteran, Ogre Club"
+        "name_en": "Close Order, Fear, Impact Hits (1), Motley Crew, Ogre Club {renegade}, Ogre Kingdoms Charge {renegade}, Ravenous Hunger {renegade}, Veteran",
+        "name_cn": "Close Order, Fear, Impact Hits (1), Motley Crew, Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger, Veteran",
+        "name_de": "Close Order, Fear, Impact Hits (1), Motley Crew, Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger, Veteran",
+        "name_es": "Close Order, Fear, Impact Hits (1), Motley Crew, Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger, Veteran",
+        "name_fr": "Close Order, Fear, Impact Hits (1), Motley Crew, Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger, Veteran",
+        "name_it": "Close Order, Fear, Impact Hits (1), Motley Crew, Ogre Club, Ogre Kingdoms Charge, Ravenous Hunger, Veteran"
       }
     },
     {
@@ -3457,7 +3523,25 @@
           "perModel": true
         }
       ],
-      "options": [],
+      "options": [
+        {
+          "name_en": "First Charge",
+          "name_cn": "First Charge",
+          "name_de": "First Charge",
+          "name_es": "First Charge",
+          "name_fr": "First Charge",
+          "name_it": "First Charge",
+          "points": 10,
+          "notes": {
+            "name_en": "0-1 unit per 1000 points",
+            "name_cn": "0-1 unit per 1000 points",
+            "name_de": "0-1 unit per 1000 points",
+            "name_es": "0-1 unit per 1000 points",
+            "name_fr": "0-1 unit per 1000 points",
+            "name_it": "0-1 unit per 1000 points"
+          }
+        }
+      ],
       "mounts": [],
       "items": [],
       "lores": [],
@@ -3471,12 +3555,12 @@
         "name_pl": "0-1 unit of Mournfang Cavalry per 1000 points"
       },
       "specialRules": {
-        "name_en": "Armoured Hide (1), Close Order, Fear, Impact Hits (D3), Mournfang Charge {renegade}, Swiftstride, Ogre Club {renegade}",
-        "name_cn": "坚硬皮肤(1), 紧密阵型, 恐惧, 撞击(D3), 丧牙兽冲锋, 快速行进, Ogre Club",
-        "name_de": "Zähe Haut (1), Geschlossene Ränge, Angst, Aufpralltreffer (W3), Trauerfangangriff, Schnelle Bewegung, Ogre Club",
-        "name_es": "Armoured Hide (1), Close Order, Fear, Impact Hits (D3), Mournfang Charge, Swiftstride, Ogre Club",
-        "name_fr": "Peau Blindée (1), Ordre Serré, Peur, Touches d’Impact (D3), Charge Férox, Rapide, Ogre Club",
-        "name_it": "Armoured Hide (1), Close Order, Fear, Impact Hits (D3), Mournfang Charge, Swiftstride, Ogre Club"
+        "name_en": "Armoured Hide (1), Close Order, Fear, Impact Hits (D3), Mournfang Charge {renegade}, Ogre Club {renegade}, Swiftstride",
+        "name_cn": "Armoured Hide (1), Close Order, Fear, Impact Hits (D3), Mournfang Charge, Ogre Club, Swiftstride",
+        "name_de": "Armoured Hide (1), Close Order, Fear, Impact Hits (D3), Mournfang Charge, Ogre Club, Swiftstride",
+        "name_es": "Armoured Hide (1), Close Order, Fear, Impact Hits (D3), Mournfang Charge, Ogre Club, Swiftstride",
+        "name_fr": "Armoured Hide (1), Close Order, Fear, Impact Hits (D3), Mournfang Charge, Ogre Club, Swiftstride",
+        "name_it": "Armoured Hide (1), Close Order, Fear, Impact Hits (D3), Mournfang Charge, Ogre Club, Swiftstride"
       }
     },
     {
@@ -3622,7 +3706,19 @@
           "active": true
         }
       ],
-      "armor": [],
+      "armor": [
+        {
+          "name_en": "Light armour (Calloused hide)",
+          "name_cn": "轻甲(坚硬皮肤)",
+          "name_de": "Leichte Rüstung (Schwielige Haut)",
+          "name_es": "Light armour (Calloused hide)",
+          "name_fr": "Armure légère (Peau calleuse)",
+          "name_it": "Light armour (Calloused hide)",
+          "points": 0,
+          "perModel": false,
+          "active": true
+        }
+      ],
       "options": [
         {
           "name_en": "Ambushers",
@@ -3683,12 +3779,12 @@
       "items": [],
       "lores": [],
       "specialRules": {
-        "name_en": "Armoured Hide (1), Fear, Flammable, Loner, Move Through Cover, Numbing Chill {renegade}, Open Order, Swiftstride, Ravenous Hunger {renegade}",
-        "name_cn": "Armoured Hide (1), Fear, Flammable, Loner, Move Through Cover, Numbing Chill, Open Order, Swiftstride, Ravenous Hunger",
-        "name_de": "Armoured Hide (1), Fear, Flammable, Loner, Move Through Cover, Numbing Chill, Open Order, Swiftstride, Ravenous Hunger",
-        "name_es": "Armoured Hide (1), Fear, Flammable, Loner, Move Through Cover, Numbing Chill, Open Order, Swiftstride, Ravenous Hunger",
-        "name_fr": "Peau Blindée (1), Peur, Inflammable, Solitaire, Mouvement à Couvert, Frisson Paralysant, Ordre Dispersé, Rapide, Faim Dévorante",
-        "name_it": "Armoured Hide (1), Fear, Flammable, Loner, Move Through Cover, Numbing Chill, Open Order, Swiftstride, Ravenous Hunger"
+        "name_en": "Fear, Furious Charge, Loner, Move Through Cover, Numbing Chill {renegade}, Open Order, Ravenous Hunger {renegade}, Swiftstride",
+        "name_cn": "Fear, Furious Charge, Loner, Move Through Cover, Numbing Chill, Open Order, Ravenous Hunger, Swiftstride",
+        "name_de": "Fear, Furious Charge, Loner, Move Through Cover, Numbing Chill, Open Order, Ravenous Hunger, Swiftstride",
+        "name_es": "Fear, Furious Charge, Loner, Move Through Cover, Numbing Chill, Open Order, Ravenous Hunger, Swiftstride",
+        "name_fr": "Peur, Furious Charge, Solitaire, Mouvement à Couvert, Frisson Paralysant, Ordre Dispersé, Faim Dévorante, Rapide",
+        "name_it": "Fear, Furious Charge, Loner, Move Through Cover, Numbing Chill, Open Order, Ravenous Hunger, Swiftstride"
       }
     },
     {
@@ -3800,12 +3896,12 @@
       "items": [],
       "lores": [],
       "specialRules": {
-        "name_en": "Armour Bane (2 - Rhinox only), Close Order, Fear, First Charge, Impact Hits (D6+1), Large Target",
-        "name_cn": "碎甲攻击(2 - 仅限披毛犀), 紧密阵型, 恐惧, 先行冲锋, 撞击(D6+1), 大型目标",
-        "name_de": "Rüstungsfluch (2 - Nur Rhinox), Geschlossene Ränge, Angst, Erster Angriff, Aufpralltreffer (W6+1), Großes Ziel",
-        "name_es": "Armour Bane (2 - Rhinox only), Close Order, Fear, First Charge, Impact Hits (D6+1), Large Target",
-        "name_fr": "Arme Perforante (2 - Rhinox uniquement), Ordre Serré, Peur, Première Charge, Touches d’Impact (D6+1), Grande Cible",
-        "name_it": "Armour Bane (2 - Rhinox only), Close Order, Fear, First Charge, Impact Hits (D6+1), Large Target"
+        "name_en": "Armour Bane (2 - Rhinox only), Close Order, Fear, First Charge, Impact Hits (D6+1), Large Target, Ogre Club {renegade} (Leadbelcher only)",
+        "name_cn": "碎甲攻击(2 - 仅限披毛犀), 紧密阵型, 恐惧, 先行冲锋, 撞击(D6+1), 大型目标, Ogre Club (Leadbelcher only)",
+        "name_de": "Rüstungsfluch (2 - Nur Rhinox), Geschlossene Ränge, Angst, Erster Angriff, Aufpralltreffer (W6+1), Großes Ziel, Ogre Club (Leadbelcher only)",
+        "name_es": "Armour Bane (2 - Rhinox only), Close Order, Fear, First Charge, Impact Hits (D6+1), Large Target, Ogre Club (Leadbelcher only)",
+        "name_fr": "Arme Perforante (2 - Rhinox uniquement), Ordre Serré, Peur, Première Charge, Touches d’Impact (D6+1), Grande Cible, Ogre Club (Leadbelcher only)",
+        "name_it": "Armour Bane (2 - Rhinox only), Close Order, Fear, First Charge, Impact Hits (D6+1), Large Target, Ogre Club (Leadbelcher only)"
       },
       "notes": {
         "name_en": "0-1 Ironblaster per 1000 points",
@@ -3893,7 +3989,7 @@
           "category": "special"
         }
       },
-      "points": 140,
+      "points": 130,
       "regimentalUnit": false,
       "detachment": false,
       "command": [],
@@ -3910,7 +4006,17 @@
           "active": true
         }
       ],
-      "armor": [],
+      "armor": [
+        {
+          "name_en": "4+",
+          "name_cn": "4+",
+          "name_de": "4+",
+          "name_fr": "4+",
+          "name_es": "4+",
+          "points": 0,
+          "active": true
+        }
+      ],
       "options": [],
       "mounts": [],
       "items": [],
@@ -4201,7 +4307,7 @@
           "category": "rare"
         }
       },
-      "points": 215,
+      "points": 190,
       "minimum": 0,
       "maximum": 0,
       "regimentalUnit": false,
@@ -4209,25 +4315,25 @@
       "command": [],
       "equipment": [
         {
-          "name_en": "Hand weapon, Great tusks (Thundertusk), Sphere of Frost-wreathed Ice {renegade} (Thundertusk), Harpoon launcher {renegade} (Ogre Crew), Chaintrap {renegade} (Ogre Beast Rider)",
-          "name_cn": "单手武器, 巨型长牙(雷牙兽), Sphere of Frost-wreathed Ice(雷牙兽), 鱼叉发射器(食人魔组员), 投索陷阱(食人魔野兽骑手)",
-          "name_fr": "Arme de base, Grandes défenses (Mégastodonte), Sphere of Frost-wreathed Ice (Mégastodonte), Lance-harpon (Servant Ogre), Croque-monsieur (Chevaucheur Ogre)",
-          "name_de": "Handwaffen, Gewalltige Hauer (Donnerhorn), Sphere of Frost-wreathed Ice (Donnerhorn), Harpunenschleuder (Oger-Besatzung), Ketten-Fangeisen (Ogerreiter)",
+          "name_en": "Hand weapon, Great tusks (Thundertusk), Sphere of Frost-wreathed Ice {renegade} (Thundertusk), Chaintrap {renegade} (Ogre Beast Rider)",
+          "name_cn": "单手武器, 巨型长牙(雷牙兽), Sphere of Frost-wreathed Ice(雷牙兽), 投索陷阱(食人魔野兽骑手)",
+          "name_fr": "Arme de base, Grandes défenses (Mégastodonte), Sphere of Frost-wreathed Ice (Mégastodonte), Croque-monsieur (Chevaucheur Ogre)",
+          "name_de": "Handwaffen, Gewalltige Hauer (Donnerhorn), Sphere of Frost-wreathed Ice (Donnerhorn), Ketten-Fangeisen (Ogerreiter)",
           "points": 0,
           "active": true
         },
         {
-          "name_en": "Hand weapon, Great tusks (Thundertusk), Sphere of Frost-wreathed Ice {renegade} (Thundertusk), Harpoon launcher {renegade} (Ogre Crew), Blood vulture (Ogre Beast Rider)",
-          "name_cn": "单手武器, 巨型长牙(雷牙兽), Sphere of Frost-wreathed Ice(雷牙兽), 鱼叉发射器(食人魔组员), 寻血秃鹫(食人魔野兽骑手)",
-          "name_fr": "Arme de base, Grandes défenses (Mégastodonte), Sphere of Frost-wreathed Ice (Mégastodonte), Lance-harpon (Servant Ogre), Vautour de sang (Chevaucheur Ogre)",
-          "name_de": "Handwaffen, Gewaltige Hauer (Thundertusk), Sphere of Frost-wreathed Ice (Donnerhorn), Harpunenschleuder (Oger-Besatzung), Ketten-Fangeisen (Ogerreiter)",
+          "name_en": "Hand weapon, Great tusks (Thundertusk), Sphere of Frost-wreathed Ice {renegade} (Thundertusk), Blood vulture (Ogre Beast Rider)",
+          "name_cn": "单手武器, 巨型长牙(雷牙兽), Sphere of Frost-wreathed Ice(雷牙兽), 寻血秃鹫(食人魔野兽骑手)",
+          "name_fr": "Arme de base, Grandes défenses (Mégastodonte), Sphere of Frost-wreathed Ice (Mégastodonte), Vautour de sang (Chevaucheur Ogre)",
+          "name_de": "Handwaffen, Gewaltige Hauer (Thundertusk), Sphere of Frost-wreathed Ice (Donnerhorn), Ketten-Fangeisen (Ogerreiter)",
           "points": 5
         },
         {
-          "name_en": "Hand weapon, Great tusks (Thundertusk), Sphere of Frost-wreathed Ice {renegade} (Thundertusk), Harpoon launcher {renegade} (Ogre Crew), Harpoon launcher {renegade} (Ogre Beast Rider)",
-          "name_cn": "单手武器, 巨型长牙(雷牙兽), Sphere of Frost-wreathed Ice(雷牙兽), 鱼叉发射器(食人魔组员), 鱼叉发射器(食人魔野兽骑手)",
-          "name_fr": "Arme de base, Grandes défenses (Mégastodonte), Sphere of Frost-wreathed Ice (Mégastodonte), Lance-harpon (Servant Ogre), Lance-harpon (Chevaucheur Ogre)",
-          "name_de": "Handwaffen, Gewaltige Hauer (Thundertusk), Sphere of Frost-wreathed Ice (Donnerhorn), Harpunenschleuder (Oger-Besatzung), Harpunenschleuder (Ogerreiter)",
+          "name_en": "Hand weapon, Great tusks (Thundertusk), Sphere of Frost-wreathed Ice {renegade} (Thundertusk), Harpoon launcher {renegade} (Ogre Beast Rider)",
+          "name_cn": "单手武器, 巨型长牙(雷牙兽), Sphere of Frost-wreathed Ice(雷牙兽), 鱼叉发射器(食人魔野兽骑手)",
+          "name_fr": "Arme de base, Grandes défenses (Mégastodonte), Sphere of Frost-wreathed Ice (Mégastodonte), Lance-harpon (Chevaucheur Ogre)",
+          "name_de": "Handwaffen, Gewaltige Hauer (Thundertusk), Sphere of Frost-wreathed Ice (Donnerhorn), Harpunenschleuder (Ogerreiter)",
           "points": 15
         }
       ],
@@ -4275,18 +4381,27 @@
               "exclusive": true
             }
           ]
+        },
+        {
+          "name_en": "Additional Ogre Crew (Hand weapon, Harpoon launcher)",
+          "name_cn": "Additional Ogre Crew (Hand weapon, Harpoon launcher)",
+          "name_de": "Additional Ogre Crew (Hand weapon, Harpoon launcher)",
+          "name_es": "Additional Ogre Crew (Hand weapon, Harpoon launcher)",
+          "name_fr": "Servant Ogre supplémentaire (Arme de base, Lance-harpon)",
+          "name_it": "Additional Ogre Crew (Hand weapon, Harpoon launcher)",
+          "points": 25
         }
       ],
       "mounts": [],
       "items": [],
       "lores": [],
       "specialRules": {
-        "name_en": "Close Order, First Charge, Howdah, Impact Hits (D3), Large Target, Numbing Chill {renegade}, Stomp Attacks (D3+1), Smooth Ride {renegade}, Strike Last, Terror, Ogre Club {renegade}",
-        "name_cn": "Close Order, First Charge, Howdah, Impact Hits (D3), Large Target, Numbing Chill, Stomp Attacks (D3+1), Smooth Ride, Strike Last, Terror, Ogre Club",
-        "name_de": "Close Order, First Charge, Howdah, Impact Hits (D3), Large Target, Numbing Chill, Stomp Attacks (D3+1), Smooth Ride, Strike Last, Terror, Ogre Club",
-        "name_es": "Close Order, First Charge, Howdah, Impact Hits (D3), Large Target, Numbing Chill, Stomp Attacks (D3+1), Smooth Ride, Strike Last, Terror, Ogre Club",
-        "name_fr": "Close Order, First Charge, Howdah, Impact Hits (D3), Large Target, Numbing Chill, Stomp Attacks (D3+1), Smooth Ride, Strike Last, Terror, Ogre Club",
-        "name_it": "Close Order, First Charge, Howdah, Impact Hits (D3), Large Target, Numbing Chill, Stomp Attacks (D3+1), Smooth Ride, Strike Last, Terror, Ogre Club"
+        "name_en": "Close Order, First Charge, Howdah, Impact Hits (D3), Large Target, Numbing Chill {renegade}, Ogre Club {renegade}, Stomp Attacks (D3+1), Smooth Ride {renegade}, Terror, Thunderous Charge",
+        "name_cn": "Close Order, First Charge, Howdah, Impact Hits (D3), Large Target, Numbing Chill, Ogre Club, Stomp Attacks (D3+1), Smooth Ride, Terror, Thunderous Charge",
+        "name_de": "Close Order, First Charge, Howdah, Impact Hits (D3), Large Target, Numbing Chill, Ogre Club, Stomp Attacks (D3+1), Smooth Ride, Terror, Thunderous Charge",
+        "name_es": "Close Order, First Charge, Howdah, Impact Hits (D3), Large Target, Numbing Chill, Ogre Club, Stomp Attacks (D3+1), Smooth Ride, Terror, Thunderous Charge",
+        "name_fr": "Close Order, First Charge, Howdah, Impact Hits (D3), Large Target, Numbing Chill, Ogre Club, Stomp Attacks (D3+1), Smooth Ride, Terror, Thunderous Charge",
+        "name_it": "Close Order, First Charge, Howdah, Impact Hits (D3), Large Target, Numbing Chill, Ogre Club, Stomp Attacks (D3+1), Smooth Ride, Terror, Thunderous Charge"
       },
       "notes": {
         "name_en": "0-1 Thundertusk Riders per 1000 points",
@@ -4539,7 +4654,19 @@
           "active": true
         }
       ],
-      "armor": [],
+      "armor": [
+        {
+          "name_en": "Heavy armour (Frozen Pelt)",
+          "name_cn": "Heavy armour (Frozen Pelt)",
+          "name_de": "Heavy armour (Frozen Pelt)",
+          "name_es": "Heavy armour (Frozen Pelt)",
+          "name_fr": "Heavy armour (Frozen Pelt)",
+          "name_it": "Heavy armour (Frozen Pelt)",
+          "points": 0,
+          "perModel": false,
+          "active": true
+        }
+      ],
       "options": [
         {
           "name_en": "Scouts",
@@ -4566,12 +4693,12 @@
       "items": [],
       "lores": [],
       "specialRules": {
-        "name_en": "Ambushers, Armoured Hide (2), Open Order, Fear, Frenzy, Ravenous Hunger {renegade}, Regeneration (6+), Swiftstride, Unbreakable",
-        "name_cn": "伏击, Armoured Hide (2), Open Order, 恐惧, 狂暴, 贪婪饥渴, 重生(6+), 快速行进, 永不战败",
-        "name_de": "Überfall, Armoured Hide (2), Open Order, Angst, Raserei, Ausgehungert, Regeneration (6+), Schnelle Bewegung, Unerschütterlich",
-        "name_es": "Ambushers, Armoured Hide (2), Open Order, Fear, Frenzy, Ravenous Hunger, Regeneration (6+), Swiftstride, Unbreakable",
-        "name_fr": "Embusqueurs, Armoured Hide (2), Open Order, Peur, Frénésie, Faim Dévorante, Régénération (6+), Rapide, Indémoralisable",
-        "name_it": "Ambushers, Armoured Hide (2), Open Order, Fear, Frenzy, Ravenous Hunger, Regeneration (6+), Swiftstride, Unbreakable"
+        "name_en": "Ambushers, Open Order, Fear, Frenzy, Ravenous Hunger {renegade}, Regeneration (6+), Swiftstride, Unbreakable",
+        "name_cn": "伏击, Open Order, 恐惧, 狂暴, 贪婪饥渴, 重生(6+), 快速行进, 永不战败",
+        "name_de": "Überfall, Open Order, Angst, Raserei, Ausgehungert, Regeneration (6+), Schnelle Bewegung, Unerschütterlich",
+        "name_es": "Ambushers, Open Order, Fear, Frenzy, Ravenous Hunger, Regeneration (6+), Swiftstride, Unbreakable",
+        "name_fr": "Embusqueurs, Open Order, Peur, Frénésie, Faim Dévorante, Régénération (6+), Rapide, Indémoralisable",
+        "name_it": "Ambushers, Open Order, Fear, Frenzy, Ravenous Hunger, Regeneration (6+), Swiftstride, Unbreakable"
       }
     }
   ],
