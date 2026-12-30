@@ -243,6 +243,113 @@ export const generalIsHierophant = (list) => {
   return errors;
 };
 
+const MASTER_OF_THE_DEAD = "Master of the Dead {renegade}";
+
+/**
+ * Magic items and vampiric powers that change a character's Level of Wizardry.
+ * "becomes" makes the bearer a Wizard of at least that level, "adds" raises
+ * the level of a character that is already a Wizard.
+ */
+const WIZARD_LEVEL_ITEMS = {
+  "wizarding hat": { becomes: 1 },
+  "master of the black arts": { adds: 1 },
+};
+
+const getHighestWizardLevel = (unit) =>
+  getWizardLevels(unit).reduce(
+    (highest, count, level) => (count > 0 ? level : highest),
+    0,
+  );
+
+/**
+ * Level of Wizardry of a character, including the magic items and vampiric
+ * powers listed in WIZARD_LEVEL_ITEMS.
+ */
+export const getWizardLevelWithItems = (unit) => {
+  const selectedItems = (unit.items || []).flatMap((itemGroup) =>
+    (itemGroup.selected || [])
+      .map(
+        (item) =>
+          WIZARD_LEVEL_ITEMS[
+            (item.name_en || "")
+              .replace(/\s*\{renegade\}/g, "")
+              .toLowerCase()
+              .trim()
+          ],
+      )
+      .filter(Boolean),
+  );
+  let level = getHighestWizardLevel(unit);
+
+  selectedItems.forEach(({ becomes }) => {
+    if (becomes) {
+      level = Math.max(level, becomes);
+    }
+  });
+  selectedItems.forEach(({ adds }) => {
+    if (adds && level > 0) {
+      level += adds;
+    }
+  });
+
+  return level;
+};
+
+/**
+ * Vampire Counts (Renegade): the army must include a Wizard as its Master of
+ * the Dead, chosen from the Wizards with the highest Level of Wizardry.
+ * Lists saved before the option existed are not checked until one of their
+ * characters offers it.
+ */
+export const masterOfTheDeadChecks = (list) => {
+  const characters = list?.characters || [];
+  const canBeMaster = characters.some((unit) =>
+    unit.command?.some((command) => command.name_en === MASTER_OF_THE_DEAD),
+  );
+
+  if (!canBeMaster) {
+    return [];
+  }
+
+  const masters = characters.filter((unit) =>
+    unit.command?.some(
+      (command) => command.active && command.name_en === MASTER_OF_THE_DEAD,
+    ),
+  );
+
+  if (masters.length < 1) {
+    return [{ message: "misc.error.noMasterOfTheDead", section: "characters" }];
+  }
+  if (masters.length > 1) {
+    return [
+      {
+        message: "misc.error.multipleMastersOfTheDead",
+        section: "characters",
+      },
+    ];
+  }
+
+  const masterLevel = getWizardLevelWithItems(masters[0]);
+
+  if (masterLevel < 1) {
+    return [
+      { message: "misc.error.masterOfTheDeadWizard", section: "characters" },
+    ];
+  }
+
+  const highestLevel = Math.max(
+    ...characters.map((unit) => getWizardLevelWithItems(unit)),
+  );
+
+  if (masterLevel < highestLevel) {
+    return [
+      { message: "misc.error.masterOfTheDeadLevel", section: "characters" },
+    ];
+  }
+
+  return [];
+};
+
 export const generalIsWizard = (list) => {
   const errors = [];
   const generals = getGenerals(list);

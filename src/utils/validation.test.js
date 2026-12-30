@@ -1053,4 +1053,164 @@ describe("validateList", () => {
     const errors2 = validateList({ list, language: "en", intl });
     expect(getMessages(errors2)).toEqual([]);
   });
+  describe("Master of the Dead (Vampire Counts Renegade)", () => {
+    const master = (active) => ({
+      name_en: "Master of the Dead {renegade}",
+      active,
+    });
+    const renegadeList = (characters, extra = {}) => ({
+      ...baseList,
+      army: "vampire-counts",
+      armyComposition: "vc-renegade",
+      characters,
+      ...extra,
+    });
+    // Only the general and Master of the Dead checks matter here (the
+    // composition's own unit minimums are tested elsewhere)
+    const errorsFor = (list) =>
+      getMessages(validateList({ list, language: "en", intl })).filter(
+        (message) => /master|general/i.test(message),
+      );
+
+    test("adds noMasterOfTheDead when no character is the Master of the Dead", () => {
+      const list = renegadeList([
+        makeCharacter({
+          id: "master-necromancer",
+          name_en: "Master Necromancer {renegade}",
+          isGeneral: true,
+          command: [master(false)],
+          options: [{ name_en: "Level 3 Wizard", active: true }],
+        }),
+      ]);
+
+      expect(errorsFor(list)).toEqual(["misc.error.noMasterOfTheDead"]);
+    });
+
+    test("adds multipleMastersOfTheDead when more than one is selected", () => {
+      const list = renegadeList([
+        makeCharacter({
+          id: "master-necromancer",
+          name_en: "Master Necromancer {renegade}",
+          isGeneral: true,
+          command: [master(true)],
+          options: [{ name_en: "Level 3 Wizard", active: true }],
+        }),
+        makeCharacter({
+          id: "necromantic-acolyte",
+          name_en: "Necromantic Acolyte {renegade}",
+          command: [master(true)],
+          options: [{ name_en: "Level 3 Wizard", active: true }],
+        }),
+      ]);
+
+      expect(errorsFor(list)).toEqual(["misc.error.multipleMastersOfTheDead"]);
+    });
+
+    test("adds masterOfTheDeadWizard when the Master of the Dead is not a Wizard", () => {
+      const list = renegadeList([
+        makeCharacter({
+          id: "master-necromancer",
+          name_en: "Master Necromancer {renegade}",
+          isGeneral: true,
+          command: [master(false)],
+          options: [{ name_en: "Level 3 Wizard", active: true }],
+        }),
+        makeCharacter({
+          id: "wight-king",
+          name_en: "Wight King {renegade}",
+          command: [master(true)],
+        }),
+      ]);
+
+      expect(errorsFor(list)).toEqual(["misc.error.masterOfTheDeadWizard"]);
+    });
+
+    test("adds masterOfTheDeadLevel when another Wizard has a higher level", () => {
+      const list = renegadeList([
+        makeCharacter({
+          id: "master-necromancer",
+          name_en: "Master Necromancer {renegade}",
+          isGeneral: true,
+          command: [master(false)],
+          options: [{ name_en: "Level 3 Wizard", active: true }],
+        }),
+        makeCharacter({
+          id: "necromantic-acolyte",
+          name_en: "Necromantic Acolyte {renegade}",
+          command: [master(true)],
+          options: [{ name_en: "Level 1 Wizard", active: true }],
+        }),
+      ]);
+
+      expect(errorsFor(list)).toEqual(["misc.error.masterOfTheDeadLevel"]);
+    });
+
+    test("counts the Wizarding Hat and Master of the Black Arts", () => {
+      const list = renegadeList([
+        makeCharacter({
+          id: "vampire-thrall",
+          name_en: "Vampire Thrall {renegade}",
+          isGeneral: true,
+          command: [master(true)],
+          options: [{ name_en: "Level 1 Wizard", active: true }],
+          items: [
+            {
+              name_en: "Vampiric Powers",
+              selected: [{ name_en: "Master of the Black Arts {renegade}" }],
+            },
+          ],
+        }),
+        makeCharacter({
+          id: "necromantic-acolyte",
+          name_en: "Necromantic Acolyte {renegade}",
+          command: [master(false)],
+          options: [{ name_en: "Level 2 Wizard", active: true }],
+        }),
+        makeCharacter({
+          id: "wight-king",
+          name_en: "Wight King {renegade}",
+          command: [master(false)],
+          items: [
+            {
+              name_en: "Magic Items",
+              selected: [{ name_en: "Wizarding Hat" }],
+            },
+          ],
+        }),
+      ]);
+
+      expect(errorsFor(list)).toEqual([]);
+
+      // Without Master of the Black Arts, the Level 2 Acolyte is higher
+      list.characters[0].items = [];
+      expect(errorsFor(list)).toEqual(["misc.error.masterOfTheDeadLevel"]);
+
+      // The Wizarding Hat makes the Wight King a Level 1 Wizard
+      list.characters[0].command[1].active = false;
+      list.characters[1].options = [];
+      list.characters[2].command[0].active = true;
+      expect(errorsFor(list)).toEqual([]);
+    });
+
+    test("skips lists without the option and Renegade 1.5 lists", () => {
+      const characters = [
+        makeCharacter({
+          id: "master-necromancer",
+          name_en: "Master Necromancer {renegade}",
+          isGeneral: true,
+          options: [{ name_en: "Level 3 Wizard", active: true }],
+        }),
+      ];
+
+      expect(errorsFor(renegadeList(characters))).toEqual([]);
+
+      characters[0].command.push(master(false));
+      expect(errorsFor(renegadeList(characters, { version: "1.5" }))).toEqual(
+        [],
+      );
+      expect(errorsFor(renegadeList(characters))).toEqual([
+        "misc.error.noMasterOfTheDead",
+      ]);
+    });
+  });
 });
