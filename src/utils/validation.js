@@ -13,6 +13,7 @@ import {
   generalLeadership,
   grandMeleeWizardLimits,
   hierophantChecks,
+  masterOfTheDeadChecks,
   maxOneBSB,
   oneGeneral,
   dynastyChecks,
@@ -182,6 +183,9 @@ export const validateList = ({ list, language, intl }) => {
   }
   if (list?.army === "vampire-counts") {
     checks.push(generalIsWizard);
+    if (list.armyComposition === "vc-renegade" && list.version !== "1.5") {
+      checks.push(masterOfTheDeadChecks);
+    }
   }
   for (let check of checks) {
     errors = errors.concat(check(list, language, intl));
